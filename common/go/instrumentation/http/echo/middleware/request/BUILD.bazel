@@ -1,0 +1,29 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "request",
+    srcs = ["request.go"],
+    importpath = "urus.city/common/go/instrumentation/http/echo/middleware/request",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/instrumentation/http/common",
+        "//common/go/instrumentation/http/echo/middleware/request/observer",
+        "//common/go/instrumentation/http/echo/middleware/request/observer/prometheus",
+        "@com_github_labstack_echo_v4//:echo",
+        "@com_github_labstack_echo_v4//middleware",
+    ],
+)
+
+go_test(
+    name = "request_test",
+    size = "small",
+    srcs = ["request_test.go"],
+    embed = [":request"],
+    deps = [
+        "//common/go/instrumentation/http/echo/middleware/request/observer/mock",
+        "@com_github_labstack_echo_v4//:echo",
+        "@com_github_labstack_echo_v4//middleware",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//suite",
+    ],
+)

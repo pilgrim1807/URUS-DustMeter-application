@@ -1,0 +1,28 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "static",
+    srcs = [
+        "config.go",
+        "static.go",
+    ],
+    importpath = "urus.city/projects/hardware/locators/static",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/locators",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+    ],
+)
+
+go_test(
+    name = "static_test",
+    srcs = [
+        "config_test.go",
+        "static_test.go",
+    ],
+    embed = [":static"],
+    deps = [
+        "//common/go/validationx/test_utils",
+        "@com_github_stretchr_testify//require",
+    ],
+)

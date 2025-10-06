@@ -1,0 +1,9 @@
+java_import(
+    name = "jmx_prometheus_javaagent",
+    jars = [
+        "jmx_prometheus_javaagent-0.12.0.jar",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+exports_files(["jmx_exporter_kafka_streams.yaml"])

@@ -1,0 +1,36 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "tx8005",
+    srcs = [
+        "channels.go",
+        "driver.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/trolex/tx8005",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/devices/filters",
+        "//projects/hardware/devices/trolex/tx8005",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "//projects/hardware/sensors/modbus",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_test(
+    name = "tx8005_test",
+    srcs = ["driver_test.go"],
+    embed = [":tx8005"],
+    deps = [
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/devices/trolex/tx8005",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/sensors/modbus",
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+    ],
+)

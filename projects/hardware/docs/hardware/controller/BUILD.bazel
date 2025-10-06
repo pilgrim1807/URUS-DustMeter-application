@@ -1,0 +1,37 @@
+load("//common/bazel/rules/pandoc:defs.bzl", "pandoc")
+
+pandoc(
+    name = "intro",
+    srcs = [
+        "001-intro.md",
+    ],
+    out = "intro.pdf",
+    template = "pdf_template.tex",
+    variables = {
+        "title": "Ecomon.Controller",
+        "second_title": "Справочная информация",
+        "logo": "urus-logo.png",
+        "doc_revision": "${COMMIT_COUNTER}",
+        "year": "${COMMIT_YEAR}",
+    },
+)
+
+pandoc(
+    name = "controller-description",
+    srcs = [
+        "001-intro.md",
+        "002-discovery.md",
+        "003-configuration.md",
+        "004-management.md",
+        "005-driver-development.md",
+    ],
+    out = "controller-description.pdf",
+    template = "pdf_template.tex",
+    variables = {
+        "title": "Ecomon.Controller",
+        "second_title": "Описание продукта (NDA)",
+        "logo": "urus-logo.png",
+        "doc_revision": "${COMMIT_COUNTER}",
+        "year": "${COMMIT_YEAR}",
+    },
+)

@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: test-name321
+  namespace: test-namespace123
+data:
+  some_config.yaml: |
+    some_config:
+      attr: 123123
+      xs:
+        - 1
+        - 2
+        - 3
+  some_file.txt: |
+    text text
+    text text

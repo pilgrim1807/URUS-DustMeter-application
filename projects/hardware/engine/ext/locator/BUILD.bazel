@@ -1,0 +1,39 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "locator",
+    srcs = [
+        "location_injector_processor.go",
+        "location_injector_provider.go",
+    ],
+    importpath = "urus.city/projects/hardware/engine/ext/locator",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/types/hashable",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/processor",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/locators",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+        "@org_golang_x_exp//slices",
+    ],
+)
+
+go_test(
+    name = "locator_test",
+    srcs = ["location_injector_test.go"],
+    embed = [":locator"],
+    deps = [
+        "//common/go/validationx/test_utils",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/processor",
+        "//projects/hardware/engine/processor/store/inmem",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/locators",
+        "//projects/hardware/locators/mock",
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//require",
+    ],
+)

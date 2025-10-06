@@ -1,0 +1,6 @@
+tasks:
+  - action: action1
+    options:
+      option1: 123
+      option2: abc
+  - action: action2

@@ -1,0 +1,16 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_test(
+    name = "rfc1342_test",
+    size = "small",
+    srcs = ["rfc1342_test.go"],
+    embed = [":rfc1342"],
+    deps = ["@com_github_stretchr_testify//require"],
+)
+
+go_library(
+    name = "rfc1342",
+    srcs = ["rfc1342.go"],
+    importpath = "urus.city/common/go/helpers/rfc1342",
+    visibility = ["//visibility:public"],
+)

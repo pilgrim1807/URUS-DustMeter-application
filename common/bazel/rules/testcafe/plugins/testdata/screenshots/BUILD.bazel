@@ -1,0 +1,5 @@
+filegroup(
+    name = "screenshots",
+    srcs = glob(["**/*.png"]),
+    visibility = ["//visibility:public"],
+)

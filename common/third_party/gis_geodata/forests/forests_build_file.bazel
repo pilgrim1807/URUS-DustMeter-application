@@ -1,0 +1,4 @@
+package(default_visibility = ["//visibility:public"])
+
+filegroup(name = "all", srcs = glob(["**/*"]))
+filegroup(name = "forests", srcs = ["ifl_2000.shp"])

@@ -1,0 +1,8 @@
+serial_ports:
+  - name: ttyS0
+    device: /dev/ttyS0
+    baud_rate: 9600
+    data_bits: 8
+    parity_mode: none
+    stop_bits: 1
+    read_timeout: 3s

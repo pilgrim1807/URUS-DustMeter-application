@@ -1,0 +1,11 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "common",
+    srcs = [
+        "request.go",
+        "response_writer.go",
+    ],
+    importpath = "urus.city/common/go/instrumentation/http/common",
+    visibility = ["//visibility:public"],
+)

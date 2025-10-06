@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package urus.common.typescript.grpc_server.proto;
+
+message Reading {
+  uint32 id = 1;
+}
+
+message GetReadingsRequest {
+  uint32 chart_id = 1;
+}
+
+message GetReadingsResponse {
+  repeated Reading readings = 1;
+}
+
+service ReadingsService {
+  rpc GetReadings(GetReadingsRequest) returns (stream GetReadingsResponse);
+}

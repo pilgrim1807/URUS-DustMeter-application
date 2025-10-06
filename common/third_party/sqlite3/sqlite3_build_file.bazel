@@ -1,0 +1,46 @@
+load("@rules_foreign_cc//foreign_cc:defs.bzl", "configure_make")
+load("@city_urus//common/bazel/rules/cc_executable:defs.bzl", "cc_executable")
+
+filegroup(
+    name = "srcs",
+    srcs = glob(["**"]),
+)
+
+configure_make(
+    name = "configure_make_sqlite3",
+    configure_options = [
+        "--enable-shared=no",
+        "--enable-static=yes",
+        "--with-pic=yes",
+    ],
+    env = select({
+        "@platforms//os:macos": {
+            "AR": "",
+            "CFLAGS": "-DSQLITE_ENABLE_COLUMN_METADATA=1",
+            "LDFLAGS": "-L$${EXT_BUILD_DEPS}/zlib_static_copy/zlib_static/lib -lz",
+        },
+        "//conditions:default": {
+            "CFLAGS": "-DSQLITE_ENABLE_COLUMN_METADATA=1",
+            "LDFLAGS": "-L$${EXT_BUILD_DEPS}/zlib_static_copy/zlib_static/lib -lz",
+        },
+    }),
+    lib_source = ":srcs",
+    out_static_libs = [
+        "libsqlite3.a",
+    ],
+    out_binaries = [
+        "sqlite3",
+    ],
+    out_include_dir = "include",
+    deps = [
+        "@zlib_lib//:zlib_static",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_executable(
+    name = "sqlite3",
+    src = ":configure_make_sqlite3",
+    bin = "sqlite3",
+    visibility = ["//visibility:public"],
+)

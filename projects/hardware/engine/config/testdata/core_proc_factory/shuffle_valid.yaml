@@ -1,0 +1,3 @@
+channels:
+  - channel: a
+    rename_to: b

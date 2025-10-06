@@ -1,0 +1,42 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test", "gomock")
+
+go_library(
+    name = "disk",
+    srcs = [
+        "disk.go",
+        "disk_usage_provider.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/linux/disk",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_shirou_gopsutil_v3//disk",
+    ],
+)
+
+gomock(
+    name = "disk_usage_provider_mock",
+    out = "disk_usage_provider_mock_test.go",
+    library = ":disk",
+    package = "disk",
+    source = "disk_usage_provider.go",
+)
+
+go_test(
+    name = "disk_test",
+    srcs = [
+        "disk_test.go",
+        "disk_usage_provider_mock_test.go",
+    ],
+    embed = [":disk"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "@com_github_golang_mock//gomock:go_default_library",
+        "@com_github_shirou_gopsutil_v3//disk",
+        "@com_github_stretchr_testify//require",
+    ],
+)

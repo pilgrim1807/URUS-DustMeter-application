@@ -1,0 +1,9 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "test_utils",
+    srcs = ["batch_message.go"],
+    importpath = "urus.city/common/go/kafka/kafka_service_runner/test_utils",
+    visibility = ["//visibility:public"],
+    deps = ["//common/go/kafka/kafka_service_runner"],
+)

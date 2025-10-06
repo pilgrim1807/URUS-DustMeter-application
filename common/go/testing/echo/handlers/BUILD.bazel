@@ -1,0 +1,12 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "handlers",
+    srcs = ["request.go"],
+    importpath = "urus.city/common/go/testing/echo/handlers",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/ecomon2/common/testing/m",
+        "@com_github_labstack_echo_v4//:echo",
+    ],
+)

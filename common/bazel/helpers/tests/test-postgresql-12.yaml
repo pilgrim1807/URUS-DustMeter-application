@@ -1,0 +1,137 @@
+---
+schemaVersion: 2.0.0
+fileExistenceTests:
+- name: 'validate /usr/lib/postgresql/12/bin/clusterdb file'
+  path: '/usr/lib/postgresql/12/bin/clusterdb'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/createdb file'
+  path: '/usr/lib/postgresql/12/bin/createdb'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/createuser file'
+  path: '/usr/lib/postgresql/12/bin/createuser'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/dropdb file'
+  path: '/usr/lib/postgresql/12/bin/dropdb'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/dropuser file'
+  path: '/usr/lib/postgresql/12/bin/dropuser'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/initdb file'
+  path: '/usr/lib/postgresql/12/bin/initdb'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/oid2name file'
+  path: '/usr/lib/postgresql/12/bin/oid2name'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/pg_archivecleanup file'
+  path: '/usr/lib/postgresql/12/bin/pg_archivecleanup'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/pg_basebackup file'
+  path: '/usr/lib/postgresql/12/bin/pg_basebackup'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/pgbench file'
+  path: '/usr/lib/postgresql/12/bin/pgbench'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/pg_checksums file'
+  path: '/usr/lib/postgresql/12/bin/pg_checksums'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/pg_config file'
+  path: '/usr/lib/postgresql/12/bin/pg_config'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/pg_controldata file'
+  path: '/usr/lib/postgresql/12/bin/pg_controldata'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/pg_ctl file'
+  path: '/usr/lib/postgresql/12/bin/pg_ctl'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/pg_dump file'
+  path: '/usr/lib/postgresql/12/bin/pg_dump'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/pg_dumpall file'
+  path: '/usr/lib/postgresql/12/bin/pg_dumpall'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/pg_isready file'
+  path: '/usr/lib/postgresql/12/bin/pg_isready'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/pg_receivewal file'
+  path: '/usr/lib/postgresql/12/bin/pg_receivewal'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/pg_recvlogical file'
+  path: '/usr/lib/postgresql/12/bin/pg_recvlogical'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/pg_resetwal file'
+  path: '/usr/lib/postgresql/12/bin/pg_resetwal'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/pg_restore file'
+  path: '/usr/lib/postgresql/12/bin/pg_restore'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/pg_rewind file'
+  path: '/usr/lib/postgresql/12/bin/pg_rewind'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/pg_standby file'
+  path: '/usr/lib/postgresql/12/bin/pg_standby'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/pg_test_fsync file'
+  path: '/usr/lib/postgresql/12/bin/pg_test_fsync'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/pg_test_timing file'
+  path: '/usr/lib/postgresql/12/bin/pg_test_timing'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/pg_upgrade file'
+  path: '/usr/lib/postgresql/12/bin/pg_upgrade'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/pg_waldump file'
+  path: '/usr/lib/postgresql/12/bin/pg_waldump'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/postgres file'
+  path: '/usr/lib/postgresql/12/bin/postgres'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/postmaster file'
+  path: '/usr/lib/postgresql/12/bin/postmaster'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/lib/postgresql/12/bin/psql file'
+  path: '/usr/lib/postgresql/12/bin/psql'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/reindexdb file'
+  path: '/usr/lib/postgresql/12/bin/reindexdb'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/vacuumdb file'
+  path: '/usr/lib/postgresql/12/bin/vacuumdb'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/postgresql/12/bin/vacuumlo file'
+  path: '/usr/lib/postgresql/12/bin/vacuumlo'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+metadataTest:
+  exposedPorts: ["5432"]

@@ -1,0 +1,36 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "openconnect",
+    srcs = [
+        "client.go",
+        "config.go",
+        "connection.go",
+    ],
+    importpath = "urus.city/projects/hardware/vpn/openconnect",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/command",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_mitchellh_mapstructure//:mapstructure",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+        "@org_golang_x_exp//maps",
+    ],
+)
+
+go_test(
+    name = "openconnect_test",
+    srcs = [
+        "client_test.go",
+        "config_test.go",
+    ],
+    embed = [":openconnect"],
+    deps = [
+        "//common/go/command",
+        "//common/go/validationx/test_utils",
+        "@com_github_mitchellh_mapstructure//:mapstructure",
+        "@com_github_stretchr_testify//require",
+        "@com_github_stretchr_testify//suite",
+    ],
+)

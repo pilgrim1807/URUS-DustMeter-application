@@ -1,0 +1,15 @@
+postgres:
+  name: registry.svc.urusit.com/infra/containers/applications/postgres
+  tag: 5165
+
+kafka:
+  name: registry.svc.urusit.com/infra/containers/applications/kafka
+  tag: 3.5.1-6277
+
+zookeeper:
+  name: registry.svc.urusit.com/infra/containers/applications/zookeeper
+  tag: 5165
+
+scylladb:
+  name: scylladb/scylla
+  tag: 5.2.16

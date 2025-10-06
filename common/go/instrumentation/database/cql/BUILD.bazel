@@ -1,0 +1,18 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "cql",
+    srcs = [
+        "cql.go",
+        "stats.go",
+    ],
+    importpath = "urus.city/common/go/instrumentation/database/cql",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_gocql_gocql//:gocql",
+        "@io_opencensus_go//stats",
+        "@io_opencensus_go//stats/view",
+        "@io_opencensus_go//tag",
+        "@io_opencensus_go//trace",
+    ],
+)

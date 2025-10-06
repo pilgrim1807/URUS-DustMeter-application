@@ -1,0 +1,44 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "thermo_lib",
+    srcs = ["main.go"],
+    importpath = "urus.city/projects/hardware/cmd/thermo",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//common/go/runmain",
+        "//projects/hardware/cmd/thermo/config",
+        "//projects/hardware/deviceproxy/api/v1/client",
+        "//projects/hardware/engine/config",
+        "//projects/hardware/engine/config/factory",
+        "//projects/hardware/engine/config/parsed",
+        "//projects/hardware/engine/ext/config/gpio/parser",
+        "//projects/hardware/engine/ext/config/source/pollable_sources",
+        "//projects/hardware/engine/ext/config/source/sensor/dummy",
+        "//projects/hardware/engine/ext/source/deviceproxy",
+        "//projects/hardware/engine/source",
+        "//projects/hardware/thermo/api/v1/server",
+        "//projects/hardware/thermo/conditions/factory",
+        "//projects/hardware/thermo/config",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_binary(
+    name = "thermo",
+    embed = [":thermo_lib"],
+    visibility = ["//visibility:public"],
+    x_defs = {"main.Version": "{COMMIT_COUNTER}"},
+)
+
+go_binary(
+    name = "thermo_linux_arm",
+    embed = [":thermo_lib"],
+    goarch = "arm",
+    goos = "linux",
+    pure = "on",
+    static = "on",
+    visibility = ["//visibility:public"],
+    x_defs = {"main.Version": "{COMMIT_COUNTER}"},
+)

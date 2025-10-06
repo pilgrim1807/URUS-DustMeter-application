@@ -1,0 +1,11 @@
+{
+    "device_ext_id": "urustestdevice1",
+    "endpoint": "http://testhost.example.com/ingest",
+    "method": "POST",
+    "schema": "mosreg_v1_json",
+    "http_timeout_ns": 30000000000,
+    "sensor_whitelist": [
+        "gas1_pressure",
+        "gas1_temperature"
+    ]
+}

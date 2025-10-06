@@ -1,0 +1,29 @@
+blinker:
+  power_led:
+    low_battery_channel: poll/batt/val
+    ext_power_channel: poll/pwr/val
+    gpio_output_name: led_pin1
+
+  sources:
+    - name: poll
+      kind: poller
+      options:
+        poll_interval: 10s
+        sources:
+          - name: pwr
+            kind: generator::static
+            options:
+              channel: val
+              value: 1
+
+          - name: batt
+            kind: generator::static
+            options:
+              channel: val
+              value: -1
+
+gpio:
+  - name: led_pin1
+    mode: output
+    chip: 1
+    offset: 37

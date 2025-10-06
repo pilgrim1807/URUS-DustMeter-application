@@ -1,0 +1,13 @@
+diff --git a/go/tools/gopackagesdriver/aspect.bzl b/go/tools/gopackagesdriver/aspect.bzl
+index dd7b4695..260e5e04 100644
+--- a/go/tools/gopackagesdriver/aspect.bzl
++++ b/go/tools/gopackagesdriver/aspect.bzl
+@@ -51,7 +51,7 @@ def _go_archive_to_pkg(archive):
+     )
+ 
+ def _make_pkg_json(ctx, archive, pkg_info):
+-    pkg_json_file = ctx.actions.declare_file(archive.data.name + ".pkg.json")
++    pkg_json_file = ctx.actions.declare_file(archive.data.importpath + "/" + archive.data.name + ".pkg.json")
+     ctx.actions.write(pkg_json_file, content = pkg_info.to_json())
+     return pkg_json_file
+ 

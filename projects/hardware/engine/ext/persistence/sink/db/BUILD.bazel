@@ -1,0 +1,27 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "db",
+    srcs = ["db.go"],
+    importpath = "urus.city/projects/hardware/engine/ext/persistence/sink/db",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/processor",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/kv/tsdb",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "db_test",
+    srcs = ["db_test.go"],
+    embed = [":db"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/kv/tsdb",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+    ],
+)

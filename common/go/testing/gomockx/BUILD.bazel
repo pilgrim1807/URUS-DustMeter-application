@@ -1,0 +1,14 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "gomockx",
+    srcs = ["eq_matcher.go"],
+    importpath = "urus.city/common/go/testing/gomockx",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/types/email",
+        "//common/go/types/phone",
+        "@com_github_golang_mock//gomock:go_default_library",
+        "@com_github_google_go_cmp//cmp",
+    ],
+)

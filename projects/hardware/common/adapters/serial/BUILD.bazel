@@ -1,0 +1,42 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "serial",
+    srcs = [
+        "config.go",
+        "example_mock.go",
+        "mock.go",
+        "port.go",
+        "serial.go",
+        "serial_backend_mock.go",
+        "transaction_readwriter_mock.go",
+    ],
+    importpath = "urus.city/projects/hardware/common/adapters/serial",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_google_uuid//:uuid",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+        "@com_github_stretchr_testify//mock",
+        "@st_bug_go_serial//:serial",
+    ],
+)
+
+go_test(
+    name = "serial_test",
+    srcs = [
+        "config_test.go",
+        "port_test.go",
+        "serial_test.go",
+    ],
+    embed = [":serial"],
+    deps = [
+        "//common/go/validationx/test_utils",
+        "@com_github_sirupsen_logrus//:logrus",
+        "@com_github_stretchr_testify//require",
+        "@com_github_stretchr_testify//suite",
+        "@org_golang_x_sync//errgroup",
+        "@st_bug_go_serial//:serial",
+    ],
+)

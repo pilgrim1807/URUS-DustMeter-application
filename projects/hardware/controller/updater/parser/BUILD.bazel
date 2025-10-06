@@ -1,0 +1,30 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "parser",
+    srcs = [
+        "config.go",
+        "parser.go",
+    ],
+    importpath = "urus.city/projects/hardware/controller/updater/parser",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/types/paramsmap",
+        "//projects/hardware/common/yamlconfig",
+        "//projects/hardware/controller/updater/actions",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "parser_test",
+    srcs = ["parser_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":parser"],
+    deps = [
+        "//common/go/types/paramsmap",
+        "//projects/hardware/controller/updater/actions",
+        "//projects/hardware/controller/updater/actions/mock",
+        "@com_github_stretchr_testify//require",
+    ],
+)

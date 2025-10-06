@@ -1,0 +1,31 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "tsdb",
+    srcs = [
+        "range.go",
+        "tsdb.go",
+    ],
+    importpath = "urus.city/projects/hardware/kv/tsdb",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/serde",
+        "//common/go/types/timestamp_ms",
+        "//projects/hardware/kv",
+        "//projects/hardware/kv/nsdb",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "tsdb_test",
+    srcs = ["tsdb_test.go"],
+    embed = [":tsdb"],
+    deps = [
+        "//common/go/types/timestamp_ms",
+        "//projects/hardware/kv/backends/bbolt",
+        "//projects/hardware/kv/nsdb",
+        "@com_github_stretchr_testify//require",
+        "@io_etcd_go_bbolt//:bbolt",
+    ],
+)

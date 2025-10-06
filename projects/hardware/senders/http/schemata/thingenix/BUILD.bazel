@@ -1,0 +1,26 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "thingenix",
+    srcs = ["thingenix.go"],
+    importpath = "urus.city/projects/hardware/senders/http/schemata/thingenix",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/ecomon2/common/models",
+        "//projects/hardware/locators",
+        "//projects/hardware/senders/http/registry",
+        "//projects/hardware/sensors",
+    ],
+)
+
+go_test(
+    name = "thingenix_test",
+    srcs = ["thingenix_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":thingenix"],
+    deps = [
+        "//projects/hardware/locators",
+        "//projects/hardware/sensors",
+        "@com_github_stretchr_testify//require",
+    ],
+)

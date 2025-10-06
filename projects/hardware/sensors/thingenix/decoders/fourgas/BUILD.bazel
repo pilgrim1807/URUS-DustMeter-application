@@ -1,0 +1,30 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "fourgas",
+    srcs = [
+        "channels.go",
+        "decoder.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/thingenix/decoders/fourgas",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/devices/thingenix/fourgas",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/sensors/thingenix/decoders",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "fourgas_test",
+    srcs = ["decoder_test.go"],
+    embed = [":fourgas"],
+    deps = [
+        "//projects/hardware/devices/thingenix/common/gas_type",
+        "//projects/hardware/devices/thingenix/fourgas",
+        "//projects/hardware/engine/data",
+        "@com_github_stretchr_testify//require",
+    ],
+)

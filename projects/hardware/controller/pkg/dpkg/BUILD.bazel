@@ -1,0 +1,58 @@
+load("@rules_pkg//:mappings.bzl", "pkg_attributes", "pkg_files")
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+load("@rules_pkg//:pkg.bzl", "pkg_deb", "pkg_tar")
+
+go_library(
+    name = "dpkg",
+    srcs = [
+        "arch.go",
+        "config.go",
+        "dpkg.go",
+    ],
+    importpath = "urus.city/projects/hardware/controller/pkg/dpkg",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/exec",
+        "//projects/hardware/controller/pkg",
+        "@com_github_blakesmith_ar//:ar",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+        "@com_github_stapelberg_godebiancontrol//:godebiancontrol",
+    ],
+)
+
+go_test(
+    name = "dpkg_test",
+    srcs = ["dpkg_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":dpkg"],
+    deps = [
+        "//common/go/exec",
+        "//projects/hardware/controller/pkg",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+    ],
+)
+
+pkg_files(
+    name = "testpkg_files",
+    srcs = glob(["testdata/testpkg/**"]),
+    attributes = pkg_attributes(
+        mode = "0755",
+    ),
+)
+
+pkg_tar(
+    name = "testpkg_tar",
+    srcs = [":testpkg_files"],
+    package_dir = "/usr/local/bin",
+)
+
+pkg_deb(
+    name = "testpkg_deb",
+    data = ":testpkg_tar",
+    description = "dummy test package",
+    maintainer = "Nobody",
+    package = "testpkg",
+    version = "1.2.3",
+)

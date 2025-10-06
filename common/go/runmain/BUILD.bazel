@@ -1,0 +1,41 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "runmain",
+    srcs = [
+        "config.go",
+        "context.go",
+        "runmain.go",
+        "runner.go",
+    ],
+    importpath = "urus.city/common/go/runmain",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/instrumentation/config",
+        "//common/go/instrumentation/debugsrv",
+        "//common/go/instrumentation/jaeger",
+        "//common/go/structdump",
+        "//common/go/validationx",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_kelseyhightower_envconfig//:envconfig",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+        "@org_golang_x_sync//errgroup",
+    ],
+)
+
+go_test(
+    name = "runmain_test",
+    srcs = [
+        "config_test.go",
+        "example_test.go",
+        "runmain_test.go",
+        "runner_test.go",
+    ],
+    embed = [":runmain"],
+    deps = [
+        "@com_github_sirupsen_logrus//:logrus",
+        "@com_github_stretchr_testify//require",
+        "@com_github_stretchr_testify//suite",
+    ],
+)

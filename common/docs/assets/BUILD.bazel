@@ -1,0 +1,7 @@
+filegroup(
+    name = "assets",
+    srcs = [
+        "urus-logo.png",
+    ],
+    visibility = ["//visibility:public"],
+)

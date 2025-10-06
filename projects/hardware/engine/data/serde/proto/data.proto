@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package projects.hardware.engine.data.serde.proto;
+
+option go_package = "urus.city/projects/hardware/engine/data/serde/proto";
+
+// Data is a pb representation of both `data.Data` and `data.ImmutableData`.
+message Data {
+    int64 timestamp_ms = 1;
+    map<string, double> values = 2;
+}

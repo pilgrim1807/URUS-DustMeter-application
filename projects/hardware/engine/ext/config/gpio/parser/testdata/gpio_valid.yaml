@@ -1,0 +1,18 @@
+- name: pin10
+  chip: 0
+  offset: 10
+  mode: input
+- name: pin11
+  chip: 1
+  offset: 11
+  mode: output
+
+- name: fakepin20
+  chip: 0
+  offset: 20
+  mode: fake_input
+  fake_value_filename: /asdf/xxx
+- name: fakepin21
+  chip: 1
+  offset: 21
+  mode: fake_output

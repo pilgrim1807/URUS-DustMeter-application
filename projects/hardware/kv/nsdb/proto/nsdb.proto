@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package projects.hardware.engine.processor.proto;
+
+option go_package = "urus.city/projects/hardware/kv/nsdb/proto";
+
+// NamespaceMeta contains meta information about a namespace.
+// As of now it only contains one field – namespace ID. It's not impossible
+// that there'll be a need to put here some additional information, so that's
+// why it's a protobuf and not just plain uint64 bytes.
+message NamespaceMeta {
+    uint64 id = 1;
+}

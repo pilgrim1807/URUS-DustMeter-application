@@ -1,0 +1,23 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "dpkg",
+    srcs = [
+        "lexer.go",
+        "merger.go",
+    ],
+    importpath = "urus.city/common/go/linux/debian/dpkg",
+    visibility = ["//visibility:public"],
+    deps = ["@com_github_pkg_errors//:errors"],
+)
+
+go_test(
+    name = "dpkg_test",
+    srcs = [
+        "lexer_test.go",
+        "merger_test.go",
+    ],
+    data = glob(["testdata/**"]),
+    embed = [":dpkg"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

@@ -1,0 +1,9 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "sequential",
+    srcs = ["runner.go"],
+    importpath = "urus.city/common/go/sync/tasks/sequential",
+    visibility = ["//visibility:public"],
+    deps = ["//common/go/sync/tasks"],
+)

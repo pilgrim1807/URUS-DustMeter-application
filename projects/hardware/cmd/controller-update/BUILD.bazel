@@ -1,0 +1,52 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "controller-update_lib",
+    srcs = ["main.go"],
+    importpath = "urus.city/projects/hardware/cmd/controller-update",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//common/go/exec",
+        "//projects/ecomon2/common/systemd",
+        "//projects/ecomon2/on_premise/updates/manager/mount",
+        "//projects/ecomon2/on_premise/utils/systemd/logind",
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/controller/pkg",
+        "//projects/hardware/controller/updater/actions",
+        "//projects/hardware/controller/updater/actions/controller",
+        "//projects/hardware/controller/updater/actions/gsm",
+        "//projects/hardware/controller/updater/actions/logind",
+        "//projects/hardware/controller/updater/actions/network",
+        "//projects/hardware/controller/updater/actions/openconnect",
+        "//projects/hardware/controller/updater/actions/openvpn",
+        "//projects/hardware/controller/updater/actions/systemd",
+        "//projects/hardware/controller/updater/actions/tlscert",
+        "//projects/hardware/controller/updater/actions/update",
+        "//projects/hardware/controller/updater/parser",
+        "//projects/hardware/controller/updater/svc",
+        "//projects/hardware/vpn/openvpn",
+        "//projects/hardware/wirenboard",
+        "//projects/hardware/wirenboard/buzzer",
+        "//projects/hardware/wirenboard/gpio",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_binary(
+    name = "controller-update",
+    embed = [":controller-update_lib"],
+    visibility = ["//visibility:public"],
+    x_defs = {"main.Version": "{COMMIT_COUNTER}"},
+)
+
+go_binary(
+    name = "controller-update_linux_arm",
+    embed = [":controller-update_lib"],
+    goarch = "arm",
+    goos = "linux",
+    pure = "on",
+    static = "on",
+    visibility = ["//visibility:public"],
+    x_defs = {"main.Version": "{COMMIT_COUNTER}"},
+)

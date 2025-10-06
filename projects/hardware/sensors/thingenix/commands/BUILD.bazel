@@ -1,0 +1,32 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "commands",
+    srcs = ["commands.go"],
+    importpath = "urus.city/projects/hardware/sensors/thingenix/commands",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/sensors/thingenix",
+        "//projects/hardware/sensors/thingenix/decoders/factory",
+        "//projects/hardware/sensors/thingenix/sensors",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_test(
+    name = "commands_test",
+    srcs = ["commands_test.go"],
+    embed = [":commands"],
+    deps = [
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/common/checksums/crc16modbus",
+        "//projects/hardware/devices/thingenix/common/gas_type",
+        "//projects/hardware/devices/thingenix/onegas",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/sensors/thingenix",
+        "//projects/hardware/sensors/thingenix/sensors",
+        "@com_github_stretchr_testify//require",
+    ],
+)

@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package projects.hardware.engine.ext.math.aggregate.proto;
+
+option go_package = "urus.city/projects/hardware/engine/ext/math/aggregate/proto";
+
+message MinMaxState {
+    map<string, MinAndMax> by_channel = 1;
+}
+
+message MinAndMax {
+    double min = 1;
+    double max = 2;
+}

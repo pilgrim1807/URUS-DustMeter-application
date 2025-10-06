@@ -1,0 +1,41 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test", "gomock")
+
+go_library(
+    name = "delayed",
+    srcs = [
+        "delayed_source.go",
+        "deps.go",
+    ],
+    importpath = "urus.city/projects/hardware/engine/ext/source/delayed",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/sync/timers",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+    ],
+)
+
+go_test(
+    name = "delayed_test",
+    srcs = [
+        "delayed_source_test.go",
+        "deps_mock_test.go",
+    ],
+    embed = [":delayed"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "@com_github_golang_mock//gomock:go_default_library",
+        "@com_github_stretchr_testify//require",
+    ],
+)
+
+gomock(
+    name = "deps_mock",
+    out = "deps_mock_test.go",
+    library = ":delayed",
+    package = "delayed",
+    self_package = "urus.city/projects/hardware/engine/ext/source/delayed",
+    source = "deps.go",
+)

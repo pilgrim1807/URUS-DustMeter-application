@@ -1,0 +1,36 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "config",
+    srcs = [
+        "config.go",
+        "parser.go",
+    ],
+    importpath = "urus.city/projects/hardware/deviceproxy/config",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/common/yamlconfig",
+        "//projects/hardware/deviceproxy/devices",
+        "//projects/hardware/engine/config",
+        "//projects/hardware/engine/config/factory",
+        "//projects/hardware/engine/config/parsed",
+        "//projects/hardware/engine/source",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "config_test",
+    srcs = ["parser_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":config"],
+    deps = [
+        "//projects/hardware/engine/config/factory",
+        "//projects/hardware/engine/config/parsed",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//require",
+    ],
+)

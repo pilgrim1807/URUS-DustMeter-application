@@ -1,0 +1,15 @@
+load("@bazel_skylib//rules:native_binary.bzl", "native_binary")
+
+filegroup(
+    name = "cue-file",
+    srcs = ["cue"],
+    visibility = ["//visibility:public"],
+)
+
+native_binary(
+    name = "cue-bin",
+    src = "cue",
+    out = "cue",
+    visibility = ["//visibility:public"],
+)
+

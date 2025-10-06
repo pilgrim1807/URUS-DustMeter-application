@@ -1,0 +1,23 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "registry",
+    srcs = ["registry.go"],
+    importpath = "urus.city/projects/hardware/senders/http/registry",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/senders/http/schemata",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "registry_test",
+    srcs = ["registry_test.go"],
+    embed = [":registry"],
+    deps = [
+        "//projects/hardware/locators",
+        "//projects/hardware/sensors",
+        "@com_github_stretchr_testify//require",
+    ],
+)

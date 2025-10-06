@@ -1,0 +1,32 @@
+diff --git a/src/pixz.c b/src/pixz.c
+index 0309051..da43074 100644
+--- a/src/pixz.c
++++ b/src/pixz.c
+@@ -44,6 +44,7 @@ static void usage(const char *msg) {
+ "  -t                 Don't assume input is in tar format\n"
+ "  -k                 Keep original input (do not remove it)\n"
+ "  -c                 ignored\n"
++"  -v                 Print version and exit\n"
+ "  -h                 Print this help\n"
+ "\n"
+ "pixz %s\n"
+@@ -54,6 +55,11 @@ static void usage(const char *msg) {
+ 	exit(2);
+ }
+ 
++static void version() {
++    fprintf(stderr, "pixz %s\n", PACKAGE_VERSION);
++    exit(0);
++}
++
+ int main(int argc, char **argv) {    
+     uint32_t level = LZMA_PRESET_DEFAULT;
+     bool tar = true;
+@@ -96,6 +102,7 @@ int main(int argc, char **argv) {
+     				usage("Need a positive integer argument to -q");
+     			gPipelineQSize = optint;
+     			break;
++            case 'v': version(); break;
+             default:
+                 if (ch >= '0' && ch <= '9') {
+                     level = ch - '0';

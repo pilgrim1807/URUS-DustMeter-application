@@ -1,0 +1,27 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "network",
+    srcs = ["network.go"],
+    importpath = "urus.city/projects/hardware/sensors/linux/network",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+    ],
+)
+
+go_test(
+    name = "network_test",
+    srcs = ["network_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":network"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "@com_github_stretchr_testify//require",
+    ],
+)

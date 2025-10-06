@@ -1,0 +1,85 @@
+diff --git a/configure b/configure
+index ef04880..ae692da 100755
+--- a/configure
++++ b/configure
+@@ -5970,7 +5970,7 @@ beos*)
+ 
+ bsdi[45]*)
+   lt_cv_deplibs_check_method='file_magic ELF [0-9][0-9]*-bit [ML]SB (shared object|dynamic lib)'
+-  lt_cv_file_magic_cmd='/usr/bin/file -L'
++  lt_cv_file_magic_cmd="${with_filebin-/usr/bin/file} -L"
+   lt_cv_file_magic_test_file=/shlib/libc.so
+   ;;
+ 
+@@ -5998,7 +5998,7 @@ freebsd* | kfreebsd*-gnu | dragonfly*)
+       # Not sure whether the presence of OpenBSD here was a mistake.
+       # Let's accept both of them until this is cleared up.
+       lt_cv_deplibs_check_method='file_magic (FreeBSD|OpenBSD|DragonFly)/i[3-9]86 (compact )?demand paged shared library'
+-      lt_cv_file_magic_cmd=/usr/bin/file
++      lt_cv_file_magic_cmd=${with_filebin-/usr/bin/file}
+       lt_cv_file_magic_test_file=`echo /usr/lib/libc.so.*`
+       ;;
+     esac
+@@ -6012,7 +6012,7 @@ gnu*)
+   ;;
+ 
+ hpux10.20* | hpux11*)
+-  lt_cv_file_magic_cmd=/usr/bin/file
++  lt_cv_file_magic_cmd=${with_filebin-/usr/bin/file}
+   case $host_cpu in
+   ia64*)
+     lt_cv_deplibs_check_method='file_magic (s[0-9][0-9][0-9]|ELF-[0-9][0-9]) shared object file - IA64'
+@@ -6059,7 +6059,7 @@ netbsd*)
+ 
+ newos6*)
+   lt_cv_deplibs_check_method='file_magic ELF [0-9][0-9]*-bit [ML]SB (executable|dynamic lib)'
+-  lt_cv_file_magic_cmd=/usr/bin/file
++  lt_cv_file_magic_cmd=${with_filebin-/usr/bin/file}
+   lt_cv_file_magic_test_file=/usr/lib/libnls.so
+   ;;
+ 
+@@ -6150,7 +6150,7 @@ ia64-*-hpux*)
+   ac_status=$?
+   echo "$as_me:$LINENO: \$? = $ac_status" >&5
+   (exit $ac_status); }; then
+-    case `/usr/bin/file conftest.$ac_objext` in
++    case `${with_filebin-/usr/bin/file} conftest.$ac_objext` in
+     *ELF-32*)
+       HPUX_IA64_MODE="32"
+       ;;
+@@ -6170,7 +6170,7 @@ ia64-*-hpux*)
+   echo "$as_me:$LINENO: \$? = $ac_status" >&5
+   (exit $ac_status); }; then
+    if test "$lt_cv_prog_gnu_ld" = yes; then
+-    case `/usr/bin/file conftest.$ac_objext` in
++    case `${with_filebin-/usr/bin/file} conftest.$ac_objext` in
+     *32-bit*)
+       LD="${LD-ld} -melf32bsmip"
+       ;;
+@@ -6182,7 +6182,7 @@ ia64-*-hpux*)
+       ;;
+     esac
+    else
+-    case `/usr/bin/file conftest.$ac_objext` in
++    case `${with_filebin-/usr/bin/file} conftest.$ac_objext` in
+     *32-bit*)
+       LD="${LD-ld} -32"
+       ;;
+@@ -6206,7 +6206,7 @@ x86_64-*linux*|ppc*-*linux*|powerpc*-*linux*|s390*-*linux*|sparc*-*linux*)
+   ac_status=$?
+   echo "$as_me:$LINENO: \$? = $ac_status" >&5
+   (exit $ac_status); }; then
+-    case `/usr/bin/file conftest.o` in
++    case `${with_filebin-/usr/bin/file} conftest.o` in
+     *32-bit*)
+       case $host in
+         x86_64-*linux*)
+@@ -6340,7 +6340,7 @@ sparc*-*solaris*)
+   ac_status=$?
+   echo "$as_me:$LINENO: \$? = $ac_status" >&5
+   (exit $ac_status); }; then
+-    case `/usr/bin/file conftest.o` in
++    case `${with_filebin-/usr/bin/file} conftest.o` in
+     *64-bit*)
+       case $lt_cv_prog_gnu_ld in
+       yes*) LD="${LD-ld} -m elf64_sparc" ;;

@@ -1,0 +1,19 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "serde",
+    srcs = [
+        "types.go",
+        "well_known.go",
+    ],
+    importpath = "urus.city/common/go/serde",
+    visibility = ["//visibility:public"],
+    deps = ["//projects/hardware/kv"],
+)
+
+go_test(
+    name = "serde_test",
+    srcs = ["well_known_test.go"],
+    embed = [":serde"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

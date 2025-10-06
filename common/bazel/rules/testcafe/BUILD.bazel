@@ -1,0 +1,45 @@
+load("//common/bazel/rules/typescript:defs.bzl", "ts_library")
+load("//common/bazel/rules/tsconfig:defs.bzl", "build_tsconfig")
+load("@aspect_rules_js//js:defs.bzl", "js_binary")
+
+build_tsconfig(
+    name = "tsconfig",
+    config = {
+        "compilerOptions": {
+            "sourceMap": False,
+            "declaration": False,
+            "types": [],
+        },
+    },
+    extends = "//:tsconfig",
+)
+
+ts_library(
+    name = "runner_lib",
+    srcs = ["testcafe_runner.ts"],
+    tsconfig = ":tsconfig",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//:node_modules",
+        "//:node_modules/@types/node",
+        "//:node_modules/minimist",
+        "//:node_modules/testcafe",
+        "//:node_modules/tsconfig-paths",
+    ],
+)
+
+filegroup(
+    name = "runner",
+    srcs = [":testcafe_runner.js"],
+    visibility = ["//visibility:public"],
+)
+
+js_binary(
+    name = "runner_binary",
+    data = [
+        ":runner_lib",
+        "//:node_modules",
+    ],
+    entry_point = ":testcafe_runner.js",
+    visibility = ["//visibility:public"],
+)

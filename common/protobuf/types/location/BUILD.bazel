@@ -1,0 +1,55 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+load("//common/bazel/rules/typescript:defs.bzl", "ts_library")
+load("//common/bazel/rules/jest:defs.bzl", "jest_test")
+
+go_library(
+    name = "location",
+    srcs = ["Location.go"],
+    importpath = "urus.city/common/protobuf/types/location",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/protobuf/types",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "location_test",
+    srcs = ["Location_test.go"],
+    embed = [":location"],
+    deps = [
+        "@com_github_stretchr_testify//require",
+    ],
+)
+
+ts_library(
+    name = "types",
+    srcs = [
+        "Location.ts",
+    ],
+    build_tsconfig = {
+        "compilerOptions": {
+            "sourceMap": False,
+            "declaration": True,
+            "composite": True,
+            "types": [],
+        },
+    },
+    composite = True,
+    declaration = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/protobuf/types:urus_types_ts_proto",
+    ],
+)
+
+jest_test(
+    name = "ts_test",
+    srcs = [
+        "Location.test.ts",
+    ],
+    deps = [
+        ":types",
+        "//common/protobuf/types:urus_types_ts_proto",
+    ],
+)

@@ -1,0 +1,66 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test", "gomock")
+
+go_library(
+    name = "config",
+    srcs = [
+        "config.go",
+        "deps.go",
+        "parser.go",
+    ],
+    importpath = "urus.city/projects/hardware/blinker/config",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/blinker",
+        "//projects/hardware/blinker/actions",
+        "//projects/hardware/blinker/actions/gpio",
+        "//projects/hardware/blinker/sink",
+        "//projects/hardware/common/yamlconfig",
+        "//projects/hardware/engine/config",
+        "//projects/hardware/engine/config/factory",
+        "//projects/hardware/engine/config/parsed",
+        "//projects/hardware/engine/processor",
+        "//projects/hardware/engine/processor/store/blackhole",
+        "//projects/hardware/engine/runner",
+        "//projects/hardware/engine/source",
+        "//projects/hardware/wirenboard/gpio",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+    ],
+)
+
+go_test(
+    name = "config_test",
+    srcs = [
+        "deps_mock_test.go",
+        "parser_test.go",
+    ],
+    data = glob(["testdata/**"]),
+    embed = [":config"],
+    deps = [
+        "//common/go/errctx",
+        "//projects/hardware/blinker",
+        "//projects/hardware/blinker/actions",
+        "//projects/hardware/blinker/testutils",
+        "//projects/hardware/engine/config",
+        "//projects/hardware/engine/config/factory",
+        "//projects/hardware/engine/config/parsed",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_golang_mock//gomock:go_default_library",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_stretchr_testify//require",
+        "@org_golang_x_sync//errgroup",
+    ],
+)
+
+gomock(
+    name = "deps_mock",
+    out = "deps_mock_test.go",
+    library = ":config",
+    package = "config",
+    self_package = "urus.city/projects/hardware/blinker/config",
+    source = "deps.go",
+)

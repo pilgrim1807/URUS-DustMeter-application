@@ -1,0 +1,38 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "onegas",
+    srcs = ["driver.go"],
+    importpath = "urus.city/projects/hardware/sensors/thingenix/onegas",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/devices/filters",
+        "//projects/hardware/devices/thingenix/common/gas_type",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "//projects/hardware/sensors/thingenix",
+        "//projects/hardware/sensors/thingenix/commands",
+        "//projects/hardware/sensors/thingenix/decoders/onegas",
+        "//projects/hardware/sensors/thingenix/sensors",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_test(
+    name = "onegas_test",
+    srcs = ["driver_test.go"],
+    embed = [":onegas"],
+    deps = [
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/common/checksums/crc16modbus",
+        "//projects/hardware/devices/thingenix/common/gas_type",
+        "//projects/hardware/devices/thingenix/onegas",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/sensors/thingenix/decoders/onegas",
+        "@com_github_stretchr_testify//require",
+    ],
+)

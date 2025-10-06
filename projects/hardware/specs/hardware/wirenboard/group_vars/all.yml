@@ -1,0 +1,22 @@
+---
+ansible_connection: ssh
+
+gateway_ssh_port: 22
+gateway_ssh_host: ssh-gateway.svc.hw.urusit.com
+gateway_ssh_user: '{{ inventory_hostname }}'
+
+allow_users:
+  - gurgen
+  - ok32
+  - yakimov
+  - fedalidskij
+
+python_go_architecture_mapping:
+  x86_64: amd64
+  armv7l: arm
+  arm64: arm64
+
+ssh_add_tunnel_only_group: false
+
+pull_api_cert: ''
+pull_api_key: ''

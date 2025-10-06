@@ -1,0 +1,45 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "http",
+    srcs = [
+        "config.go",
+        "sender.go",
+    ],
+    importpath = "urus.city/projects/hardware/senders/http",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/helpers/slice",
+        "//projects/hardware/locators",
+        "//projects/hardware/senders",
+        "//projects/hardware/senders/http/registry",
+        "//projects/hardware/senders/http/schemata/mosreg",
+        "//projects/hardware/senders/http/schemata/thingenix",
+        "//projects/hardware/sensors",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_go_ozzo_ozzo_validation_v4//is",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_test(
+    name = "http_test",
+    srcs = [
+        "config_test.go",
+        "sender_test.go",
+    ],
+    data = glob(["testdata/**"]),
+    embed = [":http"],
+    deps = [
+        "//common/go/validationx/test_utils",
+        "//projects/hardware/locators",
+        "//projects/hardware/sensors",
+        "@com_github_labstack_echo_v4//:echo",
+        "@com_github_labstack_echo_v4//middleware",
+        "@com_github_sirupsen_logrus//:logrus",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+        "@com_github_stretchr_testify//suite",
+    ],
+)

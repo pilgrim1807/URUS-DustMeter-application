@@ -1,0 +1,12 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "scylladb",
+    srcs = ["scylladb.go"],
+    importpath = "urus.city/common/go/db/scylladb",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_gocql_gocql//:gocql",
+    ],
+)

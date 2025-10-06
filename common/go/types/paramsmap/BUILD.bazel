@@ -1,0 +1,21 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "paramsmap",
+    srcs = ["pmap.go"],
+    importpath = "urus.city/common/go/types/paramsmap",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_mitchellh_mapstructure//:mapstructure",
+        "@com_github_pkg_errors//:errors",
+        "@in_gopkg_yaml_v3//:yaml_v3",
+    ],
+)
+
+go_test(
+    name = "paramsmap_test",
+    srcs = ["pmap_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":paramsmap"],
+    deps = ["@com_github_stretchr_testify//suite"],
+)

@@ -1,0 +1,15 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "generic_lib",
+    srcs = ["lib.go"],
+    importpath = "urus.city/common/go/examples/generics/generic_lib",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "generic_lib_test",
+    srcs = ["lib_test.go"],
+    embed = [":generic_lib"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

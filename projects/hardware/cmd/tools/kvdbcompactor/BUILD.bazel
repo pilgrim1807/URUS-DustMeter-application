@@ -1,0 +1,30 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "kvdbcompactor_lib",
+    srcs = ["main.go"],
+    importpath = "urus.city/projects/hardware/cmd/tools/kvdbcompactor",
+    visibility = ["//visibility:private"],
+    deps = [
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+        "@io_etcd_go_bbolt//:bbolt",
+    ],
+)
+
+go_binary(
+    name = "kvdbcompactor",
+    embed = [":kvdbcompactor_lib"],
+    visibility = ["//visibility:public"],
+)
+
+go_binary(
+    name = "kvdbcompactor_linux_arm",
+    embed = [":kvdbcompactor_lib"],
+    goarch = "arm",
+    goos = "linux",
+    pure = "on",
+    static = "on",
+    visibility = ["//visibility:public"],
+    x_defs = {"main.Version": "{COMMIT_COUNTER}"},
+)

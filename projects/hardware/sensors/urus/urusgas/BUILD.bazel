@@ -1,0 +1,30 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "urusgas",
+    srcs = [
+        "channels.go",
+        "driver.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/urus/urusgas",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "//projects/hardware/sensors/modbus",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "urusgas_test",
+    srcs = ["driver_test.go"],
+    embed = [":urusgas"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/sensors/modbus",
+        "@com_github_stretchr_testify//require",
+    ],
+)

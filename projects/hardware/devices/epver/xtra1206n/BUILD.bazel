@@ -1,0 +1,23 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "xtra1206n",
+    srcs = [
+        "data.go",
+        "helpers.go",
+    ],
+    importpath = "urus.city/projects/hardware/devices/epver/xtra1206n",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/devices/data",
+        "//projects/hardware/devices/helpers",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "xtra1206n_test",
+    srcs = ["data_test.go"],
+    embed = [":xtra1206n"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

@@ -1,0 +1,14 @@
+[Unit]
+Description=Ecomon2 thermo service
+Requires=network.target remote-fs.target
+After=network.target remote-fs.target device-proxy.service
+
+[Service]
+Type=simple
+User=ecomon2
+Group=ecomon2
+ExecStart=/usr/sbin/ecomon2-thermo
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

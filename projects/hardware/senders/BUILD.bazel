@@ -1,0 +1,27 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "senders",
+    srcs = [
+        "registry.go",
+        "sender.go",
+    ],
+    importpath = "urus.city/projects/hardware/senders",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/locators",
+        "//projects/hardware/sensors",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "senders_test",
+    srcs = ["registry_test.go"],
+    embed = [":senders"],
+    deps = [
+        "//projects/hardware/locators",
+        "//projects/hardware/sensors",
+        "@com_github_stretchr_testify//require",
+    ],
+)

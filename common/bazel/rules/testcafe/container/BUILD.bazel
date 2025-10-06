@@ -1,0 +1,62 @@
+load("@io_bazel_rules_docker//container:container.bzl", "container_image", "container_layer")
+load("@bazel_tools//tools/build_defs/pkg:pkg.bzl", "pkg_tar")
+load("@io_bazel_rules_docker//contrib:test.bzl", "container_test")
+
+pkg_tar(
+    name = "conf",
+    srcs = glob(["conf/**/*"]),
+    mode = "0644",
+    package_dir = "/",
+    strip_prefix = "conf",
+)
+
+container_layer(
+    name = "conf_layer",
+    tars = [":conf"],
+)
+
+container_image(
+    name = "docker_image_amd64",
+    architecture = "amd64",
+    base = "//infra/containers/base/focal:focal.tar",
+    directory = "/",
+    layers = [
+        "//infra/tools/common/layers/browsers/chromium:layer_amd64",
+        "//infra/tools/common/layers/browsers/chromium:ffmpeg_layer_amd64",
+        "//infra/tools/common/layers/browsers/firefox:layer_amd64",
+        "//infra/tools/common/layers/browsers/deps",
+        ":conf_layer",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+container_image(
+    name = "docker_image_arm64",
+    architecture = "arm64",
+    base = "//infra/containers/base/focal:focal.tar",
+    directory = "/",
+    layers = [
+        "//infra/tools/common/layers/browsers/chromium:layer_arm64",
+        "//infra/tools/common/layers/browsers/chromium:ffmpeg_layer_arm64",
+        "//infra/tools/common/layers/browsers/firefox:layer_arm64",
+        "//infra/tools/common/layers/browsers/deps",
+        ":conf_layer",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+container_test(
+    name = "docker_default_test_arm64",
+    timeout = "long",
+    configs = ["//common/bazel/helpers/tests:test-browser-deps-arm64.yaml"],
+    image = ":docker_image_arm64",
+    target_compatible_with = ["@platforms//cpu:arm64"],
+)
+
+container_test(
+    name = "docker_default_test_amd64",
+    timeout = "long",
+    configs = ["//common/bazel/helpers/tests:test-browser-deps-amd64.yaml"],
+    image = ":docker_image_amd64",
+    target_compatible_with = ["@platforms//cpu:x86_64"],
+)

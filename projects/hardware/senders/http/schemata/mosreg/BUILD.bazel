@@ -1,0 +1,31 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "mosreg",
+    srcs = [
+        "v1.go",
+        "v2.go",
+    ],
+    importpath = "urus.city/projects/hardware/senders/http/schemata/mosreg",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/locators",
+        "//projects/hardware/senders/http/registry",
+        "//projects/hardware/sensors",
+    ],
+)
+
+go_test(
+    name = "mosreg_test",
+    srcs = [
+        "v1_test.go",
+        "v2_test.go",
+    ],
+    data = glob(["testdata/**"]),
+    embed = [":mosreg"],
+    deps = [
+        "//projects/hardware/locators",
+        "//projects/hardware/sensors",
+        "@com_github_stretchr_testify//require",
+    ],
+)

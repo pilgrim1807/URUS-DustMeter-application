@@ -1,0 +1,17 @@
+---
+schemaVersion: 2.0.0
+fileExistenceTests:
+- name: 'validate /usr/bin/netcat file'
+  path: '/usr/bin/netcat'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+
+- name: 'validate /etc/alternatives/netcat file'
+  path: '/etc/alternatives/netcat'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+
+- name: 'validate /bin/nc.openbsd file'
+  path: '/bin/nc.openbsd'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'

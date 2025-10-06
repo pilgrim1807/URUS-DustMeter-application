@@ -1,0 +1,28 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "openvpn",
+    srcs = ["openvpn.go"],
+    importpath = "urus.city/projects/hardware/controller/updater/actions/openvpn",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/types/paramsmap",
+        "//projects/hardware/controller/updater/actions",
+        "//projects/hardware/vpn/openvpn",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_labstack_gommon//log",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "openvpn_test",
+    srcs = ["openvpn_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":openvpn"],
+    deps = [
+        "//common/go/types/paramsmap",
+        "//projects/hardware/vpn/openvpn",
+        "@com_github_stretchr_testify//require",
+    ],
+)

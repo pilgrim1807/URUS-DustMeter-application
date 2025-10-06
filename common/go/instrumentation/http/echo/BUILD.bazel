@@ -1,0 +1,12 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "echo",
+    srcs = ["echo.go"],
+    importpath = "urus.city/common/go/instrumentation/http/echo",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_labstack_echo_v4//:echo",
+        "@io_opencensus_go//plugin/ochttp",
+    ],
+)

@@ -1,0 +1,40 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "rgis",
+    srcs = [
+        "config.go",
+        "dto.go",
+        "rgis.go",
+    ],
+    importpath = "urus.city/projects/hardware/senders/rgis",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/locators",
+        "//projects/hardware/senders",
+        "//projects/hardware/sensors",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_go_ozzo_ozzo_validation_v4//is",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_test(
+    name = "rgis_test",
+    srcs = [
+        "config_test.go",
+        "rgis_test.go",
+    ],
+    embed = [":rgis"],
+    deps = [
+        "//common/go/validationx/test_utils",
+        "//projects/hardware/senders",
+        "//projects/hardware/sensors",
+        "@com_github_labstack_echo_v4//:echo",
+        "@com_github_labstack_echo_v4//middleware",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+        "@com_github_stretchr_testify//suite",
+    ],
+)

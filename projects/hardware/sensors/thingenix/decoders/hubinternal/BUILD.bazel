@@ -1,0 +1,29 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "hubinternal",
+    srcs = [
+        "channels.go",
+        "decoder.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/thingenix/decoders/hubinternal",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/devices/thingenix/hub",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/sensors/thingenix/decoders",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "hubinternal_test",
+    srcs = ["decoder_test.go"],
+    embed = [":hubinternal"],
+    deps = [
+        "//projects/hardware/devices/thingenix/hub",
+        "//projects/hardware/engine/data",
+        "@com_github_stretchr_testify//require",
+    ],
+)

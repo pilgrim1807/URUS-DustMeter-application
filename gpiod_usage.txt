@@ -1,0 +1,7 @@
+projects/hardware/wirenboard/gpio/io_test.go
+projects/hardware/wirenboard/gpio/io.go
+projects/hardware/wirenboard/gpio/provider_mock.go
+projects/hardware/wirenboard/gpio/provider.go
+projects/hardware/wirenboard/gpio/wb7/events.go
+projects/hardware/wirenboard/gpio/wb6/events_test.go
+projects/hardware/wirenboard/gpio/wb6/events.go

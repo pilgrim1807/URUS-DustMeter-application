@@ -1,0 +1,14 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "jaeger",
+    srcs = ["jaeger.go"],
+    importpath = "urus.city/common/go/instrumentation/jaeger",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@io_opencensus_go//examples/exporter",
+        "@io_opencensus_go//stats/view",
+        "@io_opencensus_go//trace",
+        "@io_opencensus_go_contrib_exporter_jaeger//:jaeger",
+    ],
+)

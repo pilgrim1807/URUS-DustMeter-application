@@ -1,0 +1,61 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_clippy", "rust_test")
+load("@io_bazel_rules_docker//rust:image.bzl", "rust_image")
+load("@io_bazel_rules_docker//container:container.bzl", "container_push")
+
+rust_binary(
+    name = "retriever_rs",
+    srcs = glob(["src/**/*.rs"]),
+    edition = "2021",
+    deps = [
+        "@crate_index//:anyhow",
+        "@crate_index//:axum",
+        "@crate_index//:chrono",
+        "@crate_index//:config",
+        "@crate_index//:env_logger",
+        "@crate_index//:log",
+        "@crate_index//:scylla",
+        "@crate_index//:serde",
+        "@crate_index//:tokio",
+        "@crate_index//:tower",
+        "@crate_index//:tower-http",
+    ],
+)
+
+rust_test(
+    name = "test_all",
+    crate = ":retriever_rs",
+    edition = "2021",
+    deps = [
+        "//testutils/rust/docker",
+        "//testutils/rust/docker/wrappers/scylladb",
+        "@crate_index//:env_logger",
+        "@crate_index//:hyper",
+        "@crate_index//:mime",
+        "@crate_index//:serde_json",
+    ],
+)
+
+rust_clippy(
+    name = "clippy",
+    testonly = True,
+    deps = [
+        ":retriever_rs",
+        ":test_all",
+    ],
+)
+
+# FIXME: rust_image can not build docker image on macos
+# see: https://github.com/bazelbuild/rules_docker/issues/2108
+rust_image(
+    name = "retriever_rs_img",
+    binary = ":retriever_rs",
+)
+
+container_push(
+    name = "push_retriever_rs_img",
+    format = "Docker",
+    image = ":retriever_rs_img",
+    registry = "registry.svc.urusit.com",
+    repository = "common/rust/examples/retriever_rs",
+    tag = "{COMMIT_COUNTER}",
+)

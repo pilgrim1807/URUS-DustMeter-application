@@ -1,0 +1,11 @@
+---
+schemaVersion: 2.0.0
+fileExistenceTests:
+- name: 'validate /usr/bin/java file'
+  path: '/usr/bin/java'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/lib/jvm/java-11-openjdk-amd64/bin/java file'
+  path: '/usr/lib/jvm/java-11-openjdk-amd64/bin/java'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'

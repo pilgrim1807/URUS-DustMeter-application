@@ -1,0 +1,36 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "time_helpers",
+    srcs = [
+        "holey_interval.go",
+        "infinity.go",
+        "time_helpers.go",
+        "time_interval.go",
+        "time_interval_serde.go",
+        "time_interval_validation.go",
+    ],
+    importpath = "urus.city/common/go/types/time_helpers",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_google_go_intervals//timespanset",
+        "@com_github_lib_pq//:pq",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "time_helpers_test",
+    size = "small",
+    srcs = [
+        "holey_interval_test.go",
+        "infinity_test.go",
+        "time_helpers_test.go",
+        "time_interval_serde_test.go",
+        "time_interval_test.go",
+        "time_interval_validation_test.go",
+    ],
+    embed = [":time_helpers"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

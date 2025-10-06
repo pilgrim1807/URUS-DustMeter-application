@@ -1,0 +1,11 @@
+---
+schemaVersion: 2.0.0
+fileExistenceTests:
+- name: 'validate /usr/bin/python2 file'
+  path: '/usr/bin/python2'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/python2.7 file'
+  path: '/usr/bin/python2.7'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'

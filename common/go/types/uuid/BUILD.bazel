@@ -1,0 +1,30 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "uuid",
+    srcs = [
+        "defaultimpl.go",
+        "mock.go",
+        "stub.go",
+        "uuid.go",
+    ],
+    importpath = "urus.city/common/go/types/uuid",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_google_uuid//:uuid",
+        "@com_github_stretchr_testify//mock",
+    ],
+)
+
+go_test(
+    name = "uuid_test",
+    srcs = [
+        "defaultimpl_test.go",
+        "stub_test.go",
+    ],
+    embed = [":uuid"],
+    deps = [
+        "@com_github_google_uuid//:uuid",
+        "@com_github_stretchr_testify//require",
+    ],
+)

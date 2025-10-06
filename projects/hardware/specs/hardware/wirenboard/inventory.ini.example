@@ -1,0 +1,19 @@
+[gateways]
+ssh-gateway.svc.hw.urusit.com ansible_host='{{ inventory_hostname }}' ansible_become=true ansible_become_method=sudo
+
+[controllers]
+; Raspberry PI initial setup example
+; rpi-b827eba8284b num_id=11 ansible_host=192.168.1.244 ansible_user=pi   ansible_become=true ansible_become_method=sudo ansible_sudo_pass=raspberry ecomon2_controller_access_token=XXXXXX
+
+; VM initial setup
+;  vm-001c42d43b80 num_id=12 ansible_host=10.211.55.163 ansible_user=user ansible_become=true ansible_become_method=sudo ansible_sudo_pass=password  ecomon2_controller_access_token=XXXXXX
+
+; VM 2nd+ pass to adjust configuration
+; vm-001c42d43b80  num_id=12 ansible_host=10.211.55.163 ecomon2_controller_access_token=XXXXXX
+
+;example for wirenboards v6.7:
+;wb-e8eb1b343d59 ansible_host=10.0.0.199 num_id=16 ansible_user=root ecomon2_controller_access_token= ansible_password=wirenboard wb_modem_slot=wb67-wbc wb_modem_module="wbc-4g-usb"
+;wb-e8eb1b343f61 ansible_host=10.0.0.95 num_id=17 ansible_user=root ecomon2_controller_access_token= ansible_password=wirenboard wb_modem_slot=wb67-wbc wb_modem_module="wbc-4g-usb"
+
+;example for wirenboards v7.2:
+;wb-e8eb1b343d59 ansible_host=10.0.0.199 num_id=16 ansible_user=root ecomon2_controller_access_token= ansible_password=wirenboard wb_modem_slot=wb72-wbc wb_modem_module="wbc-4g-usb" pull_api_cert=data/certs/wb-wb-e8eb1b343d59/self_signed.crt pull_api_key=data/certs/wb-wb-e8eb1b343d59/self_signed.crt

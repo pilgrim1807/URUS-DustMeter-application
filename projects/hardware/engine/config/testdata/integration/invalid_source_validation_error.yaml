@@ -1,0 +1,6 @@
+sources:
+  # the err context should point here:
+  - name: active01
+    kind: test_active_source
+    options:
+      # missing some required fields

@@ -1,0 +1,85 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+load("//common/bazel/rules/release_artefacts:gcs.bzl", "gcs_upload")
+
+go_library(
+    name = "controller2_lib",
+    srcs = [
+        "main.go",
+        "storage.go",
+        "storage_badger.go",
+        "storage_bbolt.go",
+        "storage_sqlite.go",
+    ],
+    importpath = "urus.city/projects/hardware/cmd/controller2",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//common/go/generics",
+        "//common/go/runmain",
+        "//common/go/serde",
+        "//common/go/sync/timers",
+        "//projects/hardware/cmd/controller2/config",
+        "//projects/hardware/deviceproxy/api/v1/client",
+        "//projects/hardware/engine/config",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/data/serde",
+        "//projects/hardware/engine/ext/config/aggregate",
+        "//projects/hardware/engine/ext/config/gpio/parser",
+        "//projects/hardware/engine/ext/config/locator",
+        "//projects/hardware/engine/ext/config/processor",
+        "//projects/hardware/engine/ext/config/serial/parser",
+        "//projects/hardware/engine/ext/config/sink",
+        "//projects/hardware/engine/ext/config/source",
+        "//projects/hardware/engine/ext/config/source/pollable_sources",
+        "//projects/hardware/engine/ext/source/deviceproxy",
+        "//projects/hardware/engine/processor",
+        "//projects/hardware/kv",
+        "//projects/hardware/kv/backends/badger",
+        "//projects/hardware/kv/backends/bbolt",
+        "//projects/hardware/kv/backends/sqlite",
+        "//projects/hardware/kv/nsdb",
+        "//projects/hardware/kv/push/qregistry",
+        "//projects/hardware/pull/api/server",
+        "//projects/hardware/pull/tsdbregistry",
+        "//projects/hardware/sensors/linux/cpu",
+        "//projects/hardware/sensors/w1",
+        "//projects/hardware/thermo/api/v1/client",
+        "@com_github_dgraph_io_badger_v4//:badger",
+        "@com_github_dgraph_io_badger_v4//options",
+        "@com_github_mattn_go_sqlite3//:go-sqlite3",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+        "@com_github_sirupsen_logrus//:logrus",
+        "@io_etcd_go_bbolt//:bbolt",
+    ],
+)
+
+go_binary(
+    name = "controller2",
+    embed = [":controller2_lib"],
+    visibility = ["//visibility:public"],
+    x_defs = {"main.Version": "{COMMIT_COUNTER}"},
+)
+
+go_binary(
+    name = "controller2_linux_arm",
+    cgo = True,
+    embed = [":controller2_lib"],
+    goarch = "arm",
+    goos = "linux",
+    pure = "off",
+    # set 'race' to 'off', otherwise it would crash on
+    #   bazel test --@io_bazel_rules_go//go/config:race //...
+    # (like we do it on CI)
+    race = "off",
+    static = "off",
+    visibility = ["//visibility:public"],
+    x_defs = {"main.Version": "{COMMIT_COUNTER}"},
+)
+
+gcs_upload(
+    name = "publish_controller2_linux_arm",
+    src = ":controller2_linux_arm",
+    create_sha256_file = True,
+    destination = "s3://controller-assets/controller/{COMMIT_COUNTER}/controller2_linux_arm",
+    recheck = True,
+)

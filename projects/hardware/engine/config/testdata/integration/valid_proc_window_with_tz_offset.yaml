@@ -1,0 +1,28 @@
+timezone_offset: -50ms # if we want to align window offsets properly
+sources:
+  - name: active01
+    kind: test_active_source
+    options:
+      emission_period: 400ms
+
+processors:
+  - name: proc01
+    kind: window
+    options:
+      size: 500ms
+      aggregate_kind: math::mean
+      aggregate_options:
+        channels:
+          - in: active01/a
+            out: a_avg
+
+sinks:
+  - name: sink01
+    export_channels:
+      - channel: proc01/a_avg
+
+    push:
+      enabled: true
+      kind: test_sink
+      options:
+        test_handle: sink01

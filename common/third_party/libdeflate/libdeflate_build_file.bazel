@@ -1,0 +1,25 @@
+load("@rules_foreign_cc//foreign_cc:defs.bzl", "make")
+
+filegroup(
+    name = "srcs",
+    srcs = glob(["**/*"]),
+)
+
+make(
+    name = "libdeflate",
+    env = select({
+        "@platforms//os:osx": {
+            "AR": "ar",
+            "DISABLE_SHARED": "1",
+        },
+        "//conditions:default": {
+            "DISABLE_SHARED": "1",
+        },
+    }),
+    lib_source = ":srcs",
+    out_static_libs = [
+        "libdeflate.a",
+    ],
+    out_include_dir = "include",
+    visibility = ["//visibility:public"],
+)

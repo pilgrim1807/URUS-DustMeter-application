@@ -1,0 +1,20 @@
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(roboto.woff) format('woff');
+  }
+
+span {
+    font-family: 'Roboto', sans-serif;
+}
+
+button {
+    border: 0;
+    border-radius: 5px;
+    padding: 5px;
+    background-color: #ccc;
+    color: #000;
+    font-family: 'Roboto', sans-serif;
+}

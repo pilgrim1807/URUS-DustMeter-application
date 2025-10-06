@@ -1,0 +1,14 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "freeport",
+    srcs = ["freeport.go"],
+    importpath = "urus.city/common/go/helpers/freeport",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "freeport_test",
+    srcs = ["freeport_test.go"],
+    embed = [":freeport"],
+)

@@ -1,0 +1,57 @@
+---
+- hosts:
+    - all
+  gather_facts: no
+  tasks:
+    - name: gather facts
+      setup: gather_subset=all
+    - include: playbooks/common.yaml
+  handlers:
+    - name: sshd restart
+      service:
+        name: ssh
+        enabled: yes
+        state: restarted
+    - name: ntp restart
+      service:
+        name: ntp
+        enabled: true
+        state: restarted
+- hosts:
+    - controllers
+  gather_facts: no
+  tasks:
+    - name: gather facts
+      setup: gather_subset=all
+    - include: playbooks/autossh.yaml
+    - include: playbooks/wirenboard.yaml
+    - include: playbooks/ecomon2-controller.yaml
+  handlers:
+    - name: autossh restart
+      service:
+        name: autossh
+        enabled: yes
+        state: restarted
+    - name: ecomon2-controller restart
+      service:
+        name: ecomon2-controller
+        enabled: yes
+        state: restarted
+    - name: device-proxy restart
+      service:
+        name: device-proxy
+        enabled: yes
+        state: restarted
+    - name: ecomon2-blinker restart
+      service:
+        name: ecomon2-blinker
+        enabled: yes
+        state: restarted
+- hosts:
+    - gateways
+  gather_facts: no
+  tasks:
+    - name: gather facts
+      setup: gather_subset=all
+    - include: playbooks/gateway.yaml
+    - include: playbooks/autossh-gateway.yaml

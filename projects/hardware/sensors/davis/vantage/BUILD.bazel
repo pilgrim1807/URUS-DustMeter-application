@@ -1,0 +1,45 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "vantage",
+    srcs = [
+        "channels.go",
+        "decoder.go",
+        "driver.go",
+        "loop2_decoder.go",
+        "loop_decoder.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/davis/vantage",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/common/checksums/crc16ccitt",
+        "//projects/hardware/devices/davis/vantage",
+        "//projects/hardware/devices/filters",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_test(
+    name = "vantage_test",
+    srcs = [
+        "driver_test.go",
+        "loop2_decoder_test.go",
+        "loop_decoder_test.go",
+    ],
+    embed = [":vantage"],
+    deps = [
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/common/checksums/crc16ccitt",
+        "//projects/hardware/devices/data",
+        "//projects/hardware/devices/davis/vantage",
+        "//projects/hardware/engine/data",
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+    ],
+)

@@ -1,0 +1,8 @@
+{
+    "id": "test-device",
+    "timestamp": "2022-01-02T03:04:05Z",
+    "items": {
+      "test-value": 98.76
+    }
+}
+  

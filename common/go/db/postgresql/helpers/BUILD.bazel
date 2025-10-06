@@ -1,0 +1,13 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "helpers",
+    srcs = ["helpers.go"],
+    importpath = "urus.city/common/go/db/postgresql/helpers",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_Masterminds_squirrel//:squirrel",
+        "@com_github_jinzhu_gorm//:gorm",
+        "@com_github_jmoiron_sqlx//:sqlx",
+    ],
+)

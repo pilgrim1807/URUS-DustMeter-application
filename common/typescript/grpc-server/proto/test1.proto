@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package urus.common.typescript.grpc_server.proto;
+
+message Configuration {
+  uint32 id = 1;
+}
+
+message GetConfigurationRequest {
+  string domain = 1;
+}
+
+message GetConfigurationResponse {
+  Configuration configuration = 1;
+}
+
+service ConfigurationService {
+  rpc GetConfiguration(GetConfigurationRequest) returns (GetConfigurationResponse);
+}

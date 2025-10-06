@@ -1,0 +1,163 @@
+---
+schemaVersion: 2.0.0
+fileExistenceTests:
+- name: 'validate /usr/bin/guestfish file'
+  path: '/usr/bin/guestfish'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/guestmount file'
+  path: '/usr/bin/guestmount'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/guestunmount file'
+  path: '/usr/bin/guestunmount'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/libguestfs-test-tool file'
+  path: '/usr/bin/libguestfs-test-tool'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-alignment-scan file'
+  path: '/usr/bin/virt-alignment-scan'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-builder file'
+  path: '/usr/bin/virt-builder'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-builder-repository file'
+  path: '/usr/bin/virt-builder-repository'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-cat file'
+  path: '/usr/bin/virt-cat'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-copy-in file'
+  path: '/usr/bin/virt-copy-in'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-copy-out file'
+  path: '/usr/bin/virt-copy-out'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-customize file'
+  path: '/usr/bin/virt-customize'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-df file'
+  path: '/usr/bin/virt-df'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-dib file'
+  path: '/usr/bin/virt-dib'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-diff file'
+  path: '/usr/bin/virt-diff'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-edit file'
+  path: '/usr/bin/virt-edit'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-filesystems file'
+  path: '/usr/bin/virt-filesystems'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-format file'
+  path: '/usr/bin/virt-format'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-get-kernel file'
+  path: '/usr/bin/virt-get-kernel'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-index-validate file'
+  path: '/usr/bin/virt-index-validate'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-inspector file'
+  path: '/usr/bin/virt-inspector'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-list-filesystems file'
+  path: '/usr/bin/virt-list-filesystems'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-list-partitions file'
+  path: '/usr/bin/virt-list-partitions'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-log file'
+  path: '/usr/bin/virt-log'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-ls file'
+  path: '/usr/bin/virt-ls'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-make-fs file'
+  path: '/usr/bin/virt-make-fs'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-p2v-make-disk file'
+  path: '/usr/bin/virt-p2v-make-disk'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-p2v-make-kickstart file'
+  path: '/usr/bin/virt-p2v-make-kickstart'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-p2v-make-kiwi file'
+  path: '/usr/bin/virt-p2v-make-kiwi'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-rescue file'
+  path: '/usr/bin/virt-rescue'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-resize file'
+  path: '/usr/bin/virt-resize'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-sparsify file'
+  path: '/usr/bin/virt-sparsify'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-sysprep file'
+  path: '/usr/bin/virt-sysprep'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-tail file'
+  path: '/usr/bin/virt-tail'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-tar file'
+  path: '/usr/bin/virt-tar'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-tar-in file'
+  path: '/usr/bin/virt-tar-in'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-tar-out file'
+  path: '/usr/bin/virt-tar-out'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-v2v file'
+  path: '/usr/bin/virt-v2v'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-v2v-copy-to-local file'
+  path: '/usr/bin/virt-v2v-copy-to-local'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virt-win-reg file'
+  path: '/usr/bin/virt-win-reg'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/sbin/libguestfs-make-fixed-appliance file'
+  path: '/usr/sbin/libguestfs-make-fixed-appliance'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'

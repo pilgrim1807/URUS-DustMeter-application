@@ -1,0 +1,14 @@
+[Unit]
+Description=Ecomon2 controller service
+Requires=network.target remote-fs.target
+After=network.target remote-fs.target device-proxy.service
+
+[Service]
+Type=simple
+User=ecomon2
+Group=ecomon2
+ExecStart=/usr/sbin/ecomon2-controller -certificate /etc/ecomon2/api-server.crt -certificate-key /etc/ecomon2/api-server.key -device-proxy-enabled -thermo-enabled -kvdb-backend=sqlite
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

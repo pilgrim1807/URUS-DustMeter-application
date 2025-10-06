@@ -1,0 +1,28 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "wirenboard",
+    srcs = [
+        "controller.go",
+        "pins.go",
+    ],
+    importpath = "urus.city/projects/hardware/wirenboard",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/wirenboard/gpio",
+        "//projects/hardware/wirenboard/gpio/wb6",
+        "//projects/hardware/wirenboard/gpio/wb7",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "wirenboard_test",
+    srcs = ["controller_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":wirenboard"],
+    deps = [
+        "//projects/hardware/wirenboard/gpio",
+        "@com_github_stretchr_testify//require",
+    ],
+)

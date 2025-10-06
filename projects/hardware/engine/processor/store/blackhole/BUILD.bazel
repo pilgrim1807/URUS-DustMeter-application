@@ -1,0 +1,9 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "blackhole",
+    srcs = ["blackhole_store.go"],
+    importpath = "urus.city/projects/hardware/engine/processor/store/blackhole",
+    visibility = ["//visibility:public"],
+    deps = ["//projects/hardware/engine/processor"],
+)

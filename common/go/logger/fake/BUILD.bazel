@@ -1,0 +1,20 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "fake",
+    srcs = ["fake.go"],
+    importpath = "urus.city/common/go/logger/fake",
+    visibility = ["//visibility:public"],
+    deps = ["//common/go/logger"],
+)
+
+go_test(
+    name = "fake_test",
+    size = "small",
+    srcs = ["fake_test.go"],
+    embed = [":fake"],
+    deps = [
+        "//common/go/logger",
+        "@com_github_stretchr_testify//suite",
+    ],
+)

@@ -1,0 +1,35 @@
+load("@rules_rust//rust:defs.bzl", "rust_clippy", "rust_library", "rust_test")
+
+rust_library(
+    name = "assert",
+    srcs = [
+        "file_equal.rs",
+        "lib.rs",
+    ],
+    edition = "2018",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@crate_index//:anyhow",
+        "@crate_index//:assert-json-diff",
+        "@crate_index//:serde_json",
+        "@crate_index//:serde_yaml",
+        "@crate_index//:sha2",
+    ],
+)
+
+rust_test(
+    name = "test",
+    size = "small",
+    crate = ":assert",
+    data = [
+        "//common/rust/testing/assert/testdata",
+    ],
+)
+
+rust_clippy(
+    name = "test_clippy",
+    testonly = True,
+    deps = [
+        ":assert",
+    ],
+)

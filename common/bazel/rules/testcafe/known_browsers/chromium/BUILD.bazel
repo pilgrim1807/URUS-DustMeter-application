@@ -1,0 +1,8 @@
+load("//common/bazel/rules/extract:defs.bzl", "extract")
+
+extract(
+    name = "chromium_osx_amd64",
+    src = "@browser_chromium_osx_amd64//file",
+    target_compatible_with = ["@platforms//os:osx"],
+    visibility = ["//visibility:public"],
+)

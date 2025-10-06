@@ -1,0 +1,16 @@
+# some comment to shift the line number
+processors:
+  - name: do_some_nesting
+    kind: pipeline
+    options:
+      children:
+        - kind: fanout
+          options:
+            children:
+              # the err context should point here:
+              - kind: UNKNOWNKIND
+                options:
+                  # it references chennal which are not avaliable
+                  in_channel_x: active01/a
+                  in_channel_y: active01/b
+                  out_channel: sum

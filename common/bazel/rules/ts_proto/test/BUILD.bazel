@@ -1,0 +1,14 @@
+load("//common/bazel/rules/jest:defs.bzl", "jest_test")
+
+jest_test(
+    name = "test",
+    srcs = [
+        "proto.test.ts",
+    ],
+    deps = [
+        "//:node_modules/@grpc/grpc-js",
+        "//:node_modules/@protobuf-ts",
+        "//:node_modules/@protobuf-ts/grpc-transport",
+        "//common/bazel/rules/ts_proto/test/proto:example_proto_ts",
+    ],
+)

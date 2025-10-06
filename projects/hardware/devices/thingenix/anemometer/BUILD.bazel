@@ -1,0 +1,19 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "anemometer",
+    srcs = ["data.go"],
+    importpath = "urus.city/projects/hardware/devices/thingenix/anemometer",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/devices/helpers",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "anemometer_test",
+    srcs = ["data_test.go"],
+    embed = [":anemometer"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

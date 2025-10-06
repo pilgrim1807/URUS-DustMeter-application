@@ -1,0 +1,9 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "middleware",
+    srcs = ["wrapper.go"],
+    importpath = "urus.city/common/go/http/wrappers/middleware",
+    visibility = ["//visibility:public"],
+    deps = ["@com_github_labstack_echo_v4//:echo"],
+)

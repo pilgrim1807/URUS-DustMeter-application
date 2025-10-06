@@ -1,0 +1,16 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "phone",
+    srcs = ["phone.go"],
+    importpath = "urus.city/common/go/types/phone",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "phone_test",
+    size = "small",
+    srcs = ["phone_test.go"],
+    embed = [":phone"],
+    deps = ["@com_github_stretchr_testify//suite"],
+)

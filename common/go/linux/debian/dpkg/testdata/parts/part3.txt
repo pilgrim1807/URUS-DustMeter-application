@@ -1,0 +1,31 @@
+Package: apt-transport-https
+Status: install ok installed
+Priority: optional
+Section: oldlibs
+Installed-Size: 158
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: all
+Multi-Arch: foreign
+Source: apt
+Version: 2.0.6
+Depends: apt (>= 1.5~alpha4)
+Description: transitional package for https support
+ This is a dummy transitional package - https support has been moved into
+ the apt package in 1.5. It can be safely removed.
+Original-Maintainer: APT Development Team <deity@lists.debian.org>
+
+Package: fonts-adf-accanthis
+Status: install ok installed
+Priority: optional
+Section: fonts
+Installed-Size: 625
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: all
+Multi-Arch: foreign
+Source: fonts-adf
+Version: 0.20190904-1.1
+Description: Accanthis font of the Arkandis Digital Foundry
+ This is the Accanthis font of the Arkandis Digital Foundry. These is a serif
+ font family alternative to Galliard, and Horley oldstyle.
+Original-Maintainer: Gürkan Myczko <gurkan@phys.ethz.ch>
+Homepage: https://arkandis.tuxfamily.org/

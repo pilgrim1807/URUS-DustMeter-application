@@ -1,0 +1,34 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "uruspm",
+    srcs = [
+        "channels.go",
+        "driver.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/urus/uruspm",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/devices/urus/uruspm",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "//projects/hardware/sensors/modbus",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "uruspm_test",
+    srcs = ["driver_test.go"],
+    embed = [":uruspm"],
+    deps = [
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/devices/urus/uruspm",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/sensors/modbus",
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+    ],
+)

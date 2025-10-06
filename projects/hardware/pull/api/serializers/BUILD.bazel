@@ -1,0 +1,22 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "serializers",
+    srcs = ["default.go"],
+    importpath = "urus.city/projects/hardware/pull/api/serializers",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/kv/tsdb",
+        "//projects/hardware/pull/api",
+    ],
+)
+
+go_test(
+    name = "serializers_test",
+    srcs = ["default_test.go"],
+    embed = [":serializers"],
+    deps = [
+        "//projects/hardware/kv/tsdb",
+        "@com_github_stretchr_testify//require",
+    ],
+)

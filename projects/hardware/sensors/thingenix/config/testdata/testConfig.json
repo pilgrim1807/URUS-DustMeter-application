@@ -1,0 +1,4 @@
+{
+    "port_name": "/dev/ttyRS485-1",
+    "format": "PPM_and_mg/m^3"
+}

@@ -1,0 +1,27 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "serde",
+    srcs = ["protobuf.go"],
+    importpath = "urus.city/projects/hardware/engine/data/serde",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/serde",
+        "//common/go/types/timestamp_ms",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/data/serde/proto",
+        "//projects/hardware/engine/schema",
+        "@org_golang_google_protobuf//proto:go_default_library",
+    ],
+)
+
+go_test(
+    name = "serde_test",
+    srcs = ["protobuf_test.go"],
+    embed = [":serde"],
+    deps = [
+        "//common/go/serde",
+        "//projects/hardware/engine/data",
+        "@com_github_stretchr_testify//require",
+    ],
+)

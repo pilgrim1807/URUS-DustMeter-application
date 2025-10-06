@@ -1,0 +1,31 @@
+
+---
+- name: setting hostname
+  hostname: name={{ inventory_hostname }}
+- name: setup /etc/hosts
+  template: src=data/etc/hosts.j2 dest=/etc/hosts
+- name: system upgrade
+  apt: upgrade=dist update_cache=yes
+- name: generate en_US.UTF-8 locale
+  locale_gen: name=en_US.UTF-8 state=present
+- name: set timezone variables
+  copy: content='Etc/UTC' dest=/etc/timezone owner=root group=root mode=0644
+- name: installing apt https support
+  apt: name={{ item }} state=latest
+  with_items:
+    - apt-transport-https
+    - ca-certificates
+- name: configuring sshd
+  template: src=data/etc/ssh/sshd_config.j2 dest=/etc/ssh/sshd_config
+  notify:
+    - sshd restart
+- name: installing ntp daemon package
+  apt: name={{ item }} state=latest
+  with_items:
+    - ntp
+  notify:
+    - ntp restart
+- name: deploy ntpd configuration
+  template: src=data/etc/ntp.conf.j2 dest=/etc/ntp.conf
+  notify:
+    - ntp restart

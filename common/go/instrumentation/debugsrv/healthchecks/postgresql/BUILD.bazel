@@ -1,0 +1,18 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "postgresql",
+    srcs = ["postgresql.go"],
+    importpath = "urus.city/common/go/instrumentation/debugsrv/healthchecks/postgresql",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "postgresql_test",
+    srcs = ["postgresql_test.go"],
+    embed = [":postgresql"],
+    deps = [
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+    ],
+)

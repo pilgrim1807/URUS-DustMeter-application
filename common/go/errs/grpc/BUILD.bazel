@@ -1,0 +1,32 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "grpc",
+    srcs = ["error_mapper.go"],
+    importpath = "urus.city/common/go/errs/grpc",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/errs",
+        "@com_github_grpc_ecosystem_go_grpc_middleware_v2//:go-grpc-middleware",
+        "@org_golang_google_grpc//:go_default_library",
+        "@org_golang_google_grpc//codes",
+        "@org_golang_google_grpc//status",
+    ],
+)
+
+go_test(
+    name = "grpc_test",
+    srcs = ["error_mapper_test.go"],
+    embed = [":grpc"],
+    deps = [
+        "//common/go/errs",
+        "//common/go/errs/grpc/proto",
+        "//common/go/testing/grpctest",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//suite",
+        "@org_golang_google_grpc//:go_default_library",
+        "@org_golang_google_grpc//codes",
+        "@org_golang_google_grpc//status",
+    ],
+)

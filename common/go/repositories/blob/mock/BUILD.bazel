@@ -1,0 +1,12 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "mock",
+    srcs = ["mock.go"],
+    importpath = "urus.city/common/go/repositories/blob/mock",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/repositories/blob",
+        "@com_github_stretchr_testify//mock",
+    ],
+)

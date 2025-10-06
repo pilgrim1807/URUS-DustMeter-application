@@ -1,0 +1,33 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "parallel",
+    srcs = [
+        "runner.go",
+        "runner_options.go",
+        "runner_stats.go",
+    ],
+    importpath = "urus.city/common/go/sync/tasks/parallel",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/sync/tasks",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_prometheus_client_golang//prometheus",
+        "@com_github_prometheus_client_golang//prometheus/promauto",
+        "@org_golang_x_sync//errgroup",
+        "@org_golang_x_sync//semaphore",
+    ],
+)
+
+go_test(
+    name = "parallel_test",
+    srcs = [
+        "runner_stats_test.go",
+        "runner_test.go",
+    ],
+    embed = [":parallel"],
+    deps = [
+        "//common/go/sync/tasks",
+        "@com_github_stretchr_testify//require",
+    ],
+)

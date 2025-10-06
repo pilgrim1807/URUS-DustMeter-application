@@ -1,0 +1,41 @@
+load("@city_urus//common/bazel/rules/cc_executable:defs.bzl", "cc_executable_test")
+
+cc_executable_test(
+    name = "gensquashfs_test",
+    src = "@squashfs-tools-ng//:configure_make_squashfs_tools_ng",
+    args = ["--version"],
+    bin = "gensquashfs",
+    visibility = ["//visibility:public"],
+)
+
+cc_executable_test(
+    name = "rdsquashfs_test",
+    src = "@squashfs-tools-ng//:configure_make_squashfs_tools_ng",
+    args = ["--version"],
+    bin = "rdsquashfs",
+    visibility = ["//visibility:public"],
+)
+
+cc_executable_test(
+    name = "sqfs2tar_test",
+    src = "@squashfs-tools-ng//:configure_make_squashfs_tools_ng",
+    args = ["--version"],
+    bin = "sqfs2tar",
+    visibility = ["//visibility:public"],
+)
+
+cc_executable_test(
+    name = "tar2sqfs_test",
+    src = "@squashfs-tools-ng//:configure_make_squashfs_tools_ng",
+    args = ["--version"],
+    bin = "tar2sqfs",
+    visibility = ["//visibility:public"],
+)
+
+cc_executable_test(
+    name = "sqfsdiff_test",
+    src = "@squashfs-tools-ng//:configure_make_squashfs_tools_ng",
+    args = ["--version"],
+    bin = "sqfsdiff",
+    visibility = ["//visibility:public"],
+)

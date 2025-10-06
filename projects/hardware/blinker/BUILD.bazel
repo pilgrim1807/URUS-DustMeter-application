@@ -1,0 +1,36 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "blinker",
+    srcs = [
+        "blinker.go",
+        "deps.go",
+        "poller.go",
+        "power_led.go",
+    ],
+    importpath = "urus.city/projects/hardware/blinker",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/sync/timers",
+        "//projects/hardware/blinker/actions",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+        "@org_golang_x_sync//errgroup",
+    ],
+)
+
+go_test(
+    name = "blinker_test",
+    srcs = [
+        "blinker_test.go",
+        "poller_test.go",
+    ],
+    embed = [":blinker"],
+    deps = [
+        "//projects/hardware/blinker/actions",
+        "//projects/hardware/blinker/testutils",
+        "@com_github_sirupsen_logrus//:logrus",
+        "@com_github_stretchr_testify//require",
+        "@org_golang_x_sync//errgroup",
+    ],
+)

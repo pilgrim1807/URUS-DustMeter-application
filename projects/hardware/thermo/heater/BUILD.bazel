@@ -1,0 +1,37 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test", "gomock")
+
+go_library(
+    name = "heater",
+    srcs = [
+        "deps.go",
+        "heater.go",
+    ],
+    importpath = "urus.city/projects/hardware/thermo/heater",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/wirenboard/gpio",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+gomock(
+    name = "deps_mock",
+    out = "deps_mock_test.go",
+    library = ":heater",
+    package = "heater",
+    self_package = "urus.city/projects/hardware/thermo/heater",
+    source = "deps.go",
+)
+
+go_test(
+    name = "heater_test",
+    srcs = [
+        "deps_mock_test.go",
+        "heater_test.go",
+    ],
+    embed = [":heater"],
+    deps = [
+        "@com_github_golang_mock//gomock:go_default_library",
+        "@com_github_stretchr_testify//require",
+    ],
+)

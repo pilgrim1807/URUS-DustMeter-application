@@ -1,0 +1,33 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "openconnect-wrapper_lib",
+    srcs = ["main.go"],
+    importpath = "urus.city/projects/hardware/cmd/openconnect-wrapper",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//projects/hardware/vpn/openconnect",
+        "//projects/hardware/vpn/openconnect/wrapper",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_binary(
+    name = "openconnect-wrapper",
+    embed = [":openconnect-wrapper_lib"],
+    visibility = ["//visibility:public"],
+    x_defs = {"main.Version": "{COMMIT_COUNTER}"},
+)
+
+go_binary(
+    name = "openconnect-wrapper_linux_arm",
+    embed = [":openconnect-wrapper_lib"],
+    goarch = "arm",
+    goos = "linux",
+    pure = "on",
+    static = "on",
+    visibility = ["//visibility:public"],
+    x_defs = {"main.Version": "{COMMIT_COUNTER}"},
+)

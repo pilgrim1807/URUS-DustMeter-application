@@ -1,0 +1,32 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "tsdbregistry",
+    srcs = ["tsdb_registry.go"],
+    importpath = "urus.city/projects/hardware/pull/tsdbregistry",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/serde",
+        "//projects/hardware/kv/nsdb",
+        "//projects/hardware/kv/tsdb",
+        "//projects/hardware/pull/api",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+        "@org_golang_x_exp//slices",
+    ],
+)
+
+go_test(
+    name = "tsdbregistry_test",
+    srcs = ["tsdb_resistry_test.go"],
+    embed = [":tsdbregistry"],
+    deps = [
+        "//common/go/serde",
+        "//common/go/types/timestamp_ms",
+        "//projects/hardware/kv/nsdb",
+        "//projects/hardware/kv/testutils/tmpdb",
+        "//projects/hardware/kv/tsdb",
+        "@com_github_stretchr_testify//require",
+    ],
+)

@@ -1,0 +1,28 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "badger",
+    srcs = [
+        "badger.go",
+        "sequence.go",
+        "transaction.go",
+    ],
+    importpath = "urus.city/projects/hardware/kv/backends/badger",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/kv",
+        "@com_github_dgraph_io_badger_v4//:badger",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "badger_test",
+    srcs = ["badger_test.go"],
+    embed = [":badger"],
+    deps = [
+        "//projects/hardware/kv",
+        "//projects/hardware/kv/testutils",
+        "@com_github_dgraph_io_badger_v4//:badger",
+    ],
+)

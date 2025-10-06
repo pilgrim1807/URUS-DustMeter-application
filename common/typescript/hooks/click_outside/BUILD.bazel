@@ -1,0 +1,46 @@
+load("//common/bazel/rules/typescript:defs.bzl", "ts_library")
+load("//common/bazel/rules/jest:defs.bzl", "jest_test")
+load("//common/bazel/rules/tsconfig:defs.bzl", "build_tsconfig")
+
+build_tsconfig(
+    name = "tsconfig",
+    config = {
+        "compilerOptions": {
+            "sourceMap": False,
+            "declaration": True,
+            "composite": True,
+            "types": [],
+        },
+    },
+    extends = "//:tsconfig",
+)
+
+ts_library(
+    name = "click_outside",
+    srcs = [
+        "clickOutside.ts",
+        "index.ts",
+    ],
+    composite = True,
+    declaration = True,
+    tsconfig = ":tsconfig",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//:node_modules/@types/react",
+        "//:node_modules/react",
+    ],
+)
+
+jest_test(
+    name = "test",
+    srcs = [
+        "clickOutside.test.tsx",
+    ],
+    deps = [
+        ":click_outside",
+        "//:node_modules/@testing-library/jest-dom",
+        "//:node_modules/@testing-library/react",
+        "//:node_modules/@types/react",
+        "//:node_modules/react",
+    ],
+)

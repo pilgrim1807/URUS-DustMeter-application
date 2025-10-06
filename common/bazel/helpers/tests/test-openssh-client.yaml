@@ -1,0 +1,7 @@
+---
+schemaVersion: 2.0.0
+fileExistenceTests:
+- name: 'validate /usr/bin/ssh file'
+  path: '/usr/bin/ssh'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'

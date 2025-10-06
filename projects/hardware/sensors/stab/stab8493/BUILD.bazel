@@ -1,0 +1,33 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "stab8493",
+    srcs = [
+        "channels.go",
+        "driver.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/stab/stab8493",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/devices/stab/stab8493",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "//projects/hardware/sensors/modbus",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "stab8493_test",
+    srcs = ["driver_test.go"],
+    embed = [":stab8493"],
+    deps = [
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/devices/stab/stab8493",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/sensors/modbus",
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//require",
+    ],
+)

@@ -1,0 +1,37 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "blinker_lib",
+    srcs = ["main.go"],
+    importpath = "urus.city/projects/hardware/cmd/blinker",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//common/go/runmain",
+        "//projects/hardware/blinker/config",
+        "//projects/hardware/cmd/blinker/config",
+        "//projects/hardware/deviceproxy/api/v1/client",
+        "//projects/hardware/engine/config",
+        "//projects/hardware/engine/ext/config/gpio/parser",
+        "//projects/hardware/engine/ext/config/source",
+        "//projects/hardware/engine/ext/source/deviceproxy",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_binary(
+    name = "blinker",
+    embed = [":blinker_lib"],
+    visibility = ["//visibility:public"],
+)
+
+go_binary(
+    name = "blinker_linux_arm",
+    embed = [":blinker_lib"],
+    goarch = "arm",
+    goos = "linux",
+    pure = "on",
+    static = "on",
+    visibility = ["//visibility:public"],
+    x_defs = {"main.Version": "{COMMIT_COUNTER}"},
+)

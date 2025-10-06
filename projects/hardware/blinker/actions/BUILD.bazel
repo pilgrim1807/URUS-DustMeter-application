@@ -1,0 +1,41 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test", "gomock")
+
+go_library(
+    name = "actions",
+    srcs = [
+        "action_receiver.go",
+        "actions.go",
+        "options.go",
+        "types.go",
+    ],
+    importpath = "urus.city/projects/hardware/blinker/actions",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/sync/timers",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+    ],
+)
+
+go_test(
+    name = "actions_test",
+    srcs = [
+        "action_receiver_test.go",
+        "actions_test.go",
+        "types_mock_test.go",
+    ],
+    embed = [":actions"],
+    deps = [
+        "@com_github_golang_mock//gomock:go_default_library",
+        "@com_github_stretchr_testify//require",
+    ],
+)
+
+gomock(
+    name = "types_mock",
+    out = "types_mock_test.go",
+    library = ":actions",
+    package = "actions",
+    self_package = "urus.city/projects/hardware/blinker/actions",
+    source = "types.go",
+)

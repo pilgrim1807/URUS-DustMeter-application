@@ -1,0 +1,17 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "testutils",
+    srcs = ["factory.go"],
+    importpath = "urus.city/projects/hardware/engine/config/testutils",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/validationx/test_utils",
+        "//projects/hardware/engine/config/factory",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+        "@in_gopkg_yaml_v3//:yaml_v3",
+    ],
+)

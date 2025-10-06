@@ -1,0 +1,38 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "dustmon",
+    srcs = [
+        "channels.go",
+        "config.go",
+        "driver.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/cityair/dustmon",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/devices/cityair/dustmon",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "dustmon_test",
+    srcs = [
+        "config_test.go",
+        "driver_test.go",
+    ],
+    embed = [":dustmon"],
+    deps = [
+        "//common/go/validationx/test_utils",
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_stretchr_testify//require",
+    ],
+)

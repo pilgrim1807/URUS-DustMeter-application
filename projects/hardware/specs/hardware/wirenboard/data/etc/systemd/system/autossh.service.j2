@@ -1,0 +1,15 @@
+[Unit]
+Description=Keep a tunnel to 'autossh' open
+Requires=network.target remote-fs.target
+After=network.target remote-fs.target
+
+[Service]
+Type=forking
+User=autossh
+EnvironmentFile=/etc/default/autossh
+ExecStart=/usr/bin/autossh -f -M 0 -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=false -o ExitOnForwardFailure=yes -p{{ gateway_ssh_port }} -N {{ gateway_ssh_user }}@{{ gateway_ssh_host }} -R {{ num_id }}22:127.0.0.1:{{ ssh_listen_port }}
+ExecStop=/usr/bin/pkill -9 -u autossh
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

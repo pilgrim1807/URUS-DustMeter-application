@@ -1,0 +1,16 @@
+load("//common/bazel/rules/mdbook:defs.bzl", "mdbook")
+load("@bazel_tools//tools/build_defs/pkg:pkg.bzl", "pkg_tar")
+
+mdbook(
+    name = "the_book",
+    srcs = glob(["src/**/*.md"]),
+)
+
+pkg_tar(
+    name = "the_book_tar",
+    srcs = [":the_book"],
+    mode = "0644",
+    package_dir = "/book",
+    strip_prefix = "the_book",
+    visibility = ["//visibility:public"],
+)

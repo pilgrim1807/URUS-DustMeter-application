@@ -1,0 +1,31 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "vantage",
+    srcs = [
+        "data.go",
+        "data_v2.go",
+        "helpers.go",
+        "packet_type.go",
+    ],
+    importpath = "urus.city/projects/hardware/devices/davis/vantage",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/devices/data",
+        "//projects/hardware/devices/helpers",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "vantage_test",
+    srcs = [
+        "data_test.go",
+        "data_v2_test.go",
+    ],
+    embed = [":vantage"],
+    deps = [
+        "@com_github_pkg_errors//:errors",
+        "@com_github_stretchr_testify//require",
+    ],
+)

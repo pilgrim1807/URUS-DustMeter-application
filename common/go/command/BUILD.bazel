@@ -1,0 +1,33 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "command",
+    srcs = [
+        "command_runner.go",
+        "mock.go",
+        "options.go",
+    ],
+    importpath = "urus.city/common/go/command",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_pkg_errors//:errors",
+        "@com_github_stretchr_testify//mock",
+        "@org_golang_x_sync//errgroup",
+    ],
+)
+
+go_test(
+    name = "command_test",
+    srcs = ["command_runner_test.go"],
+    data = [
+        "//common/go/command/testapps/combined",
+        "//common/go/command/testapps/signals",
+        "//common/go/command/testapps/stdio",
+    ],
+    embed = [":command"],
+    deps = [
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//require",
+        "@io_bazel_rules_go//go/tools/bazel:go_default_library",
+    ],
+)

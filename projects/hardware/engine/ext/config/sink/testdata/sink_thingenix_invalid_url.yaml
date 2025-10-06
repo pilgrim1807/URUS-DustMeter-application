@@ -1,0 +1,6 @@
+endpoint: this is not an URL
+token: SECRET_TOKEN
+device_ext_id: some_id
+context: some_context
+latitude_channel: ch_lat
+longitude_channel: ch_lon

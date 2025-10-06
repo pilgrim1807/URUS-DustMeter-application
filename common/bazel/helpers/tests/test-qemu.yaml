@@ -1,0 +1,119 @@
+---
+schemaVersion: 2.0.0
+fileExistenceTests:
+# qemu-system-x86
+- name: 'validate /usr/bin/qemu-system-i386 file'
+  path: '/usr/bin/qemu-system-i386'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/qemu-system-x86_64 file'
+  path: '/usr/bin/qemu-system-x86_64'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+# qemu-system-common
+- name: 'validate /usr/bin/ivshmem-client file'
+  path: '/usr/bin/ivshmem-client'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/ivshmem-server file'
+  path: '/usr/bin/ivshmem-server'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/qemu-pr-helper file'
+  path: '/usr/bin/qemu-pr-helper'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/virtfs-proxy-helper file'
+  path: '/usr/bin/virtfs-proxy-helper'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+# qemu-system-misc
+- name: 'validate /usr/bin/qemu-system-alpha file'
+  path: '/usr/bin/qemu-system-alpha'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/qemu-system-cris file'
+  path: '/usr/bin/qemu-system-cris'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/qemu-system-hppa file'
+  path: '/usr/bin/qemu-system-hppa'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/qemu-system-lm32 file'
+  path: '/usr/bin/qemu-system-lm32'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/qemu-system-m68k file'
+  path: '/usr/bin/qemu-system-m68k'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/qemu-system-microblaze file'
+  path: '/usr/bin/qemu-system-microblaze'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/qemu-system-microblazeel file'
+  path: '/usr/bin/qemu-system-microblazeel'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/qemu-system-moxie file'
+  path: '/usr/bin/qemu-system-moxie'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/qemu-system-nios2 file'
+  path: '/usr/bin/qemu-system-nios2'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/qemu-system-or1k file'
+  path: '/usr/bin/qemu-system-or1k'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/qemu-system-riscv32 file'
+  path: '/usr/bin/qemu-system-riscv32'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/qemu-system-riscv64 file'
+  path: '/usr/bin/qemu-system-riscv64'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/qemu-system-sh4 file'
+  path: '/usr/bin/qemu-system-sh4'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/qemu-system-sh4eb file'
+  path: '/usr/bin/qemu-system-sh4eb'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/qemu-system-tricore file'
+  path: '/usr/bin/qemu-system-tricore'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/qemu-system-unicore32 file'
+  path: '/usr/bin/qemu-system-unicore32'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/qemu-system-xtensa file'
+  path: '/usr/bin/qemu-system-xtensa'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/qemu-system-xtensaeb file'
+  path: '/usr/bin/qemu-system-xtensaeb'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+# qemu-utils
+- name: 'validate /usr/bin/qemu-img file'
+  path: '/usr/bin/qemu-img'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/qemu-io file'
+  path: '/usr/bin/qemu-io'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/qemu-nbd file'
+  path: '/usr/bin/qemu-nbd'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/sbin/qemu-make-debian-root file'
+  path: '/usr/sbin/qemu-make-debian-root'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'

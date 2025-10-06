@@ -1,0 +1,30 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "anemometer",
+    srcs = [
+        "channels.go",
+        "decoder.go",
+        "decoder_v2.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/thingenix/decoders/anemometer",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/devices/thingenix/anemometer",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/sensors/thingenix/decoders",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "anemometer_test",
+    srcs = ["decoder_test.go"],
+    embed = [":anemometer"],
+    deps = [
+        "//projects/hardware/devices/thingenix/anemometer",
+        "//projects/hardware/engine/data",
+        "@com_github_stretchr_testify//require",
+    ],
+)

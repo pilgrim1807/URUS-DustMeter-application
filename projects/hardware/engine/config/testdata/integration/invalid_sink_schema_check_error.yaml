@@ -1,0 +1,12 @@
+sinks:
+  # the err context should point here:
+  - name: sink01
+    export_channels:
+      - channel: active01/a
+      - channel: active01/b
+
+    push:
+      enabled: true
+      kind: test_sink
+      options:
+        test_handle: sink01

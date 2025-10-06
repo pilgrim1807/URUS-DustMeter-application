@@ -1,0 +1,36 @@
+proxy:
+  pollable_devices:
+    - name: something_delayed
+      kind: delay
+      options:
+        delay: 50ms
+        source:
+          kind: generator::random
+          options:
+            channel: delayed_random
+            multiplier: 1
+
+    - name: something_real
+      kind: serial
+      options:
+        port_name: ttyRS485-1
+        driver: thingenix::onegas
+    - name: something_random
+      kind: generator::random
+      options:
+        channel: some_ch
+        multiplier: 1
+
+serial_ports:
+  - name: ttyRS485-1
+    device: /dev/ttyRS485-1
+    baud_rate: 9600
+    data_bits: 8
+    stop_bits: 1
+    parity_mode: none
+
+gpio:
+  - name: pin10
+    chip: 0
+    pin: 10
+    mode: input

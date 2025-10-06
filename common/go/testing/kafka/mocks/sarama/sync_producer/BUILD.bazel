@@ -1,0 +1,12 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "sync_producer",
+    srcs = ["mock.go"],
+    importpath = "urus.city/common/go/testing/kafka/mocks/sarama/sync_producer",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_shopify_sarama//:sarama",
+        "@com_github_stretchr_testify//mock",
+    ],
+)

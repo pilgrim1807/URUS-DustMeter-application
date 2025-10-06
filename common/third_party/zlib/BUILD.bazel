@@ -1,0 +1,15 @@
+load("@bazel_skylib//rules:build_test.bzl", "build_test")
+
+build_test(
+    name = "zlib_build_test",
+    targets = [
+        "@zlib_lib//:zlib",
+    ],
+)
+
+build_test(
+    name = "minizip_build_test",
+    targets = [
+        "@zlib_lib//:minizip",
+    ],
+)

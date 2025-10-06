@@ -1,0 +1,40 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test", "gomock")
+
+go_library(
+    name = "devices",
+    srcs = [
+        "deps.go",
+        "pollable_source.go",
+        "types.go",
+    ],
+    importpath = "urus.city/projects/hardware/deviceproxy/devices",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+    ],
+)
+
+go_test(
+    name = "devices_test",
+    srcs = [
+        "deps_mock_test.go",
+        "pollable_source_test.go",
+    ],
+    embed = [":devices"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "@com_github_golang_mock//gomock:go_default_library",
+        "@com_github_stretchr_testify//require",
+    ],
+)
+
+gomock(
+    name = "deps_mock",
+    out = "deps_mock_test.go",
+    library = ":devices",
+    package = "devices",
+    source = "deps.go",
+)

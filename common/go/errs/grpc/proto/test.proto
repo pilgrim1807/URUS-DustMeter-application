@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package proto_testdata;
+
+option go_package = "urus.city/common/go/errs/grpc/proto";
+
+message TestRequest {}
+
+message TestResponse {}
+
+service TestService {
+  rpc TestHandler(TestRequest) returns (TestResponse);
+  rpc TestStreamHandler(TestRequest) returns (stream TestResponse);
+}

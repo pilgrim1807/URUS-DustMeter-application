@@ -1,0 +1,36 @@
+thermo:
+  sources:
+    - name: poll
+      kind: poller
+      options:
+        poll_interval: 10s
+        sources:
+          - name: cpu_temp
+            kind: proxy
+            options:
+              device_name: cpu_temp
+          - name: pcb_temp
+            kind: proxy
+            options:
+              device_name: pcb_temp
+          - name: power_status
+            kind: proxy
+            options:
+              device_name: power_status
+  heater:
+    switch: gpio_heater
+    conditions:
+    - condition: neq
+      threshold: 0
+      channel: poll/power_status/value
+      required: true
+    - condition: lte
+      threshold: 80
+      channel: poll/pcb_temp/value
+      required: false
+
+gpio:
+  - name: gpio_heater
+    chip: 1
+    pin: 2
+    mode: fake_output

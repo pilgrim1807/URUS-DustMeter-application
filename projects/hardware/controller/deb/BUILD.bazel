@@ -1,0 +1,111 @@
+load("@rules_pkg//:mappings.bzl", "pkg_attributes", "pkg_files")
+load("//projects/hardware/controller/deb:deb.bzl", "dpkg")
+load("//common/bazel/rules/release_artefacts:gcs.bzl", "gcs_upload")
+load("//common/bazel/rules/sign_artefacts:sign.bzl", "sign")
+load("@bazel_skylib//rules:common_settings.bzl", "string_flag")
+
+pkg_files(
+    name = "binaries",
+    srcs = [
+        "//projects/hardware/cmd/blinker:blinker_linux_arm",
+        "//projects/hardware/cmd/controller-update:controller-update_linux_arm",
+        "//projects/hardware/cmd/controller2:controller2_linux_arm",
+        "//projects/hardware/cmd/device-proxy:device-proxy_linux_arm",
+        "//projects/hardware/cmd/openconnect-wrapper:openconnect-wrapper_linux_arm",
+        "//projects/hardware/cmd/thermo:thermo_linux_arm",
+        "//projects/hardware/cmd/tools/kvdbmigrator:kvdbmigrator_linux_arm",
+        "//projects/hardware/cmd/tools/kvdbstats:kvdbstats_linux_arm",
+    ],
+    attributes = pkg_attributes(
+        mode = "0755",
+    ),
+    prefix = "usr/sbin",
+    renames = {
+        "//projects/hardware/cmd/controller2:controller2_linux_arm": "ecomon2-controller",
+        "//projects/hardware/cmd/controller-update:controller-update_linux_arm": "ecomon2-controller-update",
+        "//projects/hardware/cmd/openconnect-wrapper:openconnect-wrapper_linux_arm": "openconnect-wrapper",
+        "//projects/hardware/cmd/device-proxy:device-proxy_linux_arm": "device-proxy",
+        "//projects/hardware/cmd/blinker:blinker_linux_arm": "ecomon2-blinker",
+        "//projects/hardware/cmd/thermo:thermo_linux_arm": "ecomon2-thermo",
+        "//projects/hardware/cmd/tools/kvdbmigrator:kvdbmigrator_linux_arm": "ecomon2-kvdbmigrator",
+        "//projects/hardware/cmd/tools/kvdbstats:kvdbstats_linux_arm": "ecomon2-kvdbstats",
+    },
+)
+
+pkg_files(
+    name = "systemd_units",
+    srcs = glob(["systemd/**"]),
+    attributes = pkg_attributes(
+        mode = "0644",
+    ),
+    prefix = "/lib/systemd/system",
+)
+
+pkg_files(
+    name = "udev_rules",
+    srcs = glob(["udev/**"]),
+    attributes = pkg_attributes(
+        mode = "0644",
+    ),
+    prefix = "/etc/udev/rules.d",
+)
+
+dpkg(
+    name = "deb",
+    srcs = [
+        ":binaries",
+        ":systemd_units",
+        ":udev_rules",
+    ],
+    arch = "armhf",
+    description = "Ecomon2 Controller",
+    maintainer = "URUS",
+    package = "ecomon2-controller",
+)
+
+pkg_files(
+    name = "dev_key",
+    srcs = ["devkey/private.pem"],
+)
+
+string_flag(
+    name = "signature_mode",
+    build_setting_default = "",
+)
+
+config_setting(
+    name = "dev_sig",
+    flag_values = {
+        ":signature_mode": "dev",
+    },
+)
+
+sign(
+    name = "signature",
+    src = ":deb",
+    dst = "ecomon_controller_{COMMIT_COUNTER}.deb.sign",
+    key_env = select({
+        ":dev_sig": "",
+        "//conditions:default": "SIGN_PACKAGE_KEY",
+    }),
+    key_file = select({
+        ":dev_sig": ":dev_key",
+        "//conditions:default": None,
+    }),
+)
+
+gcs_upload(
+    name = "publish_controller_deb",
+    src = ":deb",
+    create_sha256_file = True,
+    destination = "s3://controller-assets/controller/packages/ecomon2-controller_{COMMIT_COUNTER}_armhf.deb",
+    recheck = True,
+)
+
+gcs_upload(
+    name = "publish_controller_deb_signature",
+    src = ":signature",
+    create_sha256_file = False,
+    destination = "s3://controller-assets/controller/packages/ecomon2-controller_{COMMIT_COUNTER}_armhf.deb.sign",
+    recheck = True,
+)

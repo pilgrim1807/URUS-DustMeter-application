@@ -1,0 +1,29 @@
+auto lo
+iface lo inet loopback
+
+{% if wifi_enable %}
+allow-hotplug wlan0
+iface wlan0 inet dhcp
+  wpa-ssid {{ wifi_ssid }}
+  wpa-psk {{ wifi_password }}
+{% endif %}
+
+{% if enable_eth0 %}
+auto eth0
+iface eth0 inet dhcp
+   pre-up wb-set-mac
+{% endif %}
+
+{% if enable_eth1 %}
+allow-hotplug eth1
+iface eth1 inet dhcp
+   pre-up wb-set-mac
+{% endif %}
+
+{% if lte_modem_enable %}
+auto usb0
+allow-hotplug usb0
+iface usb0 inet dhcp
+  pre-up wb-gsm restart_if_broken
+  pre-up sleep 10
+{% endif %}

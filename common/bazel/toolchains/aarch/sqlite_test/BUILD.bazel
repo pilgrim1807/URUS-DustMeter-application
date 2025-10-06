@@ -1,0 +1,28 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "sqlitetest_lib",
+    srcs = ["main.go"],
+    importpath = "urus.city/common/bazel/toolchains/aarch/sqlite_test",
+    visibility = ["//visibility:private"],
+    deps = ["@com_github_mattn_go_sqlite3//:go-sqlite3"],
+)
+
+go_binary(
+    name = "sqlitetest",
+    embed = [":sqlitetest_lib"],
+    visibility = ["//visibility:public"],
+)
+
+go_binary(
+    name = "sqlitetest_linux_arm",
+    cgo = True,
+    embed = [":sqlitetest_lib"],
+    goarch = "arm",
+    goos = "linux",
+    pure = "off",
+    # set this to off otherwise it would crash on --@io_bazel_rules_go//go/config:race //...
+    race = "off",
+    visibility = ["//visibility:public"],
+    x_defs = {"main.Version": "{COMMIT_COUNTER}"},
+)

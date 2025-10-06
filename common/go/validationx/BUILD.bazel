@@ -1,0 +1,51 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "validationx",
+    srcs = [
+        "date_non_zero.go",
+        "equal.go",
+        "indirect.go",
+        "interval_non_zero.go",
+        "interval_openness.go",
+        "invalid_when.go",
+        "string_in.go",
+        "uuid.go",
+        "validationx.go",
+        "window_non_zero.go",
+    ],
+    importpath = "urus.city/common/go/validationx",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/types/civil",
+        "//common/go/types/time_helpers",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_google_uuid//:uuid",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+    ],
+)
+
+go_test(
+    name = "validationx_test",
+    srcs = [
+        "date_non_zero_test.go",
+        "equal_test.go",
+        "interval_non_zero_test.go",
+        "interval_openness_test.go",
+        "invalid_when_test.go",
+        "string_in_test.go",
+        "uuid_test.go",
+        "validationx_test.go",
+        "window_non_zero_test.go",
+    ],
+    embed = [":validationx"],
+    deps = [
+        "//common/go/ptr",
+        "//common/go/types/civil",
+        "//common/go/types/time_helpers",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_google_uuid//:uuid",
+        "@com_github_stretchr_testify//require",
+    ],
+)

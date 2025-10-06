@@ -1,0 +1,38 @@
+timezone_offset: 180m # needed for windowing; MSK
+sources:
+  - name: active01
+    kind: test_active_source
+    options:
+      emission_period: 600ms
+
+processors:
+  - name: proc01
+    kind: fanout
+    options:
+      children:
+        - kind: pipeline
+          options:
+            children:
+              - kind: test_processor
+                options:
+                  in_channel_x: active01/a
+                  in_channel_y: active01/b
+                  out_channel: sum1
+
+        - kind: test_processor
+          options:
+            in_channel_x: active01/a
+            in_channel_y: active01/b
+            out_channel: sum2
+
+sinks:
+  - name: sink01
+    export_channels:
+      - channel: proc01/sum1
+      - channel: proc01/sum2
+
+    push:
+      enabled: true
+      kind: test_sink
+      options:
+        test_handle: sink01

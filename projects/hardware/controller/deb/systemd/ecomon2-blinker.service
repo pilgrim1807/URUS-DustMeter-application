@@ -1,0 +1,14 @@
+[Unit]
+Description=Ecomon2 blinker service
+Requires=network.target remote-fs.target
+After=network.target remote-fs.target device-proxy.service
+
+[Service]
+Type=simple
+User=ecomon2
+Group=ecomon2
+ExecStart=/usr/sbin/ecomon2-blinker
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

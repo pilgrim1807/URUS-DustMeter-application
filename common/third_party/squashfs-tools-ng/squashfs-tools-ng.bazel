@@ -1,0 +1,89 @@
+load("@rules_foreign_cc//foreign_cc:defs.bzl", "configure_make")
+load("@city_urus//common/bazel/rules/cc_executable:defs.bzl", "cc_executable")
+
+filegroup(
+    name = "all",
+    srcs = glob(["**"]),
+)
+
+ENV = {
+    # zlib
+    "ZLIB_CFLAGS": "-I$${EXT_BUILD_DEPS}/zlib/include",
+    "ZLIB_LIBS": "-L$${EXT_BUILD_DEPS}/zlib/lib -lz",
+    # xz
+    "XZ_CFLAGS": "-I$${EXT_BUILD_DEPS}/xz/include",
+    "XZ_LIBS": "-L$${EXT_BUILD_DEPS}/xz/lib -llzma",
+    # zstd
+    "ZSTD_CFLAGS": "-I$${EXT_BUILD_DEPS}/cmake_zstd/include",
+    "ZSTD_LIBS": "-L$${EXT_BUILD_DEPS}/cmake_zstd/lib -lzstd",
+}
+
+configure_make(
+    name = "configure_make_squashfs_tools_ng",
+    configure_options = [
+        "--with-xz",
+        "--with-zstd",
+        "--with-gzip",
+        "--enable-shared=no",
+        "--enable-static=yes",
+    ],
+    env = select({
+        "@platforms//os:osx": dict({
+            "AR": "",
+            # "LDFLAGS": " ".join(DARWIN_LDFLAGS),
+        }.items() + ENV.items()),
+        "//conditions:default": dict({
+            # "LDFLAGS": " ".join(LDFLAGS),
+        }.items() + ENV.items()),
+    }),
+    lib_source = ":all",
+    out_binaries = [
+        "gensquashfs",
+        "rdsquashfs",
+        "sqfs2tar",
+        "tar2sqfs",
+        "sqfsdiff",
+    ],
+    deps = [
+        "@bz2lib",
+        "@zlib_lib//:zlib",
+        "@xz",
+        "@zstd//:cmake_zstd",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_executable(
+    name = "gensquashfs",
+    src = ":configure_make_squashfs_tools_ng",
+    bin = "gensquashfs",
+    visibility = ["//visibility:public"],
+)
+
+cc_executable(
+    name = "rdsquashfs",
+    src = ":configure_make_squashfs_tools_ng",
+    bin = "rdsquashfs",
+    visibility = ["//visibility:public"],
+)
+
+cc_executable(
+    name = "sqfs2tar",
+    src = ":configure_make_squashfs_tools_ng",
+    bin = "sqfs2tar",
+    visibility = ["//visibility:public"],
+)
+
+cc_executable(
+    name = "tar2sqfs",
+    src = ":configure_make_squashfs_tools_ng",
+    bin = "tar2sqfs",
+    visibility = ["//visibility:public"],
+)
+
+cc_executable(
+    name = "sqfsdiff",
+    src = ":configure_make_squashfs_tools_ng",
+    bin = "sqfsdiff",
+    visibility = ["//visibility:public"],
+)

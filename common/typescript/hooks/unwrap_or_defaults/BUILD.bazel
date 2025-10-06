@@ -1,0 +1,51 @@
+load("//common/bazel/rules/typescript:defs.bzl", "ts_project")
+load("//common/bazel/rules/tsconfig:defs.bzl", "build_tsconfig")
+load("//common/bazel/rules/jest:defs.bzl", "jest_test")
+
+build_tsconfig(
+    name = "tsconfig",
+    config = {
+        "compilerOptions": {
+            "sourceMap": False,
+            "declaration": True,
+            "composite": True,
+            "types": [],
+        },
+    },
+    extends = "//:tsconfig",
+)
+
+ts_project(
+    name = "unwrap_or_defaults",
+    srcs = [
+        "index.ts",
+        "useUnwrapOrDefaults.ts",
+    ],
+    composite = True,
+    declaration = True,
+    tsconfig = ":tsconfig",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//:node_modules/@types/react",
+        "//:node_modules/oxide.ts",
+        "//:node_modules/react",
+    ],
+)
+
+jest_test(
+    name = "test",
+    srcs = [
+        "useUnwrapOrDefaults.test.tsx",
+    ],
+    deps = [
+        ":unwrap_or_defaults",
+        "//:node_modules/@testing-library/react",
+        "//:node_modules/@testing-library/user-event",
+        "//:node_modules/@types/react",
+        "//:node_modules/@types/react-dom",
+        "//:node_modules/flush-promises",
+        "//:node_modules/oxide.ts",
+        "//:node_modules/react",
+        "//:node_modules/react-router-dom",
+    ],
+)

@@ -1,0 +1,10 @@
+{
+    "device_external_id": "urustestdevice1",
+    "endpoint": "http://testhost.example.com/ingest",
+    "http_timeout_ns": 10000000000,
+    "schema": "v1",
+    "sensor_whitelist": [
+      "gas1_pressure",
+      "gas1_temperature"
+    ]
+  }

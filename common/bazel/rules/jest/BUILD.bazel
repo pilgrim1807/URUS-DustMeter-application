@@ -1,0 +1,14 @@
+load("@aspect_rules_js//js:defs.bzl", "js_binary")
+
+js_binary(
+    name = "generate_coverage",
+    data = ["//:node_modules"],
+    entry_point = ":generate_coverage.js",
+    visibility = ["//visibility:public"],
+)
+
+sh_binary(
+    name = "lcov_merger_sh",
+    srcs = [":lcov_merger.sh"],
+    visibility = ["//visibility:public"],
+)

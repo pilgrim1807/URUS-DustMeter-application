@@ -1,0 +1,51 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test", "gomock")
+
+go_library(
+    name = "parser",
+    srcs = [
+        "config.go",
+        "io_creator.go",
+        "parser.go",
+        "types.go",
+    ],
+    importpath = "urus.city/projects/hardware/engine/ext/config/gpio/parser",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/common/yamlconfig",
+        "//projects/hardware/engine/config",
+        "//projects/hardware/engine/config/parsed",
+        "//projects/hardware/wirenboard/gpio",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+    ],
+)
+
+go_test(
+    name = "parser_test",
+    srcs = [
+        "config_test.go",
+        "parser_test.go",
+        "types_mock_test.go",
+    ],
+    data = glob(["testdata/**"]),
+    embed = [":parser"],
+    deps = [
+        "//common/go/errctx",
+        "//common/go/validationx/test_utils",
+        "//projects/hardware/engine/config",
+        "//projects/hardware/wirenboard/gpio",
+        "@com_github_golang_mock//gomock:go_default_library",
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//suite",
+        "@in_gopkg_yaml_v3//:yaml_v3",
+    ],
+)
+
+gomock(
+    name = "types_mock",
+    out = "types_mock_test.go",
+    library = ":parser",
+    package = "parser",
+    source = "types.go",
+)

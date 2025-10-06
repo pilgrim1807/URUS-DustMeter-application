@@ -1,0 +1,16 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "crc16modbus",
+    srcs = ["crc16modbus.go"],
+    importpath = "urus.city/projects/hardware/common/checksums/crc16modbus",
+    visibility = ["//visibility:public"],
+    deps = ["@com_github_pkg_errors//:errors"],
+)
+
+go_test(
+    name = "crc16modbus_test",
+    srcs = ["crc16modbus_test.go"],
+    embed = [":crc16modbus"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

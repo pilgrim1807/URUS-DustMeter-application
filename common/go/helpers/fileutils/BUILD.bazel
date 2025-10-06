@@ -1,0 +1,16 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "fileutils",
+    srcs = ["copy.go"],
+    importpath = "urus.city/common/go/helpers/fileutils",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "fileutils_test",
+    srcs = ["copy_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":fileutils"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

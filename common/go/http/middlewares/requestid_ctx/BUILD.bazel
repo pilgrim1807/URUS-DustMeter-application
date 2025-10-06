@@ -1,0 +1,23 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "requestid_ctx",
+    srcs = ["requestid_ctx.go"],
+    importpath = "urus.city/common/go/http/middlewares/requestid_ctx",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_labstack_echo_v4//:echo",
+        "@com_github_labstack_echo_v4//middleware",
+    ],
+)
+
+go_test(
+    name = "requestid_ctx_test",
+    size = "small",
+    srcs = ["requestid_ctx_test.go"],
+    embed = [":requestid_ctx"],
+    deps = [
+        "@com_github_labstack_echo_v4//:echo",
+        "@com_github_stretchr_testify//suite",
+    ],
+)

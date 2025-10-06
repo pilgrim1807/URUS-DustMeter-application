@@ -1,0 +1,49 @@
+timezone_offset: 180m # needed for windowing; MSK
+sources:
+  - name: poller01
+    kind: poller
+    options:
+      poll_interval: 800ms
+      sources:
+        - name: pollable01
+          kind: test_pollable_source
+          options:
+
+  - name: active01
+    kind: test_active_source
+    options:
+      emission_start_delay: 100ms
+      emission_period: 600ms
+
+processors:
+  - name: proc01
+    kind: test_processor
+    options:
+      in_channel_x: active01/a
+      in_channel_y: active01/b
+      out_channel: sum
+
+  - name: proc02
+    kind: test_processor
+    options:
+      in_channel_x: poller01/pollable01/x
+      in_channel_y: poller01/pollable01/y
+      out_channel: sum
+
+sinks:
+  - name: sink01
+    export_channels:
+      - channel: active01/a
+      - channel: active01/b
+        rename_to: renamed_chan
+      - channel: proc01/sum
+        rename_to: computed_chan
+      - channel: poller01/pollable01/x
+      - channel: poller01/pollable01/y
+      - channel: proc02/sum
+
+    push:
+      enabled: true
+      kind: test_sink
+      options:
+        test_handle: sink01

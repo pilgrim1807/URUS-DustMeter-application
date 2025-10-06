@@ -1,0 +1,9 @@
+filegroup(
+    name = "first_target",
+    srcs = [
+        "first.txt",
+        "folder/first_file.txt",
+        "folder/some_file.txt",
+    ],
+    visibility = ["//visibility:public"],
+)

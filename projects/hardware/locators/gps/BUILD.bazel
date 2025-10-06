@@ -1,0 +1,35 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "gps",
+    srcs = [
+        "config.go",
+        "gps.go",
+    ],
+    importpath = "urus.city/projects/hardware/locators/gps",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/locators",
+        "@com_github_adrianmo_go_nmea//:go-nmea",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_test(
+    name = "gps_test",
+    srcs = [
+        "config_test.go",
+        "gps_test.go",
+    ],
+    embed = [":gps"],
+    deps = [
+        "//common/go/validationx/test_utils",
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/locators",
+        "@com_github_sirupsen_logrus//:logrus",
+        "@com_github_stretchr_testify//require",
+    ],
+)

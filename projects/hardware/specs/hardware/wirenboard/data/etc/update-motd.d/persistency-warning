@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+cat <<EOF
+Please use this VM with caution and DO NOT store any data on it.
+
+It's designed as a simple L7 network gateway but any kind of persistent storage,
+so please be aware it could be redeployed without any additional notice.
+
+Good luck.
+--
+
+EOF

@@ -1,0 +1,13 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "config",
+    srcs = ["config.go"],
+    importpath = "urus.city/projects/hardware/cmd/controller2/config",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/common/yamlconfig",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@in_gopkg_yaml_v3//:yaml_v3",
+    ],
+)

@@ -1,0 +1,73 @@
+go 1.24.3
+
+use (
+	.
+	./cmd/tools/uruspmui
+	./cmd/tools/uruspmui/cmd
+	./cmd/tools/uruspmui/hardware/cmd/tools/uruspmui
+	./common/adapters/serial
+	./common/checksums/crc16modbus
+	./common/go/sync/supervisor
+	./common/go/types/time_helpers
+	./common/go/types/timestamp_ms
+	./common/go/validationx/test_utils
+	./devices/data
+	./devices/helpers
+	./devices/thingenix/adapters/trolex/airxd
+	./devices/thingenix/common/gas_type
+	./devices/thingenix/fourgas
+	./devices/thingenix/gank4
+	./devices/thingenix/hub
+	./devices/thingenix/onegas
+	./devices/urus/uruspm
+	./engine/data
+	./engine/schema
+	./engine/source
+	./locators
+	./senders
+	./senders/mock
+	./sensors
+	./sensors/mock
+	./sensors/modbus
+	./sensors/thingenix/decoders
+	./sensors/thingenix/decoders/fourgas
+	./sensors/thingenix/decoders/gank4
+	./sensors/thingenix/decoders/hubinternal
+	./sensors/thingenix/decoders/onegas
+	./sensors/thingenix/decoders/trolex/airxd
+	./sensors/urus/uruspm
+	./thermo/api/v1/pb
+	./thermo/conditions
+	./thermo/heater
+	./thermo/sink
+	./wirenboard/gpio/wb6
+	./wirenboard/gpio/wb7
+)
+
+replace urus.city/common/go/types/time_helpers => ./common/go/types/time_helpers
+
+replace urus.city/common/go/types/timestamp_ms => ./common/go/types/timestamp_ms
+
+replace urus.city/projects/hardware => .
+
+replace urus.city/projects/hardware/sensors => ./sensors
+
+replace urus.city/projects/hardware/common => ./common
+
+replace urus.city/projects/hardware/engine => ./engine
+
+replace urus.city/projects/hardware/kv => ./kv
+
+replace urus.city/projects/hardware/pull => ./pull
+
+replace urus.city/projects/hardware/wirenboard => ./wirenboard
+
+replace urus.city/projects/hardware/senders => ./senders
+
+replace urus.city/projects/hardware/thermo => ./thermo
+
+replace github.com/antonmedv/expr => github.com/expr-lang/expr v1.17.6
+
+replace github.com/warthog618/gpiod => github.com/warthog618/go-gpiocdev v0.9.1
+
+replace urus.city/projects/hardware/common/adapters/serial => ./common/adapters/serial v0.0.0

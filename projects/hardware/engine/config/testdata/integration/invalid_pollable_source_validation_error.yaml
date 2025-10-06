@@ -1,0 +1,11 @@
+sources:
+  - name: poller01
+    kind: poller
+    options:
+      poll_interval: 800ms
+      sources:
+        # the err context should point here:
+        - name: pollable01
+          kind: test_pollable_source
+          options:
+            some_option: -1

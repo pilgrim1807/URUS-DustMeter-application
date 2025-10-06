@@ -1,0 +1,11 @@
+load("@rules_rust//rust:defs.bzl", "rust_library")
+
+rust_library(
+    name = "common_lib",
+    srcs = glob(["src/**/*.rs"]),
+    edition = "2018",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@crate_index//:log",
+    ],
+)

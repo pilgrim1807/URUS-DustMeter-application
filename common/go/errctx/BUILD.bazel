@@ -1,0 +1,19 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "errctx",
+    srcs = ["errctx.go"],
+    importpath = "urus.city/common/go/errctx",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "errctx_test",
+    srcs = ["errctx_test.go"],
+    embed = [":errctx"],
+    deps = [
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//require",
+    ],
+)

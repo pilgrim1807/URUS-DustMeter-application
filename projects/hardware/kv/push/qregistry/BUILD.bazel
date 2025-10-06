@@ -1,0 +1,30 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "qregistry",
+    srcs = ["qregistry.go"],
+    importpath = "urus.city/projects/hardware/kv/push/qregistry",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/serde",
+        "//projects/hardware/kv/nsdb",
+        "//projects/hardware/kv/queue",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+        "@com_github_sirupsen_logrus//:logrus",
+        "@org_golang_x_sync//errgroup",
+    ],
+)
+
+go_test(
+    name = "qregistry_test",
+    srcs = ["qregistry_test.go"],
+    embed = [":qregistry"],
+    deps = [
+        "//common/go/serde",
+        "//projects/hardware/kv/nsdb",
+        "//projects/hardware/kv/queue",
+        "//projects/hardware/kv/testutils/tmpdb",
+        "@com_github_stretchr_testify//require",
+    ],
+)

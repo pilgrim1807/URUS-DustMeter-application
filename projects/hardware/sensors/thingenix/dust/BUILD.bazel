@@ -1,0 +1,33 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "dust",
+    srcs = ["driver.go"],
+    importpath = "urus.city/projects/hardware/sensors/thingenix/dust",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "//projects/hardware/sensors/thingenix",
+        "//projects/hardware/sensors/thingenix/commands",
+        "//projects/hardware/sensors/thingenix/decoders/dust",
+        "//projects/hardware/sensors/thingenix/sensors",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "dust_test",
+    srcs = ["driver_test.go"],
+    embed = [":dust"],
+    deps = [
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/common/checksums/crc16modbus",
+        "//projects/hardware/devices/thingenix/dust",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/sensors/thingenix/decoders/dust",
+        "@com_github_stretchr_testify//require",
+    ],
+)

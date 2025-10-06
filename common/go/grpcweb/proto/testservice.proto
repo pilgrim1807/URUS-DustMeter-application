@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package urus.common.go.grpcweb;
+
+option go_package = "urus.city/common/go/grpcweb/proto";
+
+message TestRequest {
+    string message = 1;
+}
+
+message TestResponse {
+    string message = 1;
+}
+
+service TestService {
+    rpc TestMessage(TestRequest) returns (TestResponse);
+}

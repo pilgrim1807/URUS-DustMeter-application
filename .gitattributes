@@ -1,0 +1,2 @@
+dist/linux-unpacked/urus-dustmeter filter=lfs diff=lfs merge=lfs -text
+dist/linux-unpacked/** filter=lfs diff=lfs merge=lfs -text

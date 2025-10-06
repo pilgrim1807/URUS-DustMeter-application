@@ -1,0 +1,51 @@
+load("@rules_foreign_cc//foreign_cc:defs.bzl", "configure_make")
+load("@city_urus//common/bazel/rules/cc_executable:defs.bzl", "cc_executable")
+
+filegroup(
+    name = "all",
+    srcs = glob(["**"]),
+)
+
+configure_make(
+    name = "configure_make_pixz",
+    configure_command = "configure",
+    configure_options = select({
+        "@platforms//os:macos": [
+            "LIBARCHIVE_CFLAGS=\"-L$$EXT_BUILD_DEPS/libarchive/lib\"",
+            "LIBARCHIVE_LIBS=\"$$EXT_BUILD_DEPS/libarchive/lib/libarchive.dylib\"",
+            "LZMA_CFLAGS=\"-L$$EXT_BUILD_DEPS/xz/lib\"",
+            "LZMA_LIBS=\"$$EXT_BUILD_DEPS/xz/lib/liblzma.dylib\"",
+        ],
+        "//conditions:default": [
+            "LIBARCHIVE_CFLAGS=\"-L$$EXT_BUILD_DEPS/libarchive/lib\"",
+            "LIBARCHIVE_LIBS=\"$$EXT_BUILD_DEPS/libarchive/lib/libarchive.so\"",
+            "LZMA_CFLAGS=\"-L$$EXT_BUILD_DEPS/xz/lib\"",
+            "LZMA_LIBS=\"$$EXT_BUILD_DEPS/xz/lib/liblzma.so\"",
+        ],
+    }),
+    configure_in_place = True,
+    lib_source = ":all",
+    data = [
+        "${{libarchive}}",
+        "${{xz}}",
+    ],
+    includes = [
+        "$EXT_BUILD_DEPS/libarchive/include",
+        "$EXT_BUILD_DEPS/xz/include",
+    ],
+    deps = [
+        "${{libarchive}}",
+        "${{xz}}",
+    ],
+    out_binaries = [
+        "pixz",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_executable(
+    name = "pixz",
+    src = ":configure_make_pixz",
+    bin = "pixz",
+    visibility = ["//visibility:public"],
+)

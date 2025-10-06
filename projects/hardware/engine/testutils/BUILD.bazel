@@ -1,0 +1,20 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "testutils",
+    srcs = [
+        "aggregate.go",
+        "combine.go",
+        "processor.go",
+        "window.go",
+    ],
+    importpath = "urus.city/projects/hardware/engine/testutils",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/types/hashable",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/processor",
+        "//projects/hardware/engine/schema",
+        "@com_github_stretchr_testify//require",
+    ],
+)

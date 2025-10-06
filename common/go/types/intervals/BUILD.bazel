@@ -1,0 +1,26 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "intervals",
+    srcs = [
+        "float64.go",
+        "float64_validation.go",
+    ],
+    importpath = "urus.city/common/go/types/intervals",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "intervals_test",
+    size = "small",
+    srcs = [
+        "float64_test.go",
+        "float64_validation_test.go",
+    ],
+    embed = [":intervals"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

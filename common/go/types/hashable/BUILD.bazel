@@ -1,0 +1,40 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "hashable",
+    srcs = [
+        "bytes.go",
+        "hashable.go",
+        "map.go",
+        "number.go",
+        "ordered_list.go",
+        "string.go",
+        "tagged.go",
+        "unit.go",
+        "unordered_list.go",
+    ],
+    importpath = "urus.city/common/go/types/hashable",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_samber_lo//:lo",
+        "@org_golang_x_exp//constraints",
+        "@org_golang_x_exp//slices",
+    ],
+)
+
+go_test(
+    name = "hashable_test",
+    srcs = [
+        "bytes_test.go",
+        "common_test.go",
+        "map_test.go",
+        "number_test.go",
+        "ordered_list_test.go",
+        "string_test.go",
+        "tagged_test.go",
+        "unit_test.go",
+        "unordered_list_test.go",
+    ],
+    embed = [":hashable"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

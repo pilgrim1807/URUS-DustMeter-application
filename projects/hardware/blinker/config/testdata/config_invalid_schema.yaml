@@ -1,0 +1,22 @@
+sources:
+  - name: pwr
+    kind: poller
+    options:
+      poll_interval: 753ms
+      sources:
+        - name: ep
+          kind: test_device
+          options:
+            channel: value
+            values: [1,1,0,0]
+
+        - name: lb
+          kind: test_device
+          options:
+            channel: value
+            values: [0,-231,0,1]
+
+power_led:
+  gpio_output_name: pin1
+  ext_power_channel: F_ME
+  low_battery_channel: pwr/lb/value

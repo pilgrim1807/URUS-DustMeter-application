@@ -1,0 +1,82 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test", "gomock")
+
+go_library(
+    name = "pollable_sources",
+    srcs = [
+        "adc_input_provider.go",
+        "delayed_source.go",
+        "deps.go",
+        "device_proxy.go",
+        "generators.go",
+        "gm1356_source.go",
+        "linux_cpu_source.go",
+        "ms6701_source.go",
+        "thermo.go",
+        "types.go",
+    ],
+    importpath = "urus.city/projects/hardware/engine/ext/config/source/pollable_sources",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/engine/config/factory",
+        "//projects/hardware/engine/config/parsed",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/ext/config/source/sensor/dummy",
+        "//projects/hardware/engine/ext/source/thermo",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "//projects/hardware/sensors/benetech/gm1356",
+        "//projects/hardware/sensors/linux/adc",
+        "//projects/hardware/sensors/linux/cpu",
+        "//projects/hardware/sensors/mastech/ms6701",
+        "//projects/hardware/wirenboard/gpio",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@in_gopkg_yaml_v3//:yaml_v3",
+    ],
+)
+
+gomock(
+    name = "deps_mock",
+    out = "deps_mock_test.go",
+    library = ":pollable_sources",
+    package = "pollable_sources",
+    self_package = "urus.city/projects/hardware/engine/ext/config/source/pollable_sources",
+    source = "deps.go",
+)
+
+gomock(
+    name = "adc_input_provider_mock",
+    out = "adc_input_provider_mock_test.go",
+    library = ":pollable_sources",
+    package = "pollable_sources",
+    self_package = "urus.city/projects/hardware/engine/ext/config/source/pollable_sources",
+    source = "adc_input_provider.go",
+)
+
+go_test(
+    name = "pollable_sources_test",
+    srcs = [
+        "adc_input_provider_mock_test.go",
+        "delayed_source_test.go",
+        "deps_mock_test.go",
+        "device_proxy_test.go",
+        "generators_test.go",
+        "gm1356_source_test.go",
+        "ms6701_source_test.go",
+    ],
+    data = glob(["testdata/**"]),
+    embed = [":pollable_sources"],
+    deps = [
+        "//common/go/validationx/test_utils",
+        "//projects/hardware/engine/config/factory",
+        "//projects/hardware/engine/config/parsed",
+        "//projects/hardware/engine/ext/config/source/sensor/dummy",
+        "//projects/hardware/engine/source",
+        "//projects/hardware/sensors/benetech/gm1356",
+        "//projects/hardware/sensors/mastech/ms6701",
+        "//projects/hardware/wirenboard/gpio",
+        "@com_github_golang_mock//gomock:go_default_library",
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//require",
+        "@in_gopkg_yaml_v3//:yaml_v3",
+    ],
+)

@@ -1,0 +1,11 @@
+pollable_devices:
+  - name: device1
+    kind: test_device
+    options:
+      channel: ch1
+      value: 1.0
+  - name: device2
+    kind: test_device
+    options:
+      channel: ch2
+      value: 2.0

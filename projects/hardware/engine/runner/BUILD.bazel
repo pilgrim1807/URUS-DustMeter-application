@@ -1,0 +1,30 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "runner",
+    srcs = ["runner.go"],
+    importpath = "urus.city/projects/hardware/engine/runner",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/errctx",
+        "//common/go/sync/supervisor",
+        "//common/go/types/timestamp_ms",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/processor",
+        "@com_github_samber_lo//:lo",
+        "@com_github_sirupsen_logrus//:logrus",
+        "@org_golang_x_sync//errgroup",
+    ],
+)
+
+go_test(
+    name = "runner_test",
+    srcs = ["runner_test.go"],
+    embed = [":runner"],
+    deps = [
+        "//common/go/types/timestamp_ms",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/processor",
+        "@com_github_stretchr_testify//require",
+    ],
+)

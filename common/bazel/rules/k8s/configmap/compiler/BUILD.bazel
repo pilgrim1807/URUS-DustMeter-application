@@ -1,0 +1,37 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library", "go_test")
+
+go_library(
+    name = "compiler_lib",
+    srcs = [
+        "compiler.go",
+        "inputs_map.go",
+        "main.go",
+    ],
+    importpath = "urus.city/common/bazel/rules/k8s/configmap/compiler",
+    visibility = ["//visibility:private"],
+    deps = [
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_pkg_errors//:errors",
+        "@in_gopkg_yaml_v3//:yaml_v3",
+    ],
+)
+
+go_binary(
+    name = "compiler",
+    embed = [":compiler_lib"],
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "compiler_test",
+    srcs = [
+        "compiler_test.go",
+        "inputs_map_test.go",
+    ],
+    embed = [":compiler_lib"],
+    deps = [
+        "//common/go/validationx/test_utils",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_stretchr_testify//require",
+    ],
+)

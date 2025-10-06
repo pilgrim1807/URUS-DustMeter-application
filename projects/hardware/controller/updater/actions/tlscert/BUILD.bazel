@@ -1,0 +1,29 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "tlscert",
+    srcs = ["tlscert.go"],
+    importpath = "urus.city/projects/hardware/controller/updater/actions/tlscert",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/helpers/fileutils",
+        "//common/go/types/paramsmap",
+        "//projects/hardware/controller/updater/actions",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_test(
+    name = "tlscert_test",
+    srcs = ["tlscert_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":tlscert"],
+    deps = [
+        "//common/go/types/paramsmap",
+        "//common/go/validationx/test_utils",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_stretchr_testify//require",
+    ],
+)

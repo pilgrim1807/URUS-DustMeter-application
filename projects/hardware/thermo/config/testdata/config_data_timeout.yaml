@@ -1,0 +1,23 @@
+
+sources:
+  - name: poll
+    kind: poller
+    options:
+      poll_interval: 300ms
+      sources:
+        - name: test_source
+          kind: test_device
+          options:
+            channel: value
+            values: [1]
+
+heater:
+  conditions:
+    - condition: gt
+      threshold: 0
+      channel: poll/test_source/value
+      required: true
+  gpio_output_name: test_heater
+  data_timeout: 280ms
+
+data_watchdog_tick_interval: 250ms

@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package projects.hardware.thermo.api.v1.pb;
+
+import "google/protobuf/empty.proto";
+
+option go_package = "urus.city/projects/hardware/thermo/api/v1/pb";
+
+message GetHeaterStateResponse {
+    bool enabled = 1;
+}
+
+service ThermoService {
+    rpc GetHeaterState(google.protobuf.Empty) returns (GetHeaterStateResponse);
+}

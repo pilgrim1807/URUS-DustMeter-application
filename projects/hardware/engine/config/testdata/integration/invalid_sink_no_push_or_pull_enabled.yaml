@@ -1,0 +1,6 @@
+sinks:
+  - name: sink01
+    export_channels:
+      - channel: "*"
+
+    # no push or pull enabled

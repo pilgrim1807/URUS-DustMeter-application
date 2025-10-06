@@ -1,0 +1,41 @@
+load("@rules_foreign_cc//foreign_cc:defs.bzl", "cmake")
+load("@city_urus//common/bazel/rules/cc_executable:defs.bzl", "cc_executable")
+
+filegroup(
+    name = "srcs",
+    srcs = glob(["**/*"]),
+)
+
+CACHE_ENTRIES = {
+    "ZSTD_BUILD_PROGRAMS": "ON",
+    "ZSTD_BUILD_SHARED": "OFF",
+    "ZSTD_BUILD_STATIC": "ON",
+}
+
+cmake(
+    name = "cmake_zstd",
+    cache_entries = CACHE_ENTRIES,
+    env = select({
+        "@platforms//os:osx": {
+            "AR": "",
+        },
+        "//conditions:default": {},
+    }),
+    lib_source = ":srcs",
+    out_static_libs = [
+        "libzstd.a",
+    ],
+    out_include_dir = "include",
+    out_binaries = [
+        "zstd",
+    ],
+    working_directory = "build/cmake",
+    visibility = ["//visibility:public"],
+)
+
+cc_executable(
+    name = "zstd",
+    src = ":cmake_zstd",
+    bin = "zstd",
+    visibility = ["//visibility:public"],
+)

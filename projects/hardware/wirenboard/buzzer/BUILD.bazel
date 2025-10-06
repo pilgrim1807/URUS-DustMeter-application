@@ -1,0 +1,26 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "buzzer",
+    srcs = [
+        "buzzer.go",
+        "mock.go",
+        "sysfs.go",
+    ],
+    importpath = "urus.city/projects/hardware/wirenboard/buzzer",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/senders/mock",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "buzzer_test",
+    srcs = ["buzzer_test.go"],
+    embed = [":buzzer"],
+    deps = [
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+    ],
+)

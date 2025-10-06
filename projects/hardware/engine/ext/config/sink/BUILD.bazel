@@ -1,0 +1,38 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "sink",
+    srcs = [
+        "creator.go",
+        "factory.go",
+    ],
+    importpath = "urus.city/projects/hardware/engine/ext/config/sink",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/engine/config/factory",
+        "//projects/hardware/engine/config/parsed",
+        "//projects/hardware/engine/ext/debug",
+        "//projects/hardware/engine/ext/sink",
+        "//projects/hardware/engine/processor",
+        "//projects/hardware/engine/schema",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_go_ozzo_ozzo_validation_v4//is",
+    ],
+)
+
+go_test(
+    name = "sink_test",
+    srcs = ["factory_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":sink"],
+    deps = [
+        "//common/go/validationx/test_utils",
+        "//projects/hardware/engine/config/factory",
+        "//projects/hardware/engine/config/parsed",
+        "//projects/hardware/engine/config/testutils",
+        "//projects/hardware/engine/ext/sink",
+        "//projects/hardware/engine/processor",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//suite",
+    ],
+)

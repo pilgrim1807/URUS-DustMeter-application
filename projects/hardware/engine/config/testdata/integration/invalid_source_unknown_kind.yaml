@@ -1,0 +1,6 @@
+sources:
+  # the err context should point here:
+  - name: active01
+    kind: UNKNOWNKIND
+    options:
+      # missing some required fields

@@ -1,0 +1,21 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "w1",
+    srcs = [
+        "devices.go",
+        "enumerate.go",
+        "enumerate_darwin_no_op.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/w1",
+    visibility = ["//visibility:public"],
+    deps = ["@com_github_pkg_errors//:errors"],
+)
+
+go_test(
+    name = "w1_test",
+    srcs = ["devices_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":w1"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

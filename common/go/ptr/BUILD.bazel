@@ -1,0 +1,12 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "ptr",
+    srcs = ["ptr.go"],
+    importpath = "urus.city/common/go/ptr",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/types/time_helpers",
+        "@com_github_google_uuid//:uuid",
+    ],
+)

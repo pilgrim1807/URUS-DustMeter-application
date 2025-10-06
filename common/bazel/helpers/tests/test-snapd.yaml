@@ -1,0 +1,19 @@
+---
+schemaVersion: 2.0.0
+fileExistenceTests:
+- name: 'validate /usr/bin/snap file'
+  path: '/usr/bin/snap'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/snapfuse file'
+  path: '/usr/bin/snapfuse'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/snapctl file'
+  path: '/usr/bin/snapctl'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/ubuntu-core-launcher file'
+  path: '/usr/bin/ubuntu-core-launcher'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'

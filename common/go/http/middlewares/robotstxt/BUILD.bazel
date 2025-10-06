@@ -1,0 +1,23 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "robotstxt",
+    srcs = [
+        "consts.go",
+        "robotstxt.go",
+        "robotstxt_builder.go",
+    ],
+    importpath = "urus.city/common/go/http/middlewares/robotstxt",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "robotstxt_test",
+    size = "small",
+    srcs = [
+        "robotstxt_builder_test.go",
+        "robotstxt_test.go",
+    ],
+    embed = [":robotstxt"],
+    deps = ["@com_github_stretchr_testify//suite"],
+)

@@ -1,0 +1,29 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "network",
+    srcs = ["network.go"],
+    importpath = "urus.city/projects/hardware/controller/updater/actions/network",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/types/paramsmap",
+        "//projects/hardware/controller/updater/actions",
+        "@com_github_asaskevich_govalidator//:govalidator",
+        "@com_github_coreos_go_systemd_v22//unit",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_go_ozzo_ozzo_validation_v4//is",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "network_test",
+    srcs = ["network_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":network"],
+    deps = [
+        "//common/go/types/paramsmap",
+        "//common/go/validationx/test_utils",
+        "@com_github_stretchr_testify//require",
+    ],
+)

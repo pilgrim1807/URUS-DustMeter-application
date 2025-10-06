@@ -1,0 +1,13 @@
+load("@aspect_rules_js//js:defs.bzl", "js_binary")
+load("@npm//:@protobuf-ts/plugin/package_json.bzl", _ts_proto_bin_factories = "bin")
+
+js_binary(
+    name = "post_process",
+    entry_point = ":post_process.js",
+    visibility = ["//visibility:public"],
+)
+
+_ts_proto_bin_factories.protoc_gen_ts_binary(
+    name = "protoc_gen_ts",
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,39 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "thingenix",
+    srcs = [
+        "config.go",
+        "thingenix.go",
+    ],
+    importpath = "urus.city/projects/hardware/senders/thingenix",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/ecomon2/common/models",
+        "//projects/ecomon2/receiver/client",
+        "//projects/ecomon2/receiver/client/http",
+        "//projects/hardware/locators",
+        "//projects/hardware/senders",
+        "//projects/hardware/sensors",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_go_ozzo_ozzo_validation_v4//is",
+    ],
+)
+
+go_test(
+    name = "thingenix_test",
+    srcs = [
+        "config_test.go",
+        "thingenix_test.go",
+    ],
+    embed = [":thingenix"],
+    deps = [
+        "//common/go/validationx/test_utils",
+        "//projects/ecomon2/common/models",
+        "//projects/ecomon2/receiver/client/fake",
+        "//projects/hardware/locators",
+        "//projects/hardware/sensors",
+        "@com_github_stretchr_testify//require",
+        "@com_github_stretchr_testify//suite",
+    ],
+)

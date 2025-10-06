@@ -1,0 +1,28 @@
+"""libiconv is only expected to be used on MacOS systems"""
+
+load("@rules_foreign_cc//foreign_cc:defs.bzl", "configure_make")
+
+filegroup(
+    name = "all",
+    srcs = glob(["**"]),
+)
+
+configure_make(
+    name = "libiconv_mac",
+    target_compatible_with = ["@platforms//os:macos"],
+    configure_in_place = True,
+    configure_options = [
+        "--enable-relocatable",
+        "--enable-shared=no",
+        "--enable-static=yes",
+        "--with-filebin=$$EXT_BUILD_DEPS/file/bin/file",
+    ],
+    env = {"AR": ""},
+    lib_source = ":all",
+    out_static_libs = ["libiconv.a"],
+    targets = ["install-lib"],
+    deps = [
+        "@file//:file",
+    ],
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,9 @@
+load("@city_urus//common/bazel/rules/cc_executable:defs.bzl", "cc_executable_test")
+
+cc_executable_test(
+    name = "sqlite3_test",
+    src = "@sqlite3//:configure_make_sqlite3",
+    args = ["--version"],
+    bin = "sqlite3",
+    visibility = ["//visibility:public"],
+)

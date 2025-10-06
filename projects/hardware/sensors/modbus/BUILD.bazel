@@ -1,0 +1,28 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "modbus",
+    srcs = [
+        "mock.go",
+        "modbus.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/modbus",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/common/checksums/crc16modbus",
+        "//projects/hardware/sensors/mock",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_test(
+    name = "modbus_test",
+    srcs = ["modbus_test.go"],
+    embed = [":modbus"],
+    deps = [
+        "//projects/hardware/common/adapters/serial",
+        "@com_github_stretchr_testify//require",
+    ],
+)

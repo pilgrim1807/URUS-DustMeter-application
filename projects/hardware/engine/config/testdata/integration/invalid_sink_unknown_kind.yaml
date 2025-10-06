@@ -1,0 +1,11 @@
+sinks:
+  # the err context should point here:
+  - name: sink01
+    export_channels:
+      - channel: a
+
+    push:
+      enabled: true
+      kind: UNKNOWNKIND
+      options:
+        # some required fileds are missing

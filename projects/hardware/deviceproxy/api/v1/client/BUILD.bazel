@@ -1,0 +1,54 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test", "gomock")
+
+go_library(
+    name = "client",
+    srcs = [
+        "client.go",
+        "config_revision_checker.go",
+        "config_revision_interceptor.go",
+        "errors.go",
+        "handlers.go",
+    ],
+    importpath = "urus.city/projects/hardware/deviceproxy/api/v1/client",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/deviceproxy/api/v1/pb",
+        "//projects/hardware/deviceproxy/api/v1/server",
+        "//projects/hardware/deviceproxy/models",
+        "//projects/hardware/engine/data",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+        "@org_golang_google_grpc//:go_default_library",
+        "@org_golang_google_grpc//credentials/insecure",
+        "@org_golang_google_grpc//metadata",
+        "@org_golang_google_protobuf//types/known/emptypb:go_default_library",
+        "@org_golang_x_exp//slices",
+    ],
+)
+
+go_test(
+    name = "client_test",
+    srcs = [
+        "client_test.go",
+        "mocks_for_test.go",
+        "mocks_test.go",
+    ],
+    embed = [":client"],
+    deps = [
+        "//projects/hardware/deviceproxy/api/v1/server",
+        "//projects/hardware/deviceproxy/models",
+        "//projects/hardware/engine/data",
+        "@com_github_golang_mock//gomock:go_default_library",
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//suite",
+        "@org_golang_google_grpc//test/bufconn",
+    ],
+)
+
+gomock(
+    name = "mocks",
+    out = "mocks_test.go",
+    library = ":client",
+    package = "client",
+    source = "mocks_for_test.go",
+)

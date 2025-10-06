@@ -1,0 +1,7 @@
+---
+schemaVersion: 2.0.0
+fileExistenceTests:
+- name: 'validate /usr/bin/debootstrap file'
+  path: '/usr/sbin/debootstrap'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'

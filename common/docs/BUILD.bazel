@@ -1,0 +1,22 @@
+load("@bazel_tools//tools/build_defs/pkg:pkg.bzl", "pkg_tar")
+load("@io_bazel_rules_docker//container:container.bzl", "container_layer")
+
+filegroup(
+    name = "fonts",
+    srcs = glob(["fonts/**"]),
+)
+
+pkg_tar(
+    name = "fonts_tar",
+    srcs = [":fonts"],
+    mode = "0644",
+    owner = "0.0",
+    package_dir = "/usr/share/fonts",
+    visibility = ["//visibility:public"],
+)
+
+container_layer(
+    name = "fonts_layer",
+    tars = [":fonts_tar"],
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,32 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "update",
+    srcs = ["update.go"],
+    importpath = "urus.city/projects/hardware/controller/updater/actions/update",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/exec",
+        "//common/go/helpers/fileutils",
+        "//common/go/types/paramsmap",
+        "//projects/hardware/controller/pkg",
+        "//projects/hardware/controller/pkg/dpkg",
+        "//projects/hardware/controller/updater/actions",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_test(
+    name = "update_test",
+    srcs = ["update_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":update"],
+    deps = [
+        "//common/go/exec",
+        "//common/go/types/paramsmap",
+        "//projects/hardware/controller/pkg",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//suite",
+    ],
+)

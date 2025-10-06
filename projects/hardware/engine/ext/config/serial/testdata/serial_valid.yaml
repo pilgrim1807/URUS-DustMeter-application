@@ -1,0 +1,6 @@
+port_name: /dev/ttyS0
+baud_rate: 1200
+data_bits: 8
+stop_bits: 1
+parity_mode: none
+read_timeout: 1s

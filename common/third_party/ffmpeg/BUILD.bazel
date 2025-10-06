@@ -1,0 +1,15 @@
+load("//common/bazel/rules/cc_executable:defs.bzl", "cc_executable_test")
+
+cc_executable_test(
+    name = "ffmpeg_executable_test",
+    src = "@ffmpeg//:configure_make_ffmpeg",
+    args = ["-version"],
+    bin = "ffmpeg",
+)
+
+cc_executable_test(
+    name = "ffprobe_executable_test",
+    src = "@ffmpeg//:configure_make_ffmpeg",
+    args = ["-version"],
+    bin = "ffprobe",
+)

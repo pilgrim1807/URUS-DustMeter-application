@@ -1,0 +1,4 @@
+port_name: ttyTEST
+driver: test::driver
+options:
+  test_option: test_value

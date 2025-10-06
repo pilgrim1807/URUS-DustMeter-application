@@ -1,0 +1,7 @@
+---
+ssh_permit_root_login: false
+ssh_listen_address: 0.0.0.0
+ssh_listen_port: '{{ gateway_ssh_port }}'
+
+ssh_add_tunnel_only_group: true
+ssh_tunnel_only_group_name: tunnelers

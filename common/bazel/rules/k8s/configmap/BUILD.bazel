@@ -1,0 +1,26 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_test")
+load("defs.bzl", "configmap")
+
+configmap(
+    name = "test_cfg_map",
+    files = {
+        "testdata/input1.yaml": "some_config.yaml",
+        "testdata/input2.txt": "some_file.txt",
+    },
+    k8s_name = "test-name321",
+    k8s_namespace = "test-namespace123",
+)
+
+go_test(
+    name = "configmap_test",
+    srcs = ["config_map_test.go"],
+    data = [
+        "test_cfg_map",
+        "testdata/exp_out.yaml",
+    ],
+    deps = [
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//require",
+        "@io_bazel_rules_go//go/tools/bazel:go_default_library",
+    ],
+)

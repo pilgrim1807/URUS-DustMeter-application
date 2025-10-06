@@ -1,0 +1,23 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "multisort",
+    srcs = ["multisort.go"],
+    importpath = "urus.city/common/go/multisort",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@org_golang_x_exp//constraints",
+        "@org_golang_x_exp//slices",
+    ],
+)
+
+go_test(
+    name = "multisort_test",
+    srcs = ["multisort_test.go"],
+    embed = [":multisort"],
+    deps = [
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//require",
+        "@org_golang_x_exp//slices",
+    ],
+)

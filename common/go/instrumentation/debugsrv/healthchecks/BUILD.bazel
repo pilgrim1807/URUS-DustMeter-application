@@ -1,0 +1,15 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "healthchecks",
+    srcs = ["healthchecks.go"],
+    importpath = "urus.city/common/go/instrumentation/debugsrv/healthchecks",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "healthchecks_test",
+    srcs = ["healthchecks_test.go"],
+    embed = [":healthchecks"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

@@ -1,0 +1,31 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "hub",
+    srcs = [
+        "flags.go",
+        "internal_sensors_data.go",
+        "sensor_data_envelope.go",
+        "sensor_data_envelope_bulk.go",
+    ],
+    importpath = "urus.city/projects/hardware/devices/thingenix/hub",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/devices/data",
+        "//projects/hardware/devices/helpers",
+        "//projects/hardware/sensors/thingenix/sensors",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "hub_test",
+    srcs = [
+        "flags_test.go",
+        "internal_sensors_data_test.go",
+        "sensor_data_envelope_bulk_test.go",
+        "sensor_data_envelope_test.go",
+    ],
+    embed = [":hub"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

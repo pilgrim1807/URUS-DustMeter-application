@@ -1,0 +1,47 @@
+---
+schemaVersion: 2.0.0
+fileExistenceTests:
+- name: 'validate /usr/bin/lzmainfo file'
+  path: '/usr/bin/lzmainfo'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/xz file'
+  path: '/usr/bin/xz'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/xzdiff file'
+  path: '/usr/bin/xzdiff'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/xzgrep file'
+  path: '/usr/bin/xzgrep'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/xzless file'
+  path: '/usr/bin/xzless'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/xzmore file'
+  path: '/usr/bin/xzmore'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/unxz file'
+  path: '/usr/bin/unxz'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/xzcat file'
+  path: '/usr/bin/xzcat'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/xzcmp file'
+  path: '/usr/bin/xzcmp'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/xzegrep file'
+  path: '/usr/bin/xzegrep'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/xzfgrep file'
+  path: '/usr/bin/xzfgrep'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'

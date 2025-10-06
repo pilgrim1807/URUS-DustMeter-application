@@ -1,0 +1,60 @@
+load("@rules_foreign_cc//foreign_cc:defs.bzl", "configure_make")
+load("@city_urus//common/bazel/rules/make_target:defs.bzl", "make_target")
+
+filegroup(
+    name = "all",
+    srcs = glob(["**"]),
+)
+
+configure_make(
+    name = "xz",
+    configure_command = "configure",
+    configure_in_place = True,
+    env = select({
+        "@platforms//os:macos": {"AR": ""},
+        "//conditions:default": {},
+    }),
+    lib_source = ":all",
+    out_shared_libs = select({
+        "@platforms//os:macos": [
+            "liblzma.dylib",
+        ],
+        "//conditions:default": [
+            "liblzma.so",
+        ],
+    }),
+    out_static_libs = ["liblzma.a"],
+    out_binaries = [
+        "xzdec",
+        "xz",
+        "lzmainfo",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+make_target(
+    name = "xz_static",
+    srcs = [
+        ":xz",
+    ],
+    map_files = {
+        "lib/liblzma.a": "/external/xz/copy_xz/xz/lib/liblzma.a",
+        "include/lzma.h": "/external/xz/copy_xz/xz/include/lzma.h",
+        "include/lzma/base.h": "/external/xz/copy_xz/xz/include/lzma/base.h",
+        "include/lzma/bcj.h": "/external/xz/copy_xz/xz/include/lzma/bcj.h",
+        "include/lzma/block.h": "/external/xz/copy_xz/xz/include/lzma/block.h",
+        "include/lzma/check.h": "/external/xz/copy_xz/xz/include/lzma/check.h",
+        "include/lzma/container.h": "/external/xz/copy_xz/xz/include/lzma/container.h",
+        "include/lzma/delta.h": "/external/xz/copy_xz/xz/include/lzma/delta.h",
+        "include/lzma/filter.h": "/external/xz/copy_xz/xz/include/lzma/filter.h",
+        "include/lzma/hardware.h": "/external/xz/copy_xz/xz/include/lzma/hardware.h",
+        "include/lzma/index_hash.h": "/external/xz/copy_xz/xz/include/lzma/index_hash.h",
+        "include/lzma/index.h": "/external/xz/copy_xz/xz/include/lzma/index.h",
+        "include/lzma/lzma12.h": "/external/xz/copy_xz/xz/include/lzma/lzma12.h",
+        "include/lzma/stream_flags.h": "/external/xz/copy_xz/xz/include/lzma/stream_flags.h",
+        "include/lzma/version.h": "/external/xz/copy_xz/xz/include/lzma/version.h",
+        "include/lzma/vli.h": "/external/xz/copy_xz/xz/include/lzma/vli.h",
+    },
+    is_cc = True,
+    visibility = ["//visibility:public"],
+)

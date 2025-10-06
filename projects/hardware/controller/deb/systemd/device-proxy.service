@@ -1,0 +1,14 @@
+[Unit]
+Description=Device Proxy Service
+Requires=network.target remote-fs.target
+After=network.target remote-fs.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+Restart=on-failure
+ExecStart=/usr/sbin/device-proxy
+
+[Install]
+WantedBy=multi-user.target

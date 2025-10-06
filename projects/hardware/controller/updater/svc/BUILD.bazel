@@ -1,0 +1,32 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "svc",
+    srcs = [
+        "deps.go",
+        "mock.go",
+        "svc.go",
+    ],
+    importpath = "urus.city/projects/hardware/controller/updater/svc",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/ecomon2/on_premise/updates/manager/mount",
+        "//projects/hardware/controller/updater/actions",
+        "//projects/hardware/wirenboard/gpio",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_stretchr_testify//mock",
+    ],
+)
+
+go_test(
+    name = "svc_test",
+    srcs = ["svc_test.go"],
+    embed = [":svc"],
+    deps = [
+        "//projects/hardware/controller/updater/actions",
+        "//projects/hardware/controller/updater/actions/mock",
+        "//projects/hardware/wirenboard/gpio",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+    ],
+)

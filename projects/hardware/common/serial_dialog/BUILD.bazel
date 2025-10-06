@@ -1,0 +1,23 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "serial_dialog",
+    srcs = ["dialog.go"],
+    importpath = "urus.city/projects/hardware/common/serial_dialog",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/common/adapters/serial",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "serial_dialog_test",
+    srcs = ["dialog_test.go"],
+    embed = [":serial_dialog"],
+    deps = [
+        "//projects/hardware/common/adapters/serial",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_stretchr_testify//suite",
+    ],
+)

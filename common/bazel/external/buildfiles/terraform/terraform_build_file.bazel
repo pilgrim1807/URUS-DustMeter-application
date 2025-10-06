@@ -1,0 +1,20 @@
+load("@bazel_tools//tools/build_defs/pkg:pkg.bzl", "pkg_tar")
+load("@io_bazel_rules_docker//container:container.bzl", "container_layer")
+
+pkg_tar(
+    name = "tar",
+    srcs = ["terraform"],
+    mode = "0644",
+    package_dir = "/usr/local/bin",
+    strip_prefix = ".",
+    modes = {
+        "terraform": "0755",
+    },
+    visibility = ["//visibility:public"],
+)
+
+container_layer(
+    name = "layer",
+    tars = [":tar"],
+    visibility = ["//visibility:public"],
+)

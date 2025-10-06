@@ -1,0 +1,41 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test", "gomock")
+
+go_library(
+    name = "gm1356",
+    srcs = [
+        "channels.go",
+        "driver.go",
+        "hidraw.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/benetech/gm1356",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+gomock(
+    name = "hidraw_mock",
+    out = "hidraw_mock_test.go",
+    library = ":gm1356",
+    package = "gm1356",
+    source = "hidraw.go",
+)
+
+go_test(
+    name = "gm1356_test",
+    srcs = [
+        "driver_test.go",
+        "hidraw_mock_test.go",
+    ],
+    embed = [":gm1356"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "@com_github_golang_mock//gomock:go_default_library",
+        "@com_github_stretchr_testify//require",
+    ],
+)

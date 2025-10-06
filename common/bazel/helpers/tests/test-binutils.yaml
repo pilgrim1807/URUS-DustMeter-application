@@ -1,0 +1,79 @@
+---
+schemaVersion: 2.0.0
+fileExistenceTests:
+- name: 'validate /usr/bin/addr2line file'
+  path: '/usr/bin/addr2line'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/ar file'
+  path: '/usr/bin/ar'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/as file'
+  path: '/usr/bin/as'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/c++filt file'
+  path: '/usr/bin/c++filt'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/dwp file'
+  path: '/usr/bin/dwp'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/elfedit file'
+  path: '/usr/bin/elfedit'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/gold file'
+  path: '/usr/bin/gold'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/gprof file'
+  path: '/usr/bin/gprof'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/ld file'
+  path: '/usr/bin/ld'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/ld.bfd file'
+  path: '/usr/bin/ld.bfd'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/ld.gold file'
+  path: '/usr/bin/ld.gold'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/nm file'
+  path: '/usr/bin/nm'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/objcopy file'
+  path: '/usr/bin/objcopy'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/objdump file'
+  path: '/usr/bin/objdump'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/ranlib file'
+  path: '/usr/bin/ranlib'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/readelf file'
+  path: '/usr/bin/readelf'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/size file'
+  path: '/usr/bin/size'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/strings file'
+  path: '/usr/bin/strings'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/strip file'
+  path: '/usr/bin/strip'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'

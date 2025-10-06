@@ -1,0 +1,9 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "actions",
+    srcs = ["actions.go"],
+    importpath = "urus.city/projects/hardware/controller/updater/actions",
+    visibility = ["//visibility:public"],
+    deps = ["//common/go/types/paramsmap"],
+)

@@ -1,0 +1,4 @@
+channels:
+  - in: some_in
+    out_min: min_out
+    out_max: max_out

@@ -1,0 +1,16 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "at",
+    srcs = ["at.go"],
+    importpath = "urus.city/projects/hardware/common/adapters/at",
+    visibility = ["//visibility:public"],
+    deps = ["@com_github_pkg_errors//:errors"],
+)
+
+go_test(
+    name = "at_test",
+    srcs = ["at_test.go"],
+    embed = [":at"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

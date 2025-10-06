@@ -1,0 +1,41 @@
+load("@rules_foreign_cc//foreign_cc:configure.bzl", "configure_make")
+load("@bazel_skylib//rules:build_test.bzl", "build_test")
+
+CONFIGURE_OPTIONS = [
+    "no-weak-ssl-ciphers",
+    "no-idea",
+    "no-comp",
+]
+
+configure_make(
+    name = "openssl",
+    configure_command = "config",
+    configure_options = select({
+        "@platforms//os:osx": [
+            "no-shared",
+            "no-afalgeng",
+            "ARFLAGS=r",
+        ] + CONFIGURE_OPTIONS,
+        "//conditions:default": [
+        ] + CONFIGURE_OPTIONS,
+    }),
+    env = select({
+        "@platforms//os:osx": {
+            "OSX_DEPLOYMENT_TARGET": "10.14",
+            "AR": "",
+        },
+        "//conditions:default": {},
+    }),
+    lib_source = "@openssl//:srcs",
+    out_shared_libs = [],
+    out_static_libs = [
+        "libssl.a",
+        "libcrypto.a",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+build_test(
+    name = "build_test",
+    targets = [":openssl"],
+)

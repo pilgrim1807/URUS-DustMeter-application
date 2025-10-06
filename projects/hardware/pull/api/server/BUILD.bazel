@@ -1,0 +1,44 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "server",
+    srcs = [
+        "bearer_static_token_auth.go",
+        "common_dto.go",
+        "config.go",
+        "scalar_tsdb_handlers.go",
+        "server.go",
+    ],
+    importpath = "urus.city/projects/hardware/pull/api/server",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/types/timestamp_ms",
+        "//projects/hardware/kv/tsdb",
+        "//projects/hardware/pull/tsdbregistry",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_labstack_echo_v4//:echo",
+        "@com_github_labstack_echo_v4//middleware",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_test(
+    name = "server_test",
+    srcs = [
+        "scalar_tsdb_handlers_test.go",
+        "testhelpers_test.go",
+    ],
+    embed = [":server"],
+    deps = [
+        "//common/go/serde",
+        "//projects/hardware/kv/nsdb",
+        "//projects/hardware/kv/testutils/tmpdb",
+        "//projects/hardware/kv/tsdb",
+        "//projects/hardware/pull/api/serializers",
+        "//projects/hardware/pull/tsdbregistry",
+        "@com_github_gavv_httpexpect_v2//:httpexpect",
+        "@com_github_stretchr_testify//require",
+    ],
+)

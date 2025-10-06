@@ -1,0 +1,45 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test", "gomock")
+
+go_library(
+    name = "deviceproxy",
+    srcs = [
+        "deps.go",
+        "errors.go",
+        "source.go",
+        "source_provider.go",
+        "source_provider_na.go",
+    ],
+    importpath = "urus.city/projects/hardware/engine/ext/source/deviceproxy",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/deviceproxy/models",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+    ],
+)
+
+gomock(
+    name = "deps_mock",
+    out = "deps_mock_test.go",
+    library = ":deviceproxy",
+    package = "deviceproxy",
+    source = "deps.go",
+)
+
+go_test(
+    name = "deviceproxy_test",
+    srcs = [
+        "deps_mock_test.go",
+        "source_provider_test.go",
+    ],
+    embed = [":deviceproxy"],
+    deps = [
+        "//projects/hardware/deviceproxy/models",
+        "//projects/hardware/engine/data",
+        "@com_github_golang_mock//gomock:go_default_library",
+        "@com_github_stretchr_testify//require",
+    ],
+)

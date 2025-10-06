@@ -1,0 +1,12 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "password",
+    srcs = ["password.go"],
+    importpath = "urus.city/common/go/crypto/password",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/crypto/random",
+        "@org_golang_x_crypto//scrypt",
+    ],
+)

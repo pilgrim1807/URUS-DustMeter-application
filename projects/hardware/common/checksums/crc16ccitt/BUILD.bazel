@@ -1,0 +1,19 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "crc16ccitt",
+    srcs = ["crc16ccitt.go"],
+    importpath = "urus.city/projects/hardware/common/checksums/crc16ccitt",
+    visibility = ["//visibility:public"],
+    deps = ["@com_github_pkg_errors//:errors"],
+)
+
+go_test(
+    name = "crc16ccitt_test",
+    srcs = ["crc16ccitt_test.go"],
+    embed = [":crc16ccitt"],
+    deps = [
+        "@com_github_pkg_errors//:errors",
+        "@com_github_stretchr_testify//require",
+    ],
+)

@@ -1,0 +1,23 @@
+sources:
+  - name: active01
+    kind: test_active_source
+    options:
+      emission_start_delay: 100ms
+      emission_period: 1000ms
+
+location_injector:
+  enabled: true
+  locator_kind: unknown
+  out_channel_lat: test_lat
+  out_channel_long: test_lon
+
+sinks:
+  - name: sink01
+    export_channels:
+      - channel: "*"
+
+    push:
+      enabled: true
+      kind: test_sink
+      options:
+        test_handle: sink01

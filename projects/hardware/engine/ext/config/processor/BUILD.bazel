@@ -1,0 +1,41 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "processor",
+    srcs = [
+        "creator.go",
+        "factory.go",
+    ],
+    importpath = "urus.city/projects/hardware/engine/ext/config/processor",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/types/time_helpers",
+        "//projects/hardware/engine/config/factory",
+        "//projects/hardware/engine/config/parsed",
+        "//projects/hardware/engine/ext/debug",
+        "//projects/hardware/engine/ext/ecology/processor",
+        "//projects/hardware/engine/ext/math/processor",
+        "//projects/hardware/engine/processor",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+    ],
+)
+
+go_test(
+    name = "processor_test",
+    srcs = ["factory_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":processor"],
+    deps = [
+        "//common/go/types/time_helpers",
+        "//common/go/validationx/test_utils",
+        "//projects/hardware/engine/config/factory",
+        "//projects/hardware/engine/config/parsed",
+        "//projects/hardware/engine/config/testutils",
+        "//projects/hardware/engine/ext/ecology/processor",
+        "//projects/hardware/engine/ext/math/processor",
+        "//projects/hardware/engine/processor",
+        "//projects/hardware/engine/testutils",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//suite",
+    ],
+)

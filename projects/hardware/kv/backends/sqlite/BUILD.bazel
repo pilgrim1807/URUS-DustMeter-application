@@ -1,0 +1,32 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "sqlite",
+    srcs = [
+        "housekeeping.go",
+        "sequence.go",
+        "sqlite.go",
+        "transaction.go",
+    ],
+    importpath = "urus.city/projects/hardware/kv/backends/sqlite",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/kv",
+        "@com_github_Masterminds_squirrel//:squirrel",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_test(
+    name = "sqlite_test",
+    srcs = ["sqlite_test.go"],
+    embed = [":sqlite"],
+    deps = [
+        "//projects/hardware/kv",
+        "//projects/hardware/kv/testutils",
+        "@com_github_Masterminds_squirrel//:squirrel",
+        "@com_github_mattn_go_sqlite3//:go-sqlite3",
+        "@com_github_stretchr_testify//require",
+    ],
+)

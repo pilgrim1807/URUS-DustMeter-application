@@ -1,0 +1,32 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "serial",
+    srcs = [
+        "serial_creator.go",
+        "serial_factory.go",
+    ],
+    importpath = "urus.city/projects/hardware/engine/ext/config/serial",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/engine/config/factory",
+        "//projects/hardware/engine/config/parsed",
+    ],
+)
+
+go_test(
+    name = "serial_test",
+    srcs = ["serial_factory_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":serial"],
+    deps = [
+        "//common/go/validationx/test_utils",
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/engine/config/factory",
+        "//projects/hardware/engine/config/parsed",
+        "//projects/hardware/engine/config/testutils",
+        "//projects/hardware/senders/mock",
+        "@com_github_stretchr_testify//suite",
+    ],
+)

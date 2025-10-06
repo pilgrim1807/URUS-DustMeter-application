@@ -1,0 +1,11 @@
+---
+schemaVersion: 2.0.0
+fileExistenceTests:
+- name: 'validate /usr/bin/python3 file'
+  path: '/usr/bin/python3'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/python3.8 file'
+  path: '/usr/bin/python3.8'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'

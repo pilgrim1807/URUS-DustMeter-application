@@ -1,0 +1,87 @@
+---
+schemaVersion: 2.0.0
+fileExistenceTests:
+- name: 'validate /usr/bin/ffmpeg file'
+  path: '/usr/bin/ffmpeg'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/lib/x86_64-linux-gnu/libatk-bridge-2.0.so.0 file'
+  path: '/usr/lib/x86_64-linux-gnu/libatk-bridge-2.0.so.0'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/lib/x86_64-linux-gnu/libatk-1.0.so.0 file'
+  path: '/usr/lib/x86_64-linux-gnu/libatk-1.0.so.0'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/lib/x86_64-linux-gnu/libdbus-glib-1.so.2 file'
+  path: '/usr/lib/x86_64-linux-gnu/libdbus-glib-1.so.2'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/lib/x86_64-linux-gnu/libcairo.so.2 file'
+  path: '/usr/lib/x86_64-linux-gnu/libcairo.so.2'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/lib/x86_64-linux-gnu/libdrm.so.2 file'
+  path: '/usr/lib/x86_64-linux-gnu/libdrm.so.2'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/lib/x86_64-linux-gnu/libgbm.so.1 file'
+  path: '/usr/lib/x86_64-linux-gnu/libgbm.so.1'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/lib/x86_64-linux-gnu/libgtk-3.so.0 file'
+  path: '/usr/lib/x86_64-linux-gnu/libgtk-3.so.0'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/lib/x86_64-linux-gnu/libnspr4.so file'
+  path: '/usr/lib/x86_64-linux-gnu/libnspr4.so'
+  shouldExist: true
+  permissions: '-rw-r--r--'
+- name: 'validate /usr/lib/x86_64-linux-gnu/libnss3.so file'
+  path: '/usr/lib/x86_64-linux-gnu/libnss3.so'
+  shouldExist: true
+  permissions: '-rw-r--r--'
+- name: 'validate /usr/lib/x86_64-linux-gnu/libpango-1.0.so.0 file'
+  path: '/usr/lib/x86_64-linux-gnu/libpango-1.0.so.0'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/lib/x86_64-linux-gnu/libX11-xcb.so.1 file'
+  path: '/usr/lib/x86_64-linux-gnu/libX11-xcb.so.1'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/lib/x86_64-linux-gnu/libXcomposite.so.1 file'
+  path: '/usr/lib/x86_64-linux-gnu/libXcomposite.so.1'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/lib/x86_64-linux-gnu/libXdamage.so.1 file'
+  path: '/usr/lib/x86_64-linux-gnu/libXdamage.so.1'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/lib/x86_64-linux-gnu/libXfixes.so.3 file'
+  path: '/usr/lib/x86_64-linux-gnu/libXfixes.so.3'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/lib/x86_64-linux-gnu/libxkbcommon.so.0 file'
+  path: '/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/lib/x86_64-linux-gnu/libXrandr.so.2 file'
+  path: '/usr/lib/x86_64-linux-gnu/libXrandr.so.2'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/lib/x86_64-linux-gnu/libxshmfence.so.1 file'
+  path: '/usr/lib/x86_64-linux-gnu/libxshmfence.so.1'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/lib/x86_64-linux-gnu/libXt.so.6 file'
+  path: '/usr/lib/x86_64-linux-gnu/libXt.so.6'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/lib/x86_64-linux-gnu/libXtst.so.6 file'
+  path: '/usr/lib/x86_64-linux-gnu/libXtst.so.6'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/pipewire file'
+  path: '/usr/bin/pipewire'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'

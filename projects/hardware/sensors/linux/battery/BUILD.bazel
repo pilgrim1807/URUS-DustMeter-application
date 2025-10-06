@@ -1,0 +1,29 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "battery",
+    srcs = [
+        "battery.go",
+        "channels.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/linux/battery",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "battery_test",
+    srcs = ["battery_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":battery"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "@com_github_stretchr_testify//require",
+    ],
+)

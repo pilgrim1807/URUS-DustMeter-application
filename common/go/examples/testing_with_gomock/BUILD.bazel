@@ -1,0 +1,32 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test", "gomock")
+
+go_library(
+    name = "testing_with_gomock",
+    srcs = [
+        "deps.go",
+        "some_lib.go",
+    ],
+    importpath = "urus.city/common/go/examples/testing_with_gomock",
+    visibility = ["//visibility:public"],
+)
+
+gomock(
+    name = "mocks",
+    out = "some_lib_mock_test.go",
+    library = ":testing_with_gomock",
+    package = "testing_with_gomock",
+    source = "deps.go",
+)
+
+go_test(
+    name = "testing_with_gomock_test",
+    srcs = [
+        "some_lib_mock_test.go",
+        "some_lib_test.go",
+    ],
+    embed = [":testing_with_gomock"],
+    deps = [
+        "@com_github_golang_mock//gomock:go_default_library",
+        "@com_github_stretchr_testify//require",
+    ],
+)

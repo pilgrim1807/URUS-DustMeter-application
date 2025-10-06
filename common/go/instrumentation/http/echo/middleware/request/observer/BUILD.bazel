@@ -1,0 +1,8 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "observer",
+    srcs = ["types.go"],
+    importpath = "urus.city/common/go/instrumentation/http/echo/middleware/request/observer",
+    visibility = ["//visibility:public"],
+)

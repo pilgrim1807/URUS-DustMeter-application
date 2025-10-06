@@ -1,0 +1,135 @@
+---
+schemaVersion: 2.0.0
+fileExistenceTests:
+- name: 'validate /usr/bin/amuFormat.sh file'
+  path: '/usr/bin/amuFormat.sh'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/mcheck file'
+  path: '/usr/bin/mcheck'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/mcomp file'
+  path: '/usr/bin/mcomp'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/mkmanifest file'
+  path: '/usr/bin/mkmanifest'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/mtools file'
+  path: '/usr/bin/mtools'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/mxtar file'
+  path: '/usr/bin/mxtar'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/tgz file'
+  path: '/usr/bin/tgz'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/uz file'
+  path: '/usr/bin/uz'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /usr/bin/lz file'
+  path: '/usr/bin/lz'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mattrib file'
+  path: '/usr/bin/mattrib'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mbadblocks file'
+  path: '/usr/bin/mbadblocks'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mcat file'
+  path: '/usr/bin/mcat'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mcd file'
+  path: '/usr/bin/mcd'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mclasserase file'
+  path: '/usr/bin/mclasserase'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mcopy file'
+  path: '/usr/bin/mcopy'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mdel file'
+  path: '/usr/bin/mdel'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mdeltree file'
+  path: '/usr/bin/mdeltree'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mdir file'
+  path: '/usr/bin/mdir'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mdu file'
+  path: '/usr/bin/mdu'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mformat file'
+  path: '/usr/bin/mformat'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/minfo file'
+  path: '/usr/bin/minfo'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mlabel file'
+  path: '/usr/bin/mlabel'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mmd file'
+  path: '/usr/bin/mmd'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mmount file'
+  path: '/usr/bin/mmount'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mmove file'
+  path: '/usr/bin/mmove'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mpartition file'
+  path: '/usr/bin/mpartition'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mrd file'
+  path: '/usr/bin/mrd'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mren file'
+  path: '/usr/bin/mren'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mshortname file'
+  path: '/usr/bin/mshortname'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mshowfat file'
+  path: '/usr/bin/mshowfat'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mtoolstest file'
+  path: '/usr/bin/mtoolstest'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mtype file'
+  path: '/usr/bin/mtype'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /usr/bin/mzip file'
+  path: '/usr/bin/mzip'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'

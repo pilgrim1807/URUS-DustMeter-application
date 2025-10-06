@@ -1,0 +1,223 @@
+---
+- name: disable avahi-daemon service
+  systemd:
+    name: avahi-daemon
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable hostapd service
+  systemd:
+    name: hostapd
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable knxd service
+  systemd:
+    name: knxd
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable knxd socket
+  systemd:
+    name: knxd.socket
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable mosquitto service
+  systemd:
+    name: mosquitto
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable nginx service
+  systemd:
+    name: nginx
+    state: stopped
+    enabled: false
+- name: disable dnsmasq service
+  systemd:
+    name: dnsmasq
+    state: stopped
+    enabled: false
+- name: disable NetworManager service
+  systemd:
+    name: NetworkManager
+    state: stopped
+    enabled: false
+- name: enable networkd service
+  systemd:
+    name: systemd-networkd
+    scope: system
+    state: started
+    enabled: true
+- name: enable resolved service
+  systemd:
+    name: systemd-resolved
+    scope: system
+    state: started
+    enabled: true
+- name: disable wb-configs service
+  systemd:
+    name: wb-configs
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable wb-diag-collect service
+  systemd:
+    name: wb-diag-collect
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable wb-mqtt-adc service
+  systemd:
+    name: wb-mqtt-adc
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable wb-mqtt-confed service
+  systemd:
+    name: wb-mqtt-confed
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable wb-mqtt-db service
+  systemd:
+    name: wb-mqtt-db
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable wb-mqtt-gpio service
+  systemd:
+    name: wb-mqtt-gpio
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable wb-mqtt-knx service
+  systemd:
+    name: wb-mqtt-knx
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable wb-mqtt-logs service
+  systemd:
+    name: wb-mqtt-logs
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable wb-mqtt-mbgate service
+  systemd:
+    name: wb-mqtt-mbgate
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable wb-mqtt-opcua service
+  systemd:
+    name: wb-mqtt-opcua
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable wb-rules service
+  systemd:
+    name: wb-rules
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable wb-watch-update service
+  systemd:
+    name: wb-watch-update
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable wb-diag-collect service
+  systemd:
+    name: wb-diag-collect
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable wb-mqtt-adc service
+  systemd:
+    name: wb-mqtt-adc
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable wb-mqtt-db service
+  systemd:
+    name: wb-mqtt-db
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable wb-mqtt-gpio service
+  systemd:
+    name: wb-mqtt-gpio
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable wb-mqtt-knx service
+  systemd:
+    name: wb-mqtt-knx
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable wb-mqtt-logs service
+  systemd:
+    name: wb-mqtt-logs
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: diable wb-mqtt-metrics service
+  systemd:
+    name: wb-mqtt-metrics
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable wb-connection-manager service
+  systemd:
+    name: wb-connection-manager
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable wb-device-manager service
+  systemd:
+    name: wb-device-manager
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable wb-mqtt-serial
+  systemd:
+    name: wb-mqtt-serial
+    daemon_reload: true
+    scope: system
+    state: stopped
+    enabled: false
+- name: disable modem manager
+  systemd:
+    name: ModemManager
+    daemon_reload: true
+    state: stopped
+    enabled: false

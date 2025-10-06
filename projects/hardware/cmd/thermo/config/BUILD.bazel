@@ -1,0 +1,12 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "config",
+    srcs = ["config.go"],
+    importpath = "urus.city/projects/hardware/cmd/thermo/config",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/common/yamlconfig",
+        "@in_gopkg_yaml_v3//:yaml_v3",
+    ],
+)

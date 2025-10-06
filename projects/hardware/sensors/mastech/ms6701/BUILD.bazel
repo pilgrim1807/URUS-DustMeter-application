@@ -1,0 +1,43 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "ms6701",
+    srcs = [
+        "actions.go",
+        "channels.go",
+        "config.go",
+        "deps.go",
+        "driver.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/mastech/ms6701",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/blinker/actions",
+        "//projects/hardware/blinker/actions/gpio",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+    ],
+)
+
+go_test(
+    name = "ms6701_test",
+    srcs = [
+        "actions_test.go",
+        "config_test.go",
+        "driver_test.go",
+    ],
+    embed = [":ms6701"],
+    deps = [
+        "//common/go/validationx/test_utils",
+        "//projects/hardware/blinker/actions",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/wirenboard/gpio",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+    ],
+)

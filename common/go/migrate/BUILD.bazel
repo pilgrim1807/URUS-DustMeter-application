@@ -1,0 +1,17 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "migrate",
+    srcs = [
+        "migrate.go",
+        "options.go",
+    ],
+    importpath = "urus.city/common/go/migrate",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_golang_migrate_migrate//:migrate",
+        "@com_github_golang_migrate_migrate//database",
+        "@com_github_golang_migrate_migrate//source/file",
+        "@com_github_pkg_errors//:errors",
+    ],
+)

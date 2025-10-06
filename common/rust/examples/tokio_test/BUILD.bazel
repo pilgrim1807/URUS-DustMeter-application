@@ -1,0 +1,13 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary")
+
+rust_binary(
+    name = "tokio_test",
+    srcs = ["src/main.rs"],
+    edition = "2018",
+    deps = [
+        "//common/rust/examples/common_lib",
+        "@crate_index//:env_logger",
+        "@crate_index//:log",
+        "@crate_index//:tokio",
+    ],
+)

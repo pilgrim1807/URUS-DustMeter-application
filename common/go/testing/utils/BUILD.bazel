@@ -1,0 +1,19 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "utils",
+    srcs = ["cleanup.go"],
+    importpath = "urus.city/common/go/testing/utils",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+    ],
+)
+
+go_test(
+    name = "utils_test",
+    srcs = ["cleanup_test.go"],
+    embed = [":utils"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

@@ -1,0 +1,24 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "memoryfs",
+    srcs = [
+        "compressed_file.go",
+        "content_type.go",
+        "memoryfile.go",
+        "memoryfs.go",
+        "plain_file.go",
+        "stat.go",
+    ],
+    importpath = "urus.city/common/go/http/handlers/memoryfs",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "memoryfs_test",
+    size = "small",
+    srcs = ["memoryfs_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":memoryfs"],
+    deps = ["@com_github_stretchr_testify//suite"],
+)

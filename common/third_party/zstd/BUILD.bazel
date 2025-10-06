@@ -1,0 +1,8 @@
+load("//common/bazel/rules/cc_executable:defs.bzl", "cc_executable_test")
+
+cc_executable_test(
+    name = "zstd_executable_test",
+    src = "@zstd//:cmake_zstd",
+    args = ["-V"],
+    bin = "zstd",
+)

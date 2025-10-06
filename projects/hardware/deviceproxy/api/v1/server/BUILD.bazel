@@ -1,0 +1,60 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test", "gomock")
+
+go_library(
+    name = "server",
+    srcs = [
+        "config_revision_interceptor.go",
+        "deps.go",
+        "handlers.go",
+        "logging.go",
+        "server.go",
+    ],
+    importpath = "urus.city/projects/hardware/deviceproxy/api/v1/server",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/deviceproxy/api/v1/pb",
+        "//projects/hardware/deviceproxy/models",
+        "//projects/hardware/engine/data",
+        "@com_github_grpc_ecosystem_go_grpc_middleware_v2//interceptors/logging",
+        "@com_github_grpc_ecosystem_go_grpc_middleware_v2//interceptors/recovery",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+        "@com_github_sirupsen_logrus//:logrus",
+        "@org_golang_google_grpc//:go_default_library",
+        "@org_golang_google_grpc//metadata",
+        "@org_golang_google_protobuf//types/known/emptypb:go_default_library",
+    ],
+)
+
+go_test(
+    name = "server_test",
+    srcs = [
+        "deps_mock_test.go",
+        "server_test.go",
+    ],
+    embed = [":server"],
+    deps = [
+        "//projects/hardware/deviceproxy/api/v1/pb",
+        "//projects/hardware/deviceproxy/models",
+        "//projects/hardware/engine/data",
+        "@com_github_golang_mock//gomock:go_default_library",
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//require",
+        "@com_github_stretchr_testify//suite",
+        "@org_golang_google_grpc//:go_default_library",
+        "@org_golang_google_grpc//credentials/insecure",
+        "@org_golang_google_grpc//metadata",
+        "@org_golang_google_grpc//test/bufconn",
+        "@org_golang_google_protobuf//encoding/prototext:go_default_library",
+        "@org_golang_google_protobuf//proto:go_default_library",
+        "@org_golang_google_protobuf//types/known/emptypb:go_default_library",
+    ],
+)
+
+gomock(
+    name = "deps_mock",
+    out = "deps_mock_test.go",
+    library = ":server",
+    package = "server",
+    source = "deps.go",
+)

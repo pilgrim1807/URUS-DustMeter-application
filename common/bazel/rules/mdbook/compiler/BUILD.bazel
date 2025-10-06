@@ -1,0 +1,23 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_clippy")
+
+package(default_visibility = ["//visibility:public"])
+
+rust_binary(
+    name = "compiler",
+    srcs = glob(["src/*.rs"]),
+    edition = "2018",
+    deps = [
+        "@crate_index//:clap",
+        "@crate_index//:env_logger",
+        "@crate_index//:log",
+        "@crate_index//:mdbook",
+    ],
+)
+
+rust_clippy(
+    name = "kafka_clippy",
+    testonly = False,
+    deps = [
+        ":compiler",
+    ],
+)

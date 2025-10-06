@@ -1,0 +1,29 @@
+load("@rules_foreign_cc//foreign_cc:defs.bzl", "configure_make")
+
+filegroup(
+    name = "all",
+    srcs = glob(["**"]),
+)
+
+configure_make(
+    name = "file",
+    configure_options = [
+        "--disable-dependency-tracking",
+        "--disable-silent-rules",
+        "--enable-fsect-man5",
+        "--enable-static=yes",
+        "--enable-shared=no",
+    ],
+    env = select({
+        "@platforms//os:macos": {"AR": ""},
+        "//conditions:default": {},
+    }),
+    lib_source = ":all",
+    out_static_libs = [
+        "libmagic.a",
+    ],
+    out_binaries = [
+        "file",
+    ],
+    visibility = ["//visibility:public"],
+)

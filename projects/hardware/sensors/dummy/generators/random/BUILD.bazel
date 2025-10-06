@@ -1,0 +1,28 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "random",
+    srcs = [
+        "config.go",
+        "random.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/dummy/generators/random",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/sensors/dummy/generators",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+    ],
+)
+
+go_test(
+    name = "random_test",
+    srcs = [
+        "config_test.go",
+        "random_test.go",
+    ],
+    embed = [":random"],
+    deps = [
+        "//common/go/validationx/test_utils",
+        "@com_github_stretchr_testify//require",
+    ],
+)

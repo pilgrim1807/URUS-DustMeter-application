@@ -1,0 +1,29 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "dust",
+    srcs = [
+        "channels.go",
+        "decoder.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/thingenix/decoders/dust",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/devices/thingenix/dust",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/sensors/thingenix/decoders",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "dust_test",
+    srcs = ["decoder_test.go"],
+    embed = [":dust"],
+    deps = [
+        "//projects/hardware/devices/thingenix/dust",
+        "//projects/hardware/engine/data",
+        "@com_github_stretchr_testify//require",
+    ],
+)

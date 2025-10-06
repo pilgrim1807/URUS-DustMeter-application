@@ -1,0 +1,45 @@
+---
+- name: installing apt https support
+  apt: name={{ item }} state=latest
+  with_items:
+    - autossh
+    - openssh-client
+- name: create autossh user
+  user:
+    name: autossh
+    create_home: true
+    home: /var/lib/autossh
+    shell: /usr/sbin/nologin
+    system: true
+    generate_ssh_key: true
+    ssh_key_type: rsa
+    ssh_key_bits: 3072
+  register: create_autossh_user_output
+- name: register fact with autossh public ssh key
+  set_fact:
+    autossh_public_key: "{{ create_autossh_user_output['ssh_public_key'] }}"
+- name: deploy autossh default configuration file
+  template: src=data/etc/default/autossh.j2 dest=/etc/default/autossh
+  notify:
+    - autossh restart
+- name: deploy systemd unit
+  template: src=data/etc/systemd/system/autossh.service.j2 dest=/etc/systemd/system/autossh.service
+  notify:
+    - autossh restart
+- name: reload autossh systemd unit
+  systemd:
+    name: autossh
+    daemon_reload: true
+    scope: system
+    state: started
+    enabled: true
+- name: add ssh server keys
+  known_hosts:
+    name: '{{ gateway_ssh_host }}:{{ gateway_ssh_port }}'
+    key: '{{ gateway_ssh_host }}:{{ gateway_ssh_port}} {{ item }}'
+    path: /var/lib/autossh/.ssh/known_hosts
+    state: present
+  with_items:
+    - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKY/Z0dobWMuTAe5x5GOIZa4ZrIacAhxsBVu1LcHjAco'
+    - 'ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCu4OZlPWoZBdRIWbaEZXPUakhhFXWwdZOYjv2h3MJ7dDrimUS87Pij8WHl2SxDnPQvf6q1AWVYVsP//0hfvJvw='
+    - 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDSG07qlARHw6x1JgXxGRWEvDUoaQmVJI5fnomdGtxcntt7Y3TnGrLmfqG5WsO3GbsUgqcqNpinHrSbXUqldIo/Q/8mFWmGjc9zhkcvAh1ZlAJ2sHAlH7ozP1lPFiEv/lS+8gKlqyefuneXt+bGUYUkJnDm4QEvzD1IcJrktsRxVzKwbBzRriCVXEP/DznAEpgJZJ1MC5K6MpvXhSOVyei1etYngls1u0JhyM5LJRhxxu+3/xu5lASWFO709ZmHuTkDUrprSOzTJAnV6iunbtduEw4wFFEN03SvRmcZz9N3UUPi0OsZA5L9VzSj3cSfRF6ySiwi0Fji0wWgTl2Jg0qWpFpzAvcQAx4AGgtuYkyuDp06Yr5sH6qhsaMyEnwKC7cId0cKnClKI42XIsLwfJ7OWrw1ckwqGhtaXWRV2Of+1NJTlBBM+scf1lSGPKT0vFh4xBfq5yzHo6KyZICKYUpgHpD60OI3mWSwjAymz+J+nX8g/m/HfQVk8/RdT818U/M='

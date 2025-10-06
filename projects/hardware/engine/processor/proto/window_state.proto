@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package projects.hardware.engine.processor.proto;
+
+option go_package = "urus.city/projects/hardware/engine/processor/proto";
+
+message WindowState {
+    int64 start_ms = 1;
+    bytes aggregate_state = 2;
+}

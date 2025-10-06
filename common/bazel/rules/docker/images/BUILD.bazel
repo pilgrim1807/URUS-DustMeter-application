@@ -1,0 +1,16 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "images",
+    srcs = ["imageid.go"],
+    importpath = "urus.city/common/bazel/rules/docker/images",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "images_test",
+    srcs = ["imageid_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":images"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

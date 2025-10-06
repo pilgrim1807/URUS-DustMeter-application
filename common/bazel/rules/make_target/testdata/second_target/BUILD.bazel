@@ -1,0 +1,9 @@
+filegroup(
+    name = "second_target",
+    srcs = [
+        "deeper/folder/second_file.txt",
+        "deeper/folder/some_file.txt",
+        "deeper/second.txt",
+    ],
+    visibility = ["//visibility:public"],
+)

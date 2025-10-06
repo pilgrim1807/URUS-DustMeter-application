@@ -1,0 +1,32 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "github",
+    srcs = [
+        "commit.go",
+        "github.go",
+        "goget.go",
+        "gopkgin.go",
+    ],
+    importpath = "urus.city/common/go/github",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/http/client",
+        "@org_golang_x_net//html",
+    ],
+)
+
+go_test(
+    name = "github_test",
+    srcs = [
+        "commits_test.go",
+        "github_test.go",
+    ],
+    embed = [":github"],
+    deps = [
+        "@com_github_labstack_echo_v4//:echo",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+        "@com_github_stretchr_testify//suite",
+    ],
+)

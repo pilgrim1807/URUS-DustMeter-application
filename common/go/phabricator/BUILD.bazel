@@ -1,0 +1,34 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "phabricator",
+    srcs = [
+        "client.go",
+        "differential.go",
+        "diffusion.go",
+        "harbormaster.go",
+    ],
+    importpath = "urus.city/common/go/phabricator",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_go_playground_form//:form",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "phabricator_test",
+    size = "small",
+    srcs = [
+        "client_test.go",
+        "differential_test.go",
+        "diffusion_test.go",
+        "harbormaster_test.go",
+        "token_test.go",
+    ],
+    embed = [":phabricator"],
+    deps = [
+        "@com_github_pkg_errors//:errors",
+        "@com_github_stretchr_testify//require",
+    ],
+)

@@ -1,0 +1,33 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "xtra1206n",
+    srcs = [
+        "channels.go",
+        "driver.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/epver/xtra1206n",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/devices/epver/xtra1206n",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "//projects/hardware/sensors/modbus",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "xtra1206n_test",
+    srcs = ["driver_test.go"],
+    embed = [":xtra1206n"],
+    deps = [
+        "//projects/hardware/devices/data",
+        "//projects/hardware/devices/epver/xtra1206n",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/sensors/modbus",
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//require",
+    ],
+)

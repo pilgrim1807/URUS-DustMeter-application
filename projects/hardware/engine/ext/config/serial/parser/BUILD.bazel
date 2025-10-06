@@ -1,0 +1,38 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "parser",
+    srcs = [
+        "config.go",
+        "parser.go",
+    ],
+    importpath = "urus.city/projects/hardware/engine/ext/config/serial/parser",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/common/yamlconfig",
+        "//projects/hardware/engine/config",
+        "//projects/hardware/engine/config/parsed",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "parser_test",
+    srcs = [
+        "config_test.go",
+        "parser_test.go",
+    ],
+    data = glob(["testdata/**"]),
+    embed = [":parser"],
+    deps = [
+        "//common/go/errctx",
+        "//common/go/validationx/test_utils",
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/engine/config",
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//require",
+        "@in_gopkg_yaml_v3//:yaml_v3",
+    ],
+)

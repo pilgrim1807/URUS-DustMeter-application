@@ -1,0 +1,8 @@
+[Unit]
+Description=Run ecomon2-update on /dev/%i
+
+[Service]
+Type=simple
+User=root
+Group=root
+ExecStart=/usr/sbin/ecomon2-controller-update -device /dev/%i -pkey /etc/ecomon2/update-key.pem

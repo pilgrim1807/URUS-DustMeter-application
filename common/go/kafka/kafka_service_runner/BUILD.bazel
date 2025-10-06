@@ -1,0 +1,47 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "kafka_service_runner",
+    srcs = [
+        "batch_errors.go",
+        "batch_messages.go",
+        "batch_with_skips.go",
+        "bulk.go",
+        "config.go",
+        "metrics.go",
+        "retry_info.go",
+        "runner.go",
+    ],
+    importpath = "urus.city/common/go/kafka/kafka_service_runner",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_kelseyhightower_envconfig//:envconfig",
+        "@com_github_prometheus_client_golang//prometheus",
+        "@com_github_shopify_sarama//:sarama",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_test(
+    name = "kafka_service_runner_test",
+    srcs = [
+        "batch_messages_test.go",
+        "config_test.go",
+        "retry_info_test.go",
+        "runner_integration_test.go",
+        "runner_test.go",
+    ],
+    embed = [":kafka_service_runner"],
+    tags = [
+        "cpu:2",
+        "real-kafka",
+    ],
+    deps = [
+        "//common/go/testing/docker/images",
+        "//common/go/testing/kafka",
+        "//testutils/go/docker/wrappers/kafka",
+        "@com_github_shopify_sarama//:sarama",
+        "@com_github_stretchr_testify//require",
+        "@com_github_stretchr_testify//suite",
+    ],
+)

@@ -1,0 +1,22 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "sensors",
+    srcs = [
+        "ids.go",
+        "sensor_info.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/thingenix/sensors",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/devices/helpers",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "sensors_test",
+    srcs = ["sensor_info_test.go"],
+    embed = [":sensors"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

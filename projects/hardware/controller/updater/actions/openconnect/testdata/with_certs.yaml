@@ -1,0 +1,17 @@
+protocol: anyconnect
+server: 10.0.0.1:4443
+auth_group: users
+form_entries:
+  - testform:testfield=testval
+ca_file: ca.pem
+ssl_certificate: client-crt.pem
+ssl_key: client-key.pem
+user_group: testgroup
+server_fingerprint: pin-sha256:sjkt0T6LEK34plKdRTY0AcjBua9qWyFJ0JaJ46DS63c=
+no_cert_check: true
+no_system_trust: true
+proxy_url: http://proxy.example.com
+proxy_auth_methods:
+  - digest
+  - basic
+reconnect_timeout: 10

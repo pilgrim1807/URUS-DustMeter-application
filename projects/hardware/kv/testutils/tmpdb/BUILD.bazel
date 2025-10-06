@@ -1,0 +1,13 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "tmpdb",
+    srcs = ["tmpdb.go"],
+    importpath = "urus.city/projects/hardware/kv/testutils/tmpdb",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/kv",
+        "//projects/hardware/kv/backends/bbolt",
+        "@io_etcd_go_bbolt//:bbolt",
+    ],
+)

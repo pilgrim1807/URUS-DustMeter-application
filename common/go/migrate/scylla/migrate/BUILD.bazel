@@ -1,0 +1,12 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "migrate",
+    srcs = ["migrate.go"],
+    importpath = "urus.city/common/go/migrate/scylla/migrate",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/migrate",
+        "@com_github_golang_migrate_migrate//database/cassandra",
+    ],
+)

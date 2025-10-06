@@ -1,0 +1,26 @@
+timezone_offset: 180m # needed for windowing; MSK
+sources:
+  - name: poller01
+    kind: poller
+    manual_start: true
+    options:
+      poll_interval: 800ms
+      sources:
+        - name: pollable01
+          kind: test_pollable_source
+          options:
+
+  - name: active01
+    kind: test_active_source
+    options:
+      emission_start_delay: 100ms
+      emission_period: 600ms
+
+triggers:
+  # the err context should point here:
+  - name: trig01
+    trigger_channels:
+      - MISSINGCHANNEL
+    controlled_sources:
+      - poller01
+    source_run_duration: 1s

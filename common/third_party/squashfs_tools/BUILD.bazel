@@ -1,0 +1,17 @@
+load("@city_urus//common/bazel/rules/cc_executable:defs.bzl", "cc_executable_test")
+
+cc_executable_test(
+    name = "mksquashfs_test",
+    src = "@squashfs_tools//:make_squashfs_tools",
+    args = ["-help"],
+    bin = "mksquashfs",
+    visibility = ["//visibility:public"],
+)
+
+cc_executable_test(
+    name = "unsquashfs_test",
+    src = "@squashfs_tools//:make_squashfs_tools",
+    args = ["-help"],
+    bin = "unsquashfs",
+    visibility = ["//visibility:public"],
+)

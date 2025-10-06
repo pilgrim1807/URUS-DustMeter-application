@@ -1,0 +1,43 @@
+---
+schemaVersion: 2.0.0
+fileExistenceTests:
+- name: 'validate /sbin/fatlabel file'
+  path: '/sbin/fatlabel'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /sbin/fsck.fat file'
+  path: '/sbin/fsck.fat'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /sbin/mkfs.fat file'
+  path: '/sbin/mkfs.fat'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
+- name: 'validate /sbin/dosfsck file'
+  path: '/sbin/dosfsck'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /sbin/dosfslabel file'
+  path: '/sbin/dosfslabel'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /sbin/fsck.msdos file'
+  path: '/sbin/fsck.msdos'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /sbin/fsck.vfat file'
+  path: '/sbin/fsck.vfat'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /sbin/mkdosfs file'
+  path: '/sbin/mkdosfs'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /sbin/mkfs.msdos file'
+  path: '/sbin/mkfs.msdos'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'
+- name: 'validate /sbin/mkfs.vfat file'
+  path: '/sbin/mkfs.vfat'
+  shouldExist: true
+  permissions: 'Lrwxrwxrwx'

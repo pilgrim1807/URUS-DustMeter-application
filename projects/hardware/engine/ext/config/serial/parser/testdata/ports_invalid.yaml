@@ -1,0 +1,8 @@
+serial_ports:
+  - name: ttyS0
+    device:
+    baud_rate:
+    data_bits:
+    parity_mode:
+    stop_bits:
+    read_timeout:

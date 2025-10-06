@@ -1,0 +1,16 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_test(
+    name = "sha256_test",
+    size = "small",
+    srcs = ["sha256_test.go"],
+    embed = [":sha256"],
+    deps = ["@com_github_stretchr_testify//require"],
+)
+
+go_library(
+    name = "sha256",
+    srcs = ["sha256.go"],
+    importpath = "urus.city/common/go/crypto/sha256",
+    visibility = ["//visibility:public"],
+)

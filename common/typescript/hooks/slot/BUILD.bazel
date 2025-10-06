@@ -1,0 +1,31 @@
+load("//common/bazel/rules/typescript:defs.bzl", "ts_library")
+load("//common/bazel/rules/tsconfig:defs.bzl", "build_tsconfig")
+
+build_tsconfig(
+    name = "tsconfig",
+    config = {
+        "compilerOptions": {
+            "sourceMap": False,
+            "declaration": True,
+            "composite": True,
+            "types": [],
+        },
+    },
+    extends = "//:tsconfig",
+)
+
+ts_library(
+    name = "slot",
+    srcs = [
+        "createSlot.ts",
+        "index.ts",
+    ],
+    composite = True,
+    declaration = True,
+    tsconfig = ":tsconfig",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//:node_modules/@types/react",
+        "//:node_modules/react",
+    ],
+)

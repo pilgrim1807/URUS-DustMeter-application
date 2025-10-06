@@ -1,0 +1,29 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "openvpn",
+    srcs = [
+        "client.go",
+        "manager.go",
+        "mock.go",
+    ],
+    importpath = "urus.city/projects/hardware/vpn/openvpn",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/command",
+        "//projects/hardware/senders/mock",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_test(
+    name = "openvpn_test",
+    srcs = ["client_test.go"],
+    embed = [":openvpn"],
+    deps = [
+        "//common/go/command",
+        "//testutils/go/docker",
+        "@com_github_stretchr_testify//suite",
+    ],
+)

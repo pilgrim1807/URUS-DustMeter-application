@@ -1,0 +1,6 @@
+./common/protobuf/test/test_service.pb.go
+./common/protobuf/test/test_service_grpc.pb.go
+./hardware/common/go/testing/grpctest/grpctest_test.go
+./hardware/common/go/errs/grpc/error_mapper_test.go
+./hardware/common/go/grpcweb/wrap_mux_test.go
+./hardware/common/go/grpcweb/grpcweb_test.go

@@ -1,0 +1,36 @@
+load("@rules_foreign_cc//foreign_cc:defs.bzl", "make")
+load("@city_urus//common/bazel/rules/cc_executable:defs.bzl", "cc_executable")
+
+filegroup(
+    name = "all",
+    srcs = glob(["**"]),
+)
+
+make(
+    name = "make_pigz",
+    lib_source = ":all",
+    args = [
+        "LIBRARY_PATH=$EXT_BUILD_DEPS/zlib/lib",
+    ],
+    copts = ["-static"],
+    out_binaries = [
+        "pigz",
+    ],
+    deps = [
+        "${{zlib}}",
+    ],
+    includes = [
+        "$EXT_BUILD_DEPS/zlib/include",
+    ],
+    data = [
+        "${{zlib}}",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_executable(
+    name = "pigz",
+    src = ":make_pigz",
+    bin = "pigz",
+    visibility = ["//visibility:public"],
+)

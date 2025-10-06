@@ -1,0 +1,23 @@
+diff --git a/Makefile b/Makefile
+index b1866cf..2cae354 100644
+--- a/Makefile
++++ b/Makefile
+@@ -9,6 +9,10 @@ LIBS=-lm -lpthread -lz
+ ZOPFLI=zopfli/src/zopfli/
+ ZOP=deflate.o blocksplitter.o tree.o lz77.o cache.o hash.o util.o squeeze.o katajainen.o symbols.o
+ 
++ifeq ($(PREFIX),)
++	PREFIX="/usr/local"
++endif
++
+ # use gcc and gmake on Solaris
+ 
+ pigz: pigz.o yarn.o try.o $(ZOP)
+@@ -109,3 +113,7 @@ all: pigz pigzj pigzt pigzn docs
+ 
+ clean:
+ 	@rm -f *.o pigz unpigz pigzj pigzn pigzt pigz.c.gz pigz.c.zz pigz.c.zip
++
++install: pigz
++	test -d '$(DESTDIR)$(PREFIX)/bin' || mkdir -p '$(DESTDIR)/usr/local/bin'
++	install -m755 pigz $(DESTDIR)$(PREFIX)/bin/

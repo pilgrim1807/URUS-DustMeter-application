@@ -1,0 +1,10 @@
+exports_files(
+    glob(["*"]),
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "out",
+    srcs = glob(["out/**/*"]),
+    visibility = ["//visibility:public"],
+)

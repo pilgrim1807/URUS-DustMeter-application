@@ -1,0 +1,43 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "aggregate",
+    srcs = [
+        "mean_aggregate.go",
+        "mean_provider.go",
+        "minmax_aggregate.go",
+        "minmax_provider.go",
+    ],
+    importpath = "urus.city/projects/hardware/engine/ext/math/aggregate",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/types/hashable",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/ext/math/aggregate/proto",
+        "//projects/hardware/engine/processor",
+        "//projects/hardware/engine/schema",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+        "@org_golang_google_protobuf//proto:go_default_library",
+    ],
+)
+
+go_test(
+    name = "aggregate_test",
+    srcs = [
+        "mean_aggregate_test.go",
+        "mean_provider_test.go",
+        "minmax_aggregate_test.go",
+        "minmax_provider_test.go",
+    ],
+    embed = [":aggregate"],
+    deps = [
+        "//common/go/types/hashable",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/processor",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/testutils",
+        "@com_github_stretchr_testify//require",
+    ],
+)

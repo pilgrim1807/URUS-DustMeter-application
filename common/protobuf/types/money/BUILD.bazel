@@ -1,0 +1,59 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+load("//common/bazel/rules/typescript:defs.bzl", "ts_library")
+load("//common/bazel/rules/jest:defs.bzl", "jest_test")
+
+go_library(
+    name = "money",
+    srcs = ["Money.go"],
+    importpath = "urus.city/common/protobuf/types/money",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/protobuf/types",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_shopspring_decimal//:decimal",
+    ],
+)
+
+go_test(
+    name = "money_test",
+    srcs = ["Money_test.go"],
+    embed = [":money"],
+    deps = [
+        "@com_github_shopspring_decimal//:decimal",
+        "@com_github_stretchr_testify//require",
+    ],
+)
+
+ts_library(
+    name = "types",
+    srcs = [
+        "Money.ts",
+    ],
+    build_tsconfig = {
+        "compilerOptions": {
+            "sourceMap": False,
+            "declaration": True,
+            "composite": True,
+            "types": [],
+        },
+    },
+    composite = True,
+    declaration = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        "//:node_modules/decimal.js",
+        "//common/protobuf/types:urus_types_ts_proto",
+    ],
+)
+
+jest_test(
+    name = "ts_test",
+    srcs = [
+        "Money.test.ts",
+    ],
+    deps = [
+        ":types",
+        "//:node_modules/decimal.js",
+        "//common/protobuf/types:urus_types_ts_proto",
+    ],
+)

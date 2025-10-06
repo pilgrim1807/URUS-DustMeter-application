@@ -1,0 +1,16 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "rgbcolor",
+    srcs = ["rgbcolor.go"],
+    importpath = "urus.city/common/go/types/rgbcolor",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "rgbcolor_test",
+    size = "small",
+    srcs = ["rgbcolor_test.go"],
+    embed = [":rgbcolor"],
+    deps = ["@com_github_stretchr_testify//suite"],
+)

@@ -1,0 +1,30 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "kafka",
+    srcs = ["kafka.go"],
+    importpath = "urus.city/common/go/logger/kafka",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/kafka",
+        "//common/go/logger",
+        "@com_github_shopify_sarama//:sarama",
+    ],
+)
+
+go_test(
+    name = "kafka_test",
+    srcs = ["kafka_test.go"],
+    embed = [":kafka"],
+    tags = [
+        "cpu:2",
+        "real-kafka",
+    ],
+    deps = [
+        "//common/go/logger",
+        "//common/go/testing/docker/images",
+        "//testutils/go/docker/wrappers/kafka",
+        "@com_github_shopify_sarama//:sarama",
+        "@com_github_stretchr_testify//suite",
+    ],
+)

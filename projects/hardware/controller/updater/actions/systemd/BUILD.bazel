@@ -1,0 +1,42 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "systemd",
+    srcs = [
+        "common.go",
+        "disable_service.go",
+        "enable_service.go",
+        "reload.go",
+        "restart_service.go",
+    ],
+    importpath = "urus.city/projects/hardware/controller/updater/actions/systemd",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/types/paramsmap",
+        "//projects/ecomon2/common/systemd",
+        "//projects/hardware/controller/updater/actions",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_test(
+    name = "systemd_test",
+    srcs = [
+        "common_test.go",
+        "disable_service_test.go",
+        "enable_service_test.go",
+        "reload_test.go",
+        "restart_service_test.go",
+    ],
+    embed = [":systemd"],
+    deps = [
+        "//common/go/types/paramsmap",
+        "//common/go/validationx/test_utils",
+        "//projects/ecomon2/common/systemd",
+        "@com_github_coreos_go_systemd_v22//dbus",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+    ],
+)

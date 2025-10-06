@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package projects.hardware.kv.queue.proto;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "urus.city/projects/hardware/kv/queue/proto";
+
+// Message is a queue message stored in the underlying kv storage.
+message Message {
+  // created_at is when the message was added to the queue.
+  google.protobuf.Timestamp created_at = 1;
+  // payload is the raw message that user decided to put in the queue.
+  bytes payload = 2;
+}

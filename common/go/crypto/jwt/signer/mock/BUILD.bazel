@@ -1,0 +1,13 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "mock",
+    srcs = ["mock.go"],
+    importpath = "urus.city/common/go/crypto/jwt/signer/mock",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/crypto/jwt/signer",
+        "@com_github_dgrijalva_jwt_go//:jwt-go",
+        "@com_github_stretchr_testify//mock",
+    ],
+)

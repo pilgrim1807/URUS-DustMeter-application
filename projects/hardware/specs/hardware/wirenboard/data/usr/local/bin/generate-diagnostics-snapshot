@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+TEMPDIR=$(mktemp -d)
+HOSTNAME=$(hostname -f)
+TIMESTAMP=$(date -u '+%Y%m%d%H%M%S')
+
+WORKDIR="${TEMPDIR}/${HOSTNAME}-${TIMESTAMP}"
+
+mkdir "${WORKDIR}"
+
+echo "Gathering system info ..."
+ps axuw >"${WORKDIR}/ps.txt"
+lsmod >"${WORKDIR}/lsmod.txt"
+
+echo "Gathering hardware related info ..."
+lscpu >"${WORKDIR}/lscpu.txt"
+dmesg -T >"${WORKDIR}/dmesg.txt"
+lsusb -v >"${WORKDIR}/lsusb-v.txt"
+lsblk >"${WORKDIR}/lsblk.txt"
+df -h >"${WORKDIR}/df-h.txt"
+df -hi >"${WORKDIR}/df-hi.txt"
+
+echo "Gathering network info ..."
+ifconfig -a >"${WORKDIR}/ifconfig-a.txt"
+netstat -rn >"${WORKDIR}/netstat-rn.txt"
+cat /etc/resolv.conf >"${WORKDIR}/resolv.conf"
+
+echo "Gathering /var/log files ..."
+mkdir -p "${WORKDIR}/varlog"
+find /var/log -type f -name '*.log*' -print0 | xargs -0 -I'%' cp % "${WORKDIR}/varlog/"
+cp /var/log/messages* "${WORKDIR}/varlog/"
+
+echo "Gathering configuration files ..."
+cp /etc/systemd/system/ecomon* "${WORKDIR}/"
+cp /etc/network/interfaces "${WORKDIR}/interfaces.txt"
+
+echo "Archiving ..."
+cd "${TEMPDIR}" && tar c "${HOSTNAME}-${TIMESTAMP}" | gzip -9c >"/tmp/diag-${HOSTNAME}-${TIMESTAMP}.tgz"
+
+echo "Cleaning up ..."
+cd / && rm -rf "${TEMPDIR}"
+
+echo
+echo "Diagnostic snapshot can be found /tmp/diag-${HOSTNAME}-${TIMESTAMP}.tgz"
+echo "Feel free to send it to URUS Support Team for further investigation"
+echo

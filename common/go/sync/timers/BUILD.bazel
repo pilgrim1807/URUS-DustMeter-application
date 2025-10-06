@@ -1,0 +1,21 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "timers",
+    srcs = [
+        "sleep_with_context.go",
+        "tick_with_context.go",
+    ],
+    importpath = "urus.city/common/go/sync/timers",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "timers_test",
+    srcs = [
+        "sleep_with_context_test.go",
+        "tick_with_context_test.go",
+    ],
+    embed = [":timers"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

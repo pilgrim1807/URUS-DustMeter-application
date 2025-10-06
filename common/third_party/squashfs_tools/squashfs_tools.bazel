@@ -1,0 +1,57 @@
+load("@rules_foreign_cc//foreign_cc:defs.bzl", "make")
+load("@city_urus//common/bazel/rules/cc_executable:defs.bzl", "cc_executable")
+
+filegroup(
+    name = "all",
+    srcs = glob(["squashfs-tools/**"]),
+)
+
+make(
+    name = "make_squashfs_tools",
+    lib_source = "@squashfs_tools//:all",
+    args = [
+        # Compressors to support
+        "GZIP_SUPPORT=1",
+        "XZ_SUPPORT=1",
+        "LZ4_SUPPORT=0",
+        "ZSTD_SUPPORT=0",
+        "LZMA_XZ_SUPPORT=0",
+
+        # Default compressor
+        "COMP_DEFAULT=xz",
+
+        # Keep build reproducible
+        "REPRODUCIBLE_DEFAULT=1",
+    ],
+    build_data = [
+        "@xz",
+        "@zlib_lib//:zlib",
+    ],
+    includes = [
+        "$EXT_BUILD_DEPS/xz/include",
+        "$EXT_BUILD_DEPS/zlib/include",
+    ],
+    out_binaries = [
+        "mksquashfs",
+        "unsquashfs",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "@xz",
+        "@zlib_lib//:zlib",
+    ],
+)
+
+cc_executable(
+    name = "mksquashfs",
+    src = ":make_squashfs_tools",
+    bin = "mksquashfs",
+    visibility = ["//visibility:public"],
+)
+
+cc_executable(
+    name = "unsquashfs",
+    src = ":make_squashfs_tools",
+    bin = "unsquashfs",
+    visibility = ["//visibility:public"],
+)

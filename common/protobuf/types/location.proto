@@ -1,0 +1,8 @@
+syntax = "proto3";
+
+package urus.types;
+
+message Location {
+    double lat = 1;
+    double long = 2;
+}

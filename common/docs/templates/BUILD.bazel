@@ -1,0 +1,7 @@
+filegroup(
+    name = "templates",
+    srcs = [
+        "pdf_template.tex",
+    ],
+    visibility = ["//visibility:public"],
+)

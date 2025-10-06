@@ -1,0 +1,59 @@
+load("//common/bazel/rules/typescript:defs.bzl", "ts_library")
+load("//common/bazel/rules/jest:defs.bzl", "jest_test")
+load("//common/bazel/rules/tsconfig:defs.bzl", "build_tsconfig")
+
+build_tsconfig(
+    name = "tsconfig",
+    config = {
+        "compilerOptions": {
+            "sourceMap": False,
+            "declaration": True,
+            "composite": True,
+            "types": [],
+        },
+    },
+    extends = "//:tsconfig",
+)
+
+ts_library(
+    name = "transport",
+    srcs = glob(
+        include = [
+            "**/*.ts",
+        ],
+        exclude = [
+            "**/*.test.ts",
+        ],
+    ),
+    composite = True,
+    declaration = True,
+    tsconfig = ":tsconfig",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//:node_modules/@protobuf-ts",
+        "//:node_modules/axios",
+        "//:node_modules/oxide.ts",
+        "//:well_known_protos",
+        "//common/protobuf/types:urus_types_ts_proto",
+        "//common/typescript/helpers",
+        "//common/typescript/types",
+    ],
+)
+
+# TODO: Update types in client, update tests, and re-enable.
+#jest_test(
+#    name = "test",
+#    srcs = glob(
+#        include = [
+#            "**/*.test.ts",
+#        ],
+#    ),
+#    deps = [
+#        ":transport",
+#        "//:node_modules/oxide.ts",
+#        "//:well_known_protos",
+#        "//common/protobuf/test/proto:ts_proto",
+#        "//common/protobuf/types:urus_types_ts_proto",
+#        "//common/typescript/types",
+#    ],
+#)

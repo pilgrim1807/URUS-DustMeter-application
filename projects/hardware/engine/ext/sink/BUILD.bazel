@@ -1,0 +1,43 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "sink",
+    srcs = [
+        "mock.go",
+        "thingenix.go",
+    ],
+    importpath = "urus.city/projects/hardware/engine/ext/sink",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/processor",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/locators",
+        "//projects/hardware/senders",
+        "//projects/hardware/senders/mock",
+        "//projects/hardware/senders/thingenix",
+        "//projects/hardware/sensors",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_go_ozzo_ozzo_validation_v4//is",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_test(
+    name = "sink_test",
+    srcs = ["thingenix_test.go"],
+    embed = [":sink"],
+    deps = [
+        "//common/go/types/timestamp_ms",
+        "//common/go/validationx/test_utils",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/locators",
+        "//projects/hardware/senders/mock",
+        "//projects/hardware/sensors",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+    ],
+)

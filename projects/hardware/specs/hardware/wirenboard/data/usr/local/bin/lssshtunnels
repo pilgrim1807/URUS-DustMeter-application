@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+echo "SSH Tunnels open:"
+
+sudo lsof -i -n | grep -E '\<sshd\>' | grep -F LISTEN | grep -F 127.0.0.1 | awk '{print $3,"is at",$9}'

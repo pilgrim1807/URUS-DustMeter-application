@@ -1,0 +1,73 @@
+load(":defs_test.bzl", "extract_test_suite")
+
+exports_files(
+    glob([
+        "*.sh",
+        "*.bzl",
+    ]),
+    visibility = ["//visibility:public"],
+)
+
+extract_test_suite(
+    name = "test_deb",
+    src = "//common/bazel/rules/extract/testdata:archive.deb",
+    test_case = "extracted_directory_test",
+)
+
+extract_test_suite(
+    name = "test_dmg",
+    src = "//common/bazel/rules/extract/testdata:archive.dmg",
+    target_compatible_with = ["@platforms//os:osx"],
+    test_case = "extracted_directory_test",
+)
+
+extract_test_suite(
+    name = "test_dmg_output",
+    src = "//common/bazel/rules/extract/testdata:archive_with_symlink.dmg",
+    output_dirs = ["ping"],
+    output_files = ["foo.txt"],
+    target_compatible_with = ["@platforms//os:osx"],
+    test_case = "extracted_directory_with_outputs_test",
+)
+
+extract_test_suite(
+    name = "test_tar",
+    src = "//common/bazel/rules/extract/testdata:archive.tar",
+    test_case = "extracted_directory_test",
+)
+
+extract_test_suite(
+    name = "test_tar_bz2",
+    src = "//common/bazel/rules/extract/testdata:archive.tar.bz2",
+    test_case = "extracted_directory_test",
+)
+
+extract_test_suite(
+    name = "test_tar_gz",
+    src = "//common/bazel/rules/extract/testdata:archive.tar.gz",
+    test_case = "extracted_directory_test",
+)
+
+extract_test_suite(
+    name = "test_tar_Z",
+    src = "//common/bazel/rules/extract/testdata:archive.tar.Z",
+    test_case = "extracted_directory_test",
+)
+
+extract_test_suite(
+    name = "test_tbz2",
+    src = "//common/bazel/rules/extract/testdata:archive.tbz2",
+    test_case = "extracted_directory_test",
+)
+
+extract_test_suite(
+    name = "test_tgz",
+    src = "//common/bazel/rules/extract/testdata:archive.tgz",
+    test_case = "extracted_directory_test",
+)
+
+extract_test_suite(
+    name = "test_zip",
+    src = "//common/bazel/rules/extract/testdata:archive.zip",
+    test_case = "extracted_directory_test",
+)

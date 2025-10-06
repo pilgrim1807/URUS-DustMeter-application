@@ -1,0 +1,31 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "factory",
+    srcs = ["factory.go"],
+    importpath = "urus.city/projects/hardware/sensors/thingenix/decoders/factory",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/sensors/thingenix/decoders",
+        "//projects/hardware/sensors/thingenix/decoders/anemometer",
+        "//projects/hardware/sensors/thingenix/decoders/davis/ws",
+        "//projects/hardware/sensors/thingenix/decoders/dust",
+        "//projects/hardware/sensors/thingenix/decoders/fourgas",
+        "//projects/hardware/sensors/thingenix/decoders/gank4",
+        "//projects/hardware/sensors/thingenix/decoders/hubinternal",
+        "//projects/hardware/sensors/thingenix/decoders/onegas",
+        "//projects/hardware/sensors/thingenix/decoders/trolex/airxd",
+        "//projects/hardware/sensors/thingenix/sensors",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "factory_test",
+    srcs = ["factory_test.go"],
+    embed = [":factory"],
+    deps = [
+        "//projects/hardware/sensors/thingenix/sensors",
+        "@com_github_stretchr_testify//require",
+    ],
+)

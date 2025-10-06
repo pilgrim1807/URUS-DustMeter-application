@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+/usr/local/bin/lssshtunnels
+
+echo
+echo "Feel free to use lssshtunnels tool to get the same info later"
+echo

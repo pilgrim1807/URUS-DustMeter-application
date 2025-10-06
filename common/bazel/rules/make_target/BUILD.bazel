@@ -1,0 +1,55 @@
+load(":defs.bzl", "make_target")
+
+# ./ in front of path means relative path (suitable for filegroups)
+# generated artifacts should be prefixed with /
+_TESTDATA_PREFIX = "./common/bazel/rules/make_target/testdata"
+
+make_target(
+    name = "merged_data",
+    srcs = [
+        "//common/bazel/rules/make_target/testdata/first_target",
+        "//common/bazel/rules/make_target/testdata/second_target",
+    ],
+    exclude_from_labels = [
+        # exclude from auto label mapping, cause of collision between directories and file names
+        # if rule returns declared folder
+        "folder/first_file.txt",
+        "folder/second_file.txt",
+        "folder/some_file.txt",
+    ],
+    label_strip_prefix = {
+        # strip nested directory from target
+        "//common/bazel/rules/make_target/testdata/first_target": "common/bazel/rules/make_target/testdata/first_target/",
+        "//common/bazel/rules/make_target/testdata/second_target": "common/bazel/rules/make_target/testdata/second_target/deeper/",
+    },
+    map_files = {
+        # map files from different folders
+        "data/folder/first_file.txt": "%s/first_target/folder/first_file.txt" % _TESTDATA_PREFIX,
+        "data/folder/second_file.txt": "%s//second_target/deeper/folder/second_file.txt" % _TESTDATA_PREFIX,
+        # pick only one file from first target, ignore the second one
+        "data/folder/some_file.txt": "%s/first_target/folder/some_file.txt" % _TESTDATA_PREFIX,
+    },
+    map_labels = {
+        # map all labels in directory (may be empty to copy to rule root)
+        "//common/bazel/rules/make_target/testdata/first_target": "data",
+        "//common/bazel/rules/make_target/testdata/second_target": "data",
+    },
+    output_groups = {
+        # create output groups (can be accessed from filegroup with output_group param)
+        "first_file": ["first.txt"],
+        "second_file": ["second.txt"],
+        "both": [
+            "first.txt",
+            "second.txt",
+        ],
+    },
+)
+
+sh_test(
+    name = "merged_data_test",
+    srcs = [":test.sh"],
+    data = [
+        ":merged_data",
+        "//common/bazel/rules/make_target/testdata/expect",
+    ],
+)

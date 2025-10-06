@@ -1,0 +1,25 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "http",
+    srcs = ["error_mapper.go"],
+    importpath = "urus.city/common/go/errs/http",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/errs",
+        "@com_github_labstack_echo_v4//:echo",
+    ],
+)
+
+go_test(
+    name = "http_test",
+    size = "small",
+    srcs = ["error_mapper_test.go"],
+    embed = [":http"],
+    deps = [
+        "//common/go/errs",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_labstack_echo_v4//:echo",
+        "@com_github_stretchr_testify//require",
+    ],
+)

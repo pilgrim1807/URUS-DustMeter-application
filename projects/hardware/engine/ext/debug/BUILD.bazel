@@ -1,0 +1,29 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "debug",
+    srcs = [
+        "formatting.go",
+        "keyboard_source.go",
+        "peek_processor.go",
+        "peek_processor_provider.go",
+        "peek_sink.go",
+    ],
+    importpath = "urus.city/projects/hardware/engine/ext/debug",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/types/hashable",
+        "//common/go/types/timestamp_ms",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/processor",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "@com_github_jedib0t_go_pretty_v6//table",
+        "@com_github_jedib0t_go_pretty_v6//text",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+        "@com_github_sirupsen_logrus//:logrus",
+        "@org_golang_x_exp//slices",
+        "@org_golang_x_sync//errgroup",
+    ],
+)

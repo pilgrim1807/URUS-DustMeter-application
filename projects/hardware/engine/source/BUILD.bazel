@@ -1,0 +1,40 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "source",
+    srcs = [
+        "mock.go",
+        "multiplexer.go",
+        "poller.go",
+        "supervised_source.go",
+        "types.go",
+    ],
+    importpath = "urus.city/projects/hardware/engine/source",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/sync/supervisor",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/senders/mock",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+        "@com_github_sirupsen_logrus//:logrus",
+        "@org_golang_x_sync//errgroup",
+    ],
+)
+
+go_test(
+    name = "source_test",
+    srcs = [
+        "multiplexer_test.go",
+        "poller_test.go",
+    ],
+    embed = [":source"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//require",
+        "@org_golang_x_sync//errgroup",
+    ],
+)

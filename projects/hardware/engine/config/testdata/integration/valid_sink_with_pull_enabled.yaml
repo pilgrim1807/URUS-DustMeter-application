@@ -1,0 +1,15 @@
+sources:
+  - name: active01
+    kind: test_active_source
+    options:
+      emission_start_delay: 100ms
+      emission_period: 1000ms
+
+sinks:
+  - name: sink01
+    export_channels:
+      - channel: "*"
+
+    pull:
+      enabled: true
+      data_ttl: 2160h

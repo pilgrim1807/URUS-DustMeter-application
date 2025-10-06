@@ -1,0 +1,19 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "uruspm",
+    srcs = ["data.go"],
+    importpath = "urus.city/projects/hardware/devices/urus/uruspm",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/devices/data",
+        "//projects/hardware/devices/helpers",
+    ],
+)
+
+go_test(
+    name = "uruspm_test",
+    srcs = ["data_test.go"],
+    embed = [":uruspm"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

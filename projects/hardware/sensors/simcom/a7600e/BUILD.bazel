@@ -1,0 +1,41 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "a7600e",
+    srcs = [
+        "channels.go",
+        "config.go",
+        "sensor.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/simcom/a7600e",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/common/adapters/at",
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_test(
+    name = "a7600e_test",
+    srcs = [
+        "config_test.go",
+        "sensor_test.go",
+    ],
+    embed = [":a7600e"],
+    deps = [
+        "//common/go/validationx/test_utils",
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/source",
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+        "@com_github_stretchr_testify//suite",
+    ],
+)

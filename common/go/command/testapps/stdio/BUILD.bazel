@@ -1,0 +1,14 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "stdio_lib",
+    srcs = ["main.go"],
+    importpath = "urus.city/common/go/command/testapps/stdio",
+    visibility = ["//visibility:private"],
+)
+
+go_binary(
+    name = "stdio",
+    embed = [":stdio_lib"],
+    visibility = ["//visibility:public"],
+)

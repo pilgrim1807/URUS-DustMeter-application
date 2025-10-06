@@ -1,0 +1,10 @@
+- name: fakepin20
+  chip: 0
+  offset: 20
+  mode: fake_input
+  fake_value_filename: xxx # ok
+- name: fakepin20
+  chip: 0
+  offset: 20
+  mode: fake_input
+  fake_value_filename: # empty

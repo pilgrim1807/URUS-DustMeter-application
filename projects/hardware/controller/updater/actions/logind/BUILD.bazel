@@ -1,0 +1,24 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "logind",
+    srcs = ["reboot.go"],
+    importpath = "urus.city/projects/hardware/controller/updater/actions/logind",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/types/paramsmap",
+        "//projects/ecomon2/on_premise/utils/systemd/logind",
+        "//projects/hardware/controller/updater/actions",
+        "@com_github_labstack_gommon//log",
+    ],
+)
+
+go_test(
+    name = "logind_test",
+    srcs = ["reboot_test.go"],
+    embed = [":logind"],
+    deps = [
+        "//projects/ecomon2/on_premise/utils/systemd/logind",
+        "@com_github_stretchr_testify//require",
+    ],
+)

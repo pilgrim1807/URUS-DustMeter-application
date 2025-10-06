@@ -1,0 +1,12 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "schemata",
+    srcs = ["schema.go"],
+    importpath = "urus.city/projects/hardware/senders/http/schemata",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/locators",
+        "//projects/hardware/sensors",
+    ],
+)

@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package urus.common.protobuf.test.proto;
+
+option go_package = "urus.city/common/protobuf/test/proto";
+
+message TestRequest {
+  uint64 id = 1;
+}
+
+message TestResponse {
+  uint64 id = 1;
+}
+
+message TestStreamRequest {
+  uint64 id = 1;
+}
+
+message TestStreamResponse {
+  uint64 id = 1;
+}
+
+service TestService {
+  rpc Test(TestRequest) returns (TestResponse);
+  rpc TestStream(TestStreamRequest) returns (stream TestStreamResponse);
+}

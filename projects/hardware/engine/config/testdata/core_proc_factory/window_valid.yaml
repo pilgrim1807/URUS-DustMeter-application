@@ -1,0 +1,7 @@
+size: 10s
+aggregate_kind: math::mean
+aggregate_options:
+  min_samples: 4
+  channels:
+    - in: a
+      out: b

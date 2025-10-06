@@ -1,0 +1,11 @@
+{
+    "jsonrpc": "2.0",
+    "method": "IOT.DSDATA.INSERTDATA",
+    "params": {
+      "id": "test-device",
+      "test-value": 98.76,
+      "timestamp": "2022-01-02T03:04:05Z"
+    },
+    "id": 1
+  }
+  

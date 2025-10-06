@@ -1,0 +1,4 @@
+package(default_visibility = ["//visibility:public"])
+
+filegroup(name = "all", srcs = glob(["**/*"]))
+filegroup(name = "water_polygons", srcs = ["water_polygons.shp"])

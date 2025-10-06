@@ -1,0 +1,19 @@
+sources:
+  - name: poll
+    kind: poller
+    options:
+      poll_interval: 100ms
+      sources:
+        - name: test_source
+          kind: test_device
+          options:
+            channel: value
+            values: [0, 1, 0]
+
+heater:
+  conditions:
+    - condition: gt
+      threshold: 0
+      channel: poll/test_source/value
+      required: true
+  gpio_output_name: whut

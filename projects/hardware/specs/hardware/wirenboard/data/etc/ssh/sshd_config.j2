@@ -1,0 +1,63 @@
+Port {{ ssh_listen_port }}
+ListenAddress {{ ssh_listen_address }}
+Protocol 2
+
+HostKey /etc/ssh/ssh_host_rsa_key
+HostKey /etc/ssh/ssh_host_ecdsa_key
+HostKey /etc/ssh/ssh_host_ed25519_key
+UsePrivilegeSeparation yes
+
+KeyRegenerationInterval 3600
+ServerKeyBits 1024
+
+SyslogFacility AUTH
+LogLevel INFO
+
+LoginGraceTime 120
+
+PermitRootLogin {% if ssh_permit_root_login == false %}no{% else %}yes{% endif %}
+
+StrictModes yes
+
+RSAAuthentication yes
+PubkeyAuthentication yes
+AuthorizedKeysFile	%h/.ssh/authorized_keys
+
+IgnoreRhosts yes
+RhostsRSAAuthentication no
+HostbasedAuthentication no
+
+PermitEmptyPasswords no
+
+ChallengeResponseAuthentication no
+
+PasswordAuthentication {{ ssh_permit_password_authentication|default("no", true) }}
+
+X11Forwarding no
+X11DisplayOffset 10
+PrintMotd no
+PrintLastLog yes
+TCPKeepAlive yes
+
+AcceptEnv LANG LC_*
+
+Subsystem sftp /usr/lib/openssh/sftp-server
+
+UsePAM yes
+
+{% if ssh_add_tunnel_only_group %}
+Match Group                     {{ ssh_tunnel_only_group_name }}
+    PubkeyAuthentication        yes
+    PasswordAuthentication      no
+    PermitEmptyPasswords        no
+    GatewayPorts                no
+    ForceCommand                /bin/false
+    AllowTcpForwarding          yes
+    HostbasedAuthentication     no
+    RhostsRSAAuthentication     no
+    AllowAgentForwarding        no
+    Banner                      none
+
+    ClientAliveInterval         60
+    ClientAliveCountMax         5
+{% endif %}

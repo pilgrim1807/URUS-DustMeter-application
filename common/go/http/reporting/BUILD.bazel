@@ -1,0 +1,15 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "reporting",
+    srcs = ["reporting.go"],
+    importpath = "urus.city/common/go/http/reporting",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "reporting_test",
+    srcs = ["reporting_test.go"],
+    embed = [":reporting"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

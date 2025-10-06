@@ -1,0 +1,15 @@
+---
+schemaVersion: 2.0.0
+fileExistenceTests:
+- name: 'validate /etc/locale.gen file'
+  path: '/etc/locale.gen'
+  shouldExist: true
+  permissions: '-rw-r--r--'
+metadataTest:
+  env:
+    - key: LANG
+      value: en_US.UTF-8
+    - key: LC_ALL
+      value: en_US.UTF-8
+    - key: LC_CTYPE
+      value: en_US.UTF-8

@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+filegroup(name = "all", srcs = glob(["**/*"]))
+filegroup(name = "water_polygons_z1", srcs = ["water_polygons_z1.shp"])
+filegroup(name = "water_polygons_z2", srcs = ["water_polygons_z1.shp"])
+filegroup(name = "water_polygons_z3", srcs = ["water_polygons_z3.shp"])
+filegroup(name = "water_polygons_z4", srcs = ["water_polygons_z4.shp"])
+filegroup(name = "water_polygons_z5", srcs = ["water_polygons_z5.shp"])
+filegroup(name = "water_polygons_z6", srcs = ["water_polygons_z6.shp"])
+filegroup(name = "water_polygons_z7", srcs = ["water_polygons_z7.shp"])
+filegroup(name = "water_polygons_z8", srcs = ["water_polygons_z8.shp"])

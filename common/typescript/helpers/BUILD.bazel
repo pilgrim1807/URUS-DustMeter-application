@@ -1,0 +1,68 @@
+load("//common/bazel/rules/typescript:defs.bzl", "ts_library")
+load("//common/bazel/rules/jest:defs.bzl", "jest_test")
+load("//common/bazel/rules/tsconfig:defs.bzl", "build_tsconfig")
+
+build_tsconfig(
+    name = "tsconfig",
+    config = {
+        "compilerOptions": {
+            "sourceMap": False,
+            "declaration": True,
+            "composite": True,
+            "types": [],
+        },
+    },
+    extends = "//:tsconfig",
+)
+
+ts_library(
+    name = "helpers",
+    srcs = [
+        "Event.ts",
+        "Queue.ts",
+        "cookie.ts",
+        "deepmerge.ts",
+        "functionsMaybe.ts",
+        "isDefined.ts",
+        "isEmpty.ts",
+        "isObject.ts",
+        "mergeRefs.ts",
+        "middleware.ts",
+        "mimeTypes.ts",
+        "protoMappers.ts",
+        "randomString.ts",
+        "timezone.ts",
+        "xor.ts",
+    ],
+    composite = True,
+    declaration = True,
+    tsconfig = ":tsconfig",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//:node_modules/@types/react",
+        "//:node_modules/oxide.ts",
+        "//:well_known_protos",
+        "//common/protobuf/types:urus_types_ts_proto",
+        "//common/typescript/types",
+    ],
+)
+
+jest_test(
+    name = "test",
+    srcs = [
+        "Event.test.ts",
+        "deepmerge.test.ts",
+        "functionsMaybe.test.ts",
+        "isEmpty.test.ts",
+        "isObject.test.ts",
+        "middleware.test.ts",
+        "mimeTypes.test.ts",
+        "protoMappers.test.ts",
+    ],
+    deps = [
+        ":helpers",
+        "//:well_known_protos",
+        "//common/protobuf/types:urus_types_ts_proto",
+        "//common/typescript/types",
+    ],
+)

@@ -1,0 +1,69 @@
+load("@rules_foreign_cc//foreign_cc:defs.bzl", "cmake")
+load("@city_urus//common/bazel/rules/make_target:defs.bzl", "make_target")
+
+package(default_visibility = ["//visibility:public"])
+
+filegroup(
+    name = "all",
+    srcs = glob(
+        include = ["**"],
+        exclude = ["*.bazel"],
+    ),
+)
+
+cmake(
+    name = "zlib",
+    lib_source = ":all",
+    out_static_libs = ["libz.a"],
+    out_shared_libs = select({
+        "@platforms//os:osx": [
+            "libz.dylib",
+        ],
+        "//conditions:default": [
+            "libz.so",
+            "libz.so.1",
+            "libz.so.1.2.11",
+        ],
+    }),
+    out_include_dir = "include",
+)
+
+filegroup(
+    name = "zlib_gen_dir",
+    srcs = [":zlib"],
+    output_group = "gen_dir",
+)
+
+make_target(
+    name = "zlib_static",
+    srcs = [
+        ":zlib",
+        ":zlib_gen_dir",
+    ],
+    map_files = {
+        "lib/libz.a": "$(location :zlib_gen_dir)/lib/libz.a",
+        "include/zconf.h": "$(location :zlib_gen_dir)/include/zconf.h",
+        "include/zlib.h": "$(location :zlib_gen_dir)/include/zlib.h",
+    },
+    is_cc = True,
+)
+
+cc_library(
+    name = "minizip",
+    srcs = [
+        "contrib/minizip/crypt.h",
+        "contrib/minizip/ioapi.c",
+        "contrib/minizip/ioapi.h",
+        "contrib/minizip/unzip.c",
+        "contrib/minizip/unzip.h",
+        "contrib/minizip/zip.c",
+        "contrib/minizip/zip.h",
+    ],
+    includes = [
+        ".",
+        "contrib/minizip",
+    ],
+    deps = [
+        ":zlib_static",
+    ],
+)

@@ -1,0 +1,61 @@
+"""
+Toolchain(s) defined here are very basic, their only purpose for now
+is to allow crosscompiling SOME golang programs for aarch32_linux with CGO
+enabled. SOME meaning only SQLite was tested. Anything else is not guaranteed.
+
+See the .bzl files for additional info.
+"""
+
+load(":toolchain.bzl", "cc_toolchain_config")
+
+package(default_visibility = ["//visibility:public"])
+
+filegroup(name = "empty")
+
+cc_toolchain_config(name = "aarch32_linux_config")
+
+cc_toolchain(
+    name = "aarch32_linux",
+    all_files = ":empty",
+    compiler_files = ":empty",
+    dwp_files = ":empty",
+    linker_files = ":empty",
+    objcopy_files = ":empty",
+    strip_files = ":empty",
+    supports_param_files = 0,
+    toolchain_config = ":aarch32_linux_config",
+    toolchain_identifier = "aarch32_linux",
+)
+
+toolchain(
+    name = "aarch32_linux_toolchain",
+    exec_compatible_with = [
+        "@platforms//os:linux",
+    ],
+    target_compatible_with = [
+        "@platforms//cpu:arm",
+        "@platforms//os:linux",
+    ],
+    toolchain = ":aarch32_linux",
+    toolchain_type = "@bazel_tools//tools/cpp:toolchain_type",
+)
+
+# NB: don't need it now, but let's keep it here as a reminder
+#
+# platform(
+#     name = "wb",
+#     constraint_values = [
+#         "@platforms//cpu:arm",
+#         "@platforms//os:linux",
+#     ],
+# )
+
+# NB: don't need it now (when using --incompatible_enable_cc_toolchain_resolution),
+# but let's keep it here as a reminder
+#
+# cc_toolchain_suite(
+#     name = "wb_suite",
+#     toolchains = {
+#         "arm": ":aarch32_linux",
+#     },
+# )

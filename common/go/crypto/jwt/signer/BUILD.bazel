@@ -1,0 +1,24 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "signer",
+    srcs = ["signer.go"],
+    importpath = "urus.city/common/go/crypto/jwt/signer",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_dgrijalva_jwt_go//:jwt-go",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "signer_test",
+    size = "small",
+    srcs = ["signer_test.go"],
+    embed = [":signer"],
+    deps = [
+        "@com_github_dgrijalva_jwt_go//:jwt-go",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_stretchr_testify//suite",
+    ],
+)

@@ -1,0 +1,31 @@
+sources:
+  - name: trigger_source01
+    kind: test_active_source
+    options:
+      emission_start_delay: 300ms
+      emission_period: 1h
+
+  - name: controlled_source01
+    manual_start: true
+    kind: test_active_source
+    options:
+      emission_period: 600ms
+
+triggers:
+  - name: trig01
+    trigger_channels:
+      - trigger_source01/a
+    controlled_sources:
+      - controlled_source01
+    source_run_duration: 10s
+
+sinks:
+  - name: sink01
+    export_channels:
+      - channel: controlled_source01/a
+
+    push:
+      enabled: true
+      kind: test_sink
+      options:
+        test_handle: sink01

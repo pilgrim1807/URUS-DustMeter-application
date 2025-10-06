@@ -1,0 +1,25 @@
+---
+- name: create group wheel for sudoers
+  group:
+    name: wheel
+    state: present
+- name: create users
+  user:
+    name: '{{ item }}'
+    create_home: true
+    home: '/home/{{ item }}'
+    shell: /bin/bash
+    system: false
+    groups: 'wheel'
+  with_items: '{{ allow_users }}'
+- name: setup authorized_keys
+  authorized_key:
+    user: '{{ item }}'
+    state: present
+    key: "{{ lookup('file', '../../../../../specs/terraform/ssh/publickeys/{{ item }}.pub') }}"
+    exclusive: yes
+  with_items: '{{ allow_users }}'
+- name: setup /etc/sudoers
+  template: src=data/etc/sudoers.j2 dest=/etc/sudoers
+- name: cleanup cloud-init sudoers version
+  file: path=/etc/sudoers.d/90-cloud-init-users state=absent

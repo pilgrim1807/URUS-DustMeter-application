@@ -1,0 +1,4 @@
+in_channel_angle_deg: some_angle
+in_channel_magnitude: some_magnitude
+out_channel_u: some_u
+out_channel_v: some_v

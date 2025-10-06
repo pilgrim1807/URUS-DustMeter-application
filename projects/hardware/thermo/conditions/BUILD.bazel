@@ -1,0 +1,24 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "conditions",
+    srcs = ["condition.go"],
+    importpath = "urus.city/projects/hardware/thermo/conditions",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "@com_github_samber_lo//:lo",
+    ],
+)
+
+go_test(
+    name = "conditions_test",
+    srcs = ["condition_test.go"],
+    embed = [":conditions"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "@com_github_stretchr_testify//require",
+    ],
+)

@@ -1,0 +1,32 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library", "go_test")
+
+go_library(
+    name = "gopackagesdriver_wrapper_lib",
+    srcs = [
+        "main.go",
+        "normalize_packages.go",
+    ],
+    importpath = "urus.city/common/bazel/tools/go/gopackagesdriver_wrapper",
+    visibility = ["//visibility:private"],
+    deps = [
+        "@com_github_kelseyhightower_envconfig//:envconfig",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_binary(
+    name = "gopackagesdriver_wrapper",
+    embed = [":gopackagesdriver_wrapper_lib"],
+    visibility = ["//visibility:public"],
+    x_defs = {
+        "main.RootPackage": "urus.city",
+        "main.DriverScript": "common/bazel/tools/go/gopackagesdriver.sh",
+    },
+)
+
+go_test(
+    name = "gopackagesdriver_wrapper_test",
+    srcs = ["normalize_packages_test.go"],
+    embed = [":gopackagesdriver_wrapper_lib"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

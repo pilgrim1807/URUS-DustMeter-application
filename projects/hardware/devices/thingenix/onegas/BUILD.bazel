@@ -1,0 +1,29 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "onegas",
+    srcs = [
+        "onegas_data.go",
+        "onegas_data_ext.go",
+    ],
+    importpath = "urus.city/projects/hardware/devices/thingenix/onegas",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/devices/helpers",
+        "//projects/hardware/devices/thingenix/common/gas_type",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "onegas_test",
+    srcs = [
+        "onegas_data_ext_test.go",
+        "onegas_data_test.go",
+    ],
+    embed = [":onegas"],
+    deps = [
+        "//projects/hardware/devices/thingenix/common/gas_type",
+        "@com_github_stretchr_testify//require",
+    ],
+)

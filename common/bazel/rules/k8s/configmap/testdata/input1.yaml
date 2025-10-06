@@ -1,0 +1,6 @@
+some_config:
+  attr: 123123
+  xs:
+    - 1
+    - 2
+    - 3

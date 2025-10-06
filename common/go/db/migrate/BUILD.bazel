@@ -1,0 +1,17 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "migrate",
+    srcs = ["migrate.go"],
+    importpath = "urus.city/common/go/db/migrate",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_gocql_gocql//:gocql",
+        "@com_github_golang_migrate_migrate//:migrate",
+        "@com_github_golang_migrate_migrate//database/cassandra",
+        "@com_github_golang_migrate_migrate//database/postgres",
+        "@com_github_golang_migrate_migrate//source/file",
+        "@com_github_prometheus_client_golang//prometheus",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)

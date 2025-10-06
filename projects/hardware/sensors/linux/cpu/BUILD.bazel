@@ -1,0 +1,45 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test", "gomock")
+
+go_library(
+    name = "cpu",
+    srcs = [
+        "channels.go",
+        "cpu.go",
+        "stats_provider.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/linux/cpu",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_shirou_gopsutil_v3//cpu",
+        "@com_github_shirou_gopsutil_v3//host",
+        "@com_github_shirou_gopsutil_v3//load",
+    ],
+)
+
+gomock(
+    name = "stats_provider_mock",
+    out = "stats_provider_mock_test.go",
+    library = ":cpu",
+    package = "cpu",
+    source = "stats_provider.go",
+)
+
+go_test(
+    name = "cpu_test",
+    srcs = [
+        "cpu_test.go",
+        "stats_provider_mock_test.go",
+    ],
+    embed = [":cpu"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "@com_github_golang_mock//gomock:go_default_library",
+        "@com_github_shirou_gopsutil_v3//load",
+        "@com_github_stretchr_testify//require",
+    ],
+)

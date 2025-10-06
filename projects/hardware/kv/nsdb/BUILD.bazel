@@ -1,0 +1,45 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "nsdb",
+    srcs = [
+        "common.go",
+        "copy.go",
+        "database.go",
+        "housekeeping.go",
+        "namespace.go",
+        "nscache.go",
+        "path.go",
+        "stats.go",
+        "transaction.go",
+    ],
+    importpath = "urus.city/projects/hardware/kv/nsdb",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/generics",
+        "//projects/hardware/kv",
+        "//projects/hardware/kv/nsdb/proto",
+        "@com_github_benbjohnson_immutable//:immutable",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+        "@org_golang_google_protobuf//proto:go_default_library",
+        "@org_golang_x_exp//slices",
+    ],
+)
+
+go_test(
+    name = "nsdb_test",
+    srcs = [
+        "database_test.go",
+        "stats_test.go",
+    ],
+    embed = [":nsdb"],
+    deps = [
+        "//projects/hardware/kv",
+        "//projects/hardware/kv/nsdb/proto",
+        "//projects/hardware/kv/testutils",
+        "//projects/hardware/kv/testutils/tmpdb",
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//require",
+    ],
+)

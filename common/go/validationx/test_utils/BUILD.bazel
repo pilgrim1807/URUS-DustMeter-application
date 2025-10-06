@@ -1,0 +1,23 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "test_utils",
+    srcs = [
+        "matchers.go",
+        "testcase.go",
+    ],
+    importpath = "urus.city/common/go/validationx/test_utils",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_stretchr_testify//require",
+    ],
+)
+
+go_test(
+    name = "test_utils_test",
+    size = "small",
+    srcs = ["matchers_test.go"],
+    embed = [":test_utils"],
+    deps = ["@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation"],
+)

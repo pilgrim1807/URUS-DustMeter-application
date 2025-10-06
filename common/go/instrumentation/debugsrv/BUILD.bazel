@@ -1,0 +1,17 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "debugsrv",
+    srcs = ["debugsrv.go"],
+    importpath = "urus.city/common/go/instrumentation/debugsrv",
+    visibility = ["//visibility:public"],
+    deps = ["@com_github_prometheus_client_golang//prometheus/promhttp"],
+)
+
+go_test(
+    name = "debugsrv_test",
+    size = "small",
+    srcs = ["debugsrv_test.go"],
+    embed = [":debugsrv"],
+    deps = ["@com_github_stretchr_testify//suite"],
+)

@@ -1,0 +1,6 @@
+in_channel_angle_deg: some_angle_in
+in_channel_magnitude: some_magnitude_in
+window_size: 5s
+window_min_samples: 3
+out_channel_angle_deg: some_angle_out
+out_channel_magnitude: some_magnitude_out

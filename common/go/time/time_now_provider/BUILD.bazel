@@ -1,0 +1,20 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "time_now_provider",
+    srcs = [
+        "mock.go",
+        "provider.go",
+        "time.go",
+    ],
+    importpath = "urus.city/common/go/time/time_now_provider",
+    visibility = ["//visibility:public"],
+    deps = ["@com_github_stretchr_testify//mock"],
+)
+
+go_test(
+    name = "time_now_provider_test",
+    srcs = ["mock_test.go"],
+    embed = [":time_now_provider"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

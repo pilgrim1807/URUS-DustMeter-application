@@ -1,0 +1,17 @@
+---
+schemaVersion: 2.0.0
+fileExistenceTests:
+  - name: "validate /usr/sbin/nginx file"
+    path: "/usr/sbin/nginx"
+    shouldExist: true
+    permissions: "-rwxr-xr-x"
+  - name: "validate /etc/nginx/nginx.conf file"
+    path: "/etc/nginx/nginx.conf"
+    shouldExist: true
+    permissions: "-rw-r--r--"
+  - name: "validate /etc/nginx/sites-available/default absense"
+    path: "/etc/nginx/sites-available/default"
+    shouldExist: false
+  - name: "validate /etc/nginx/sites-enabled/default absense"
+    path: "/etc/nginx/sites-enabled/default"
+    shouldExist: false

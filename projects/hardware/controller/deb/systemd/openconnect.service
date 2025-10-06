@@ -1,0 +1,15 @@
+[Unit]
+Descriptio=Openconnect VPN client service
+Requires=network.target remote-fs.target
+After=network.target remote-fs.target
+ConditionPathExists=/etc/openconnect/openconnect.yaml
+
+[Service]
+Type=simple
+User=root
+Group=root
+Restart=on-failure
+ExecStart=/usr/sbin/openconnect-wrapper -config /etc/openconnect/openconnect.yaml
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,31 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "timezone",
+    srcs = [
+        "parsers.go",
+        "timezone.go",
+        "tzdatabase.go",
+    ],
+    importpath = "urus.city/common/go/types/timezone",
+    visibility = ["//visibility:public"],
+    deps = ["@com_github_pkg_errors//:errors"],
+)
+
+go_test(
+    name = "timezone_test",
+    size = "small",
+    srcs = [
+        "example_test.go",
+        "parsers_test.go",
+        "timezone_test.go",
+        "tzdatabase_test.go",
+    ],
+    embed = [":timezone"],
+    deps = [
+        "//projects/ecomon2/common/testing/m",
+        "@com_github_sirupsen_logrus//:logrus",
+        "@com_github_stretchr_testify//require",
+        "@com_github_stretchr_testify//suite",
+    ],
+)

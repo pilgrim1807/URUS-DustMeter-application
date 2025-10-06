@@ -1,0 +1,27 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_test(
+    name = "timestamp_ms_test",
+    size = "small",
+    srcs = [
+        "example_test.go",
+        "timestamp_ms_test.go",
+    ],
+    embed = [":timestamp_ms"],
+    deps = [
+        "//common/go/types/time_helpers",
+        "@com_github_gocql_gocql//:gocql",
+        "@com_github_stretchr_testify//require",
+    ],
+)
+
+go_library(
+    name = "timestamp_ms",
+    srcs = ["timestamp_ms.go"],
+    importpath = "urus.city/common/go/types/timestamp_ms",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/types/time_helpers",
+        "@com_github_gocql_gocql//:gocql",
+    ],
+)

@@ -1,0 +1,77 @@
+pull_api_token: somesecrettoken
+pull_api_https: false
+runner:
+  location_injector:
+    enabled: true
+    locator_kind: static
+    out_channel_lat: lat
+    out_channel_long: lon
+    locator_options:
+      latitude:  55.84679500000001
+      longitude: 37.65640166666667
+
+  sources:
+    - name: group1
+      manual_start: false
+      kind: poller
+      options:
+        poll_interval: 60s
+        sources:
+          - name: senor01
+            kind: serial
+            options:
+              port_name: ttyRS485-1
+              driver: thingenix::onegas
+          - name: sensor02
+            kind: serial
+            options:
+              port_name: ttyRS485-2
+              driver: trolex::tx8005
+              options:
+                modbus_server_id: 1
+          - name: sensor03
+            kind: serial
+            options:
+              port_name: ttyMOD1
+              driver: davis::vantage::pro2
+  sinks:
+    - name: sink1
+      export_channels:
+        - channel: "*"
+          as: "*"
+
+      pull:
+        enabled: true
+        data_ttl: 1h
+
+      push:
+        enabled: true
+        kind: thingenix::json
+        options:
+          endpoint: https://http-ingest.svc.urusit.com
+          token: secret
+          device_ext_id: some_id
+          context: some_context
+          latitude_channel: lat
+          longitude_channel: lon
+
+serial_ports:
+  - name: ttyRS485-1
+    device: /dev/ttyRS485-1
+    baud_rate: 9600
+    data_bits: 8
+    stop_bits: 1
+    parity_mode: none
+  - name: ttyRS485-2
+    device: /dev/ttyRS485-2
+    baud_rate: 115200
+    data_bits: 8
+    stop_bits: 1
+    parity_mode: even
+  - name: ttyMOD1
+    device: /dev/ttyMOD1
+    baud_rate: 19200
+    data_bits: 8
+    stop_bits: 1
+    parity_mode: none
+    read_timeout: 3s

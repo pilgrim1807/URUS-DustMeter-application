@@ -1,0 +1,7 @@
+# some comment to shift the line number
+processors:
+  # the err context should point here:
+  - name: proc01
+    kind: test_processor
+    options:
+      # missing some required channels here

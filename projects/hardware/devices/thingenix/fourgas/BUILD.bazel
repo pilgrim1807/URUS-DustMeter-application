@@ -1,0 +1,34 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "fourgas",
+    srcs = [
+        "fourgas_data.go",
+        "fourgas_data_ext.go",
+        "fourgas_data_ext2.go",
+        "gas_reading.go",
+    ],
+    importpath = "urus.city/projects/hardware/devices/thingenix/fourgas",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/devices/data",
+        "//projects/hardware/devices/helpers",
+        "//projects/hardware/devices/thingenix/common/gas_type",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+    ],
+)
+
+go_test(
+    name = "fourgas_test",
+    srcs = [
+        "fourgas_data_ext2_test.go",
+        "fourgas_data_ext_test.go",
+        "fourgas_data_test.go",
+    ],
+    embed = [":fourgas"],
+    deps = [
+        "//projects/hardware/devices/thingenix/common/gas_type",
+        "@com_github_stretchr_testify//require",
+    ],
+)

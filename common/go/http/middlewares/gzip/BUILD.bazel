@@ -1,0 +1,16 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "gzip",
+    srcs = ["httpgzip.go"],
+    importpath = "urus.city/common/go/http/middlewares/gzip",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "gzip_test",
+    size = "small",
+    srcs = ["httpgzip_test.go"],
+    embed = [":gzip"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

@@ -1,0 +1,8 @@
+load("//common/bazel/rules/cc_executable:defs.bzl", "cc_executable_test")
+
+cc_executable_test(
+    name = "test_test",
+    src = "@pigz//:make_pigz",
+    args = ["--version"],
+    bin = "pigz",
+)

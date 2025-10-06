@@ -1,0 +1,7 @@
+---
+schemaVersion: 2.0.0
+fileExistenceTests:
+- name: 'validate /usr/bin/curl file'
+  path: '/usr/bin/curl'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'

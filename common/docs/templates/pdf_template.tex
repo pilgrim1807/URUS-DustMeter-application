@@ -1,0 +1,246 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cmap}
+\usepackage{epstopdf}
+\usepackage{moresize}
+
+\usepackage[paper=A4,pagesize]{typearea}
+\usepackage[left=1.6in,top=1.3in,right=1.2in,bottom=2in, nohead, marginparwidth=0.4in]{geometry}
+
+\setlength{\parindent}{0cm}
+\setlength{\parskip}{6pt}
+
+\usepackage{longtable,booktabs,array}
+\usepackage{multirow}
+\usepackage{calc}
+
+\makeatletter
+\def\fnum@table{\tablename~\thetable}
+\makeatother
+
+\renewcommand{\baselinestretch}{1.3}
+
+\pagenumbering{arabic}
+
+\usepackage{lastpage}
+
+\usepackage{csquotes}
+
+\usepackage{framed}
+$if(highlighting-macros)$
+$highlighting-macros$
+$endif$
+
+\usepackage[usenames,dvipsnames]{xcolor}
+
+\usepackage[bottom,hang,flushmargin]{footmisc}
+\interfootnotelinepenalty=100000
+\setlength{\skip\footins}{1.2cm}
+\setlength{\footnotesep}{0.5cm}
+
+\usepackage{ulem}
+\usepackage[colorlinks=true,linkcolor=black,linktoc=all,anchorcolor=black,urlcolor=RoyalBlue]{hyperref}
+\urlstyle{same}
+
+\usepackage{fancyvrb}
+
+\usepackage{zref-base}
+
+\usepackage{enumitem}
+\setitemize{noitemsep,topsep=-4.5pt,parsep=-2pt,partopsep=2pt,leftmargin=*}
+\setenumerate{noitemsep,topsep=-4.5pt,parsep=-2pt,partopsep=2pt,leftmargin=*}
+
+\usepackage{textcomp}
+\renewcommand{\labelitemi}{\textemdash}
+\renewcommand{\labelitemii}{\textemdash}
+\renewcommand{\labelitemiii}{\textemdash}
+\renewcommand{\labelitemiv}{\textemdash}
+\renewcommand\labelenumi{\theenumi)}
+\renewcommand\labelenumii{\theenumi.\arabic{enumii})}
+\renewcommand\labelenumiii{\theenumi.\arabic{enumii}.\arabic{enumiii})}
+
+
+\usepackage[skip=5pt,margin=-35pt,format=hang,indention=5.5cm,labelfont={small,bf,sc},textfont=small,justification=justified,singlelinecheck=false]{caption}
+
+\usepackage{graphbox}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>1.4\linewidth
+1.3\linewidth
+\else\Gin@nat@width\fi}
+\makeatother
+\let\oldincludegraphics\includegraphics %
+\renewcommand\includegraphics[2][]{%
+  \vspace{8mm}
+  \centerline{
+  \oldincludegraphics[width=\maxwidth]{#2}
+  }
+}
+
+\usepackage{tocstyle}
+\usetocstyle{allwithdot}
+\settocstylefeature[1]{entryhook}{\bfseries}
+
+\usepackage{amsthm,amsfonts,amsmath,amssymb,amscd}
+\usepackage[warn]{mathtext}
+
+\usepackage[main=russian, english]{babel}
+
+\let\zz\[\let\zzz\]
+\usepackage[cm-default]{fontspec}
+\setmonofont[Mapping=]{Anonymous Pro}
+\setromanfont{PT Serif}
+\newfontfamily\monospace[Mapping=]{Anonymous Pro}
+\newfontfamily\headingfont[]{PT Sans Bold}
+\newfontfamily\headingfontcond[]{PT Sans}
+
+\let\[\zz\let\]\zzz
+
+
+\makeatletter
+\def\Sbox#1#2{%
+  \setbox\z@\vbox{\hsize\maxdimen%
+  #2\par
+ \global\setbox#1\box\voidb@x
+ \loop
+ \setbox\z@\lastbox
+ \global\setbox#1\hbox{%
+  \ifvoid#1\else\unhbox#1\hfill\break\fi
+  \unhbox\z@
+  \unskip\unskip\unpenalty}%
+  \unskip\unskip\unpenalty
+  \ifnum\lastnodetype=\@ne
+  \repeat
+}}
+%
+\def\ttlh@runin#1#2#3#4#5#6#7#8{%
+  \global\@noskipsectrue
+  \gdef\ttl@makeline##1{##1}%
+  \ttl@changecentercr
+  #1{\ifhmode\ttl@hmode@error\fi
+     \Sbox%\global\sbox
+      \ttl@box{%
+       \ttl@calc\hspace{#6}%
+       \ifttl@label{\strut#2}\ttl@calc\hspace{#3}\fi
+       #4{#8}#5\unskip}}%
+    \gdef\@svsechd{\unhbox\ttl@box}}
+\makeatother
+
+
+\usepackage[explicit]{titlesec}
+
+\titlespacing*{\chapter}{0pt}{2pt}{0.5em}
+\titlespacing*{\section}{0pt}{0em}{1.5em}
+\titlespacing*{\subsection}{0pt}{1em}{0.07em}
+\titlespacing*{\subsubsection}{0pt}{1.5em}{0.07em}
+\titlespacing*{\paragraph}{0pt}{1.5em}{0.07em}
+\titlespacing*{\subparagraph}{0pt}{1.5em}{0.07em}
+
+\makeatletter
+\def\@seccntformat#1{\llap{\csname the#1\endcsname\quad}}
+
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {0.1ex\@plus -0.1ex \@minus -0.1ex}%
+  {0.1pt \@plus 0.1pt}%
+  {\normalfont\normalsize\bfseries}}
+
+\renewcommand\subparagraph{\@startsection{subparagraph}{4}{\z@}%
+  {0.1ex\@plus -0.1ex \@minus -0.1ex}%
+  {0.1pt \@plus 0.1pt}%
+  {\normalfont\normalsize\bfseries}}
+
+\makeatother
+
+\let\stdsection\section
+\renewcommand\section{\newpage\stdsection}
+
+\usepackage{fancyhdr}
+\fancyhf{}
+\pagestyle{fancy}
+\fancypagestyle{plain}{
+\fancyfoot[R]{\footnotesize \textbf{\thepage}/\pageref{LastPage}}
+\fancyfoot[L]{\footnotesize \nouppercase  {\rightorleftmark}}}
+\fancyfoot[R]{\footnotesize \textbf{\thepage}/\pageref{LastPage}}
+\fancyfoot[L]{\footnotesize \nouppercase  {\rightorleftmark}}
+
+\makeatletter
+\newcommand{\rightorleftmark}{%
+  \begingroup\protected@edef\x{\rightmark}%
+  \ifx\x\@empty
+    \endgroup\leftmark
+  \else
+    \endgroup\rightmark
+  \fi}
+\makeatother
+
+\setcounter{secnumdepth}{6}
+\setcounter{tocdepth}{4}
+
+\usepackage{newunicodechar}
+\newunicodechar{©}{\copyright}
+\newunicodechar{™}{\texttrademark}
+\newunicodechar{®}{\textregistered}
+\newunicodechar{«}{\guillemotleft}
+\newunicodechar{»}{\guillemotright}
+
+\usepackage[protrusion=true]{microtype}
+
+\usepackage{hyphenat}
+
+\usepackage{float}
+\restylefloat{table}
+\let\origfigure=\figure
+\let\endorigfigure=\endfigure
+\renewenvironment{figure}[1][]{%
+  \origfigure[H]
+}{%
+  \endorigfigure
+}
+
+\usepackage{changepage}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\scriptsize}
+\AtBeginEnvironment{longtable}{\raggedright}
+\setlength\LTleft\parindent %align all tables to left
+\setlength\LTright\fill
+
+\usepackage{rotating}
+
+\usepackage{ragged2e}
+
+\widowpenalty10000
+\clubpenalty10000
+
+\renewcommand\floatpagefraction{0.9}
+\renewcommand\headrule{}
+
+
+\begin{document}
+\righthyphenmin=2
+\lefthyphenmin=2
+\sloppy
+
+\begin{titlepage}
+  \vspace*{\fill}
+  \vspace*{1em}
+  {\Large $second_title$} \\[2em]
+  {\HUGE $title$} \\[23em]
+  \vspace*{-1em} \oldincludegraphics[scale=0.3]{$logo$} \\
+
+  \raggedright \headingfont Ревизия документа $doc_revision$ \newline \pageref{LastPage} страниц, $year$ год \\
+\end{titlepage}
+
+
+  \tableofcontents
+  \newpage
+
+$body$
+$if(tof)$
+  \newpage
+  \listoffigures
+$endif$
+\end{document}

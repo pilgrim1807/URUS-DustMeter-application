@@ -1,0 +1,11 @@
+filegroup(
+    name = "expect",
+    srcs = [
+        "data/first.txt",
+        "data/folder/first_file.txt",
+        "data/folder/second_file.txt",
+        "data/folder/some_file.txt",
+        "data/second.txt",
+    ],
+    visibility = ["//visibility:public"],
+)

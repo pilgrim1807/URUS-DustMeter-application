@@ -1,0 +1,46 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "processor",
+    srcs = [
+        "ppm_to_mgm3.go",
+        "wind_avg.go",
+    ],
+    importpath = "urus.city/projects/hardware/engine/ext/ecology/processor",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/types/hashable",
+        "//common/go/types/time_helpers",
+        "//common/go/validationx",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/ext/math/aggregate",
+        "//projects/hardware/engine/ext/math/processor",
+        "//projects/hardware/engine/processor",
+        "//projects/hardware/engine/schema",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_samber_lo//:lo",
+    ],
+)
+
+go_test(
+    name = "processor_test",
+    srcs = [
+        "ppm_to_mgm3_test.go",
+        "wind_avg_test.go",
+    ],
+    embed = [":processor"],
+    deps = [
+        "//common/go/types/hashable",
+        "//common/go/types/time_helpers",
+        "//projects/ecomon2/readings",
+        "//projects/ecomon2/readings/aggregatorv3/procs/wind",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/processor",
+        "//projects/hardware/engine/processor/store/inmem",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/testutils",
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//require",
+    ],
+)

@@ -1,0 +1,40 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test", "gomock")
+
+go_library(
+    name = "gpio",
+    srcs = [
+        "driver.go",
+        "test_deps.go",
+    ],
+    importpath = "urus.city/projects/hardware/sensors/gpio",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/schema",
+        "//projects/hardware/engine/source",
+        "//projects/hardware/wirenboard/gpio",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+gomock(
+    name = "deps_mock",
+    out = "deps_mock_test.go",
+    library = ":gpio",
+    package = "gpio",
+    source = "test_deps.go",
+)
+
+go_test(
+    name = "gpio_test",
+    srcs = [
+        "deps_mock_test.go",
+        "driver_test.go",
+    ],
+    embed = [":gpio"],
+    deps = [
+        "//projects/hardware/engine/data",
+        "@com_github_golang_mock//gomock:go_default_library",
+        "@com_github_stretchr_testify//require",
+    ],
+)

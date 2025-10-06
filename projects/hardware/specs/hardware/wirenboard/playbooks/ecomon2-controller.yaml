@@ -1,0 +1,198 @@
+---
+- name: change root password
+  user:
+    name: root
+    password: '$1$ylLWmChR$BESio1ufcfuwbNFcyi76D1'
+- name: setup authorized_keys for the root user
+  authorized_key:
+    user: root
+    state: present
+    key: "{% for key in allow_users %}{{ lookup('file', '../../../../../specs/terraform/ssh/publickeys/' + key + '.pub') ~ '\n'}}{% endfor %}"
+    exclusive: yes
+- name: deploy wb-hwconf-manager config
+  copy: src=data/etc/wb-hardware.conf dest=/mnt/data/etc/wb-hardware.conf
+- name: restart wb-hwconf-manager
+  systemd:
+    name: wb-hwconf-manager
+    daemon_reload: true
+    scope: system
+    state: restarted
+    enabled: true
+- name: create gpio group
+  group:
+    name: gpio
+    system: true
+- name: create gpio user
+  user:
+    name: gpio
+    group: gpio
+    create_home: false
+    home: /nonexistent
+    shell: /usr/sbin/nologin
+    system: true
+    generate_ssh_key: false
+- name: create ecomon2 user
+  user:
+    name: ecomon2
+    create_home: true
+    home: /var/lib/ecomon2
+    shell: /usr/sbin/nologin
+    system: true
+    generate_ssh_key: false
+    groups: 'tty,dialout,gpio'
+- name: copy passwd to /mnt/data/etc
+  copy: remote_src=true src=/etc/passwd dest=/mnt/data/etc/passwd
+- name: copy shadow to /mnt/data/etc
+  copy: remote_src=true src=/etc/shadow dest=/mnt/data/etc/shadow
+- name: deploy udev rules for gpio
+  copy: src=data/etc/udev/rules.d/10-gpio.rules dest=/etc/udev/rules.d/10-gpio.rules
+- name: restart udev service
+  systemd:
+    name: udev
+    daemon_reload: true
+    scope: system
+    state: restarted
+    enabled: true
+- name: create ecomon2 controller data directory
+  file:
+    path: /mnt/data/var/lib/ecomon2/controller-data
+    owner: ecomon2
+    group: ecomon2
+    mode: 755
+    state: directory
+- name: link ecomon2 controller data directory
+  file:
+    src: /mnt/data/var/lib/ecomon2/controller-data
+    dest: /var/lib/ecomon2/controller-data
+    owner: ecomon2
+    group: ecomon2
+    state: link
+- name: download ecomon2-controller package checksum
+  uri:
+    url: 'https://storage.yandexcloud.net/controller-assets/controller/packages/ecomon2-controller_6037_armhf.deb.sha256?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=YCAJEAd3woP2ZgNrC7_GJlHt7%2F20230418%2Fru-central1%2Fs3%2Faws4_request&X-Amz-Date=20230418T033545Z&X-Amz-Expires=86400&X-Amz-Signature=C468808169AE58AE5B3F64C03CEB1C8930186871998D621E9A77CD0D7D6497DB&X-Amz-SignedHeaders=host'
+    return_content: true
+  register: ecomon2_controller_uri_contents
+- set_fact:
+    ecomon2_controller_sha256: "{{ ecomon2_controller_uri_contents.content.split('  ')[0] }}"
+- name: download ecomon2-controller package
+  get_url:
+    url: 'https://storage.yandexcloud.net/controller-assets/controller/packages/ecomon2-controller_6037_armhf.deb?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=YCAJEAd3woP2ZgNrC7_GJlHt7%2F20230418%2Fru-central1%2Fs3%2Faws4_request&X-Amz-Date=20230418T033609Z&X-Amz-Expires=86400&X-Amz-Signature=B86AC03FCB0F5821275D49EE9200CCEFD794C435097060DA39C9C29B355B1F64&X-Amz-SignedHeaders=host'
+    dest: /tmp/ecomon2-controller.deb
+    checksum: 'sha256:{{ ecomon2_controller_sha256 }}'
+    mode: '0644'
+    owner: root
+    group: root
+- name: install ecomon2-controller package
+  apt:
+    deb: /tmp/ecomon2-controller.deb
+  notify:
+    - ecomon2-controller restart
+- name: create ecomon2 configuration directory
+  file: path=/etc/ecomon2 state=directory mode='0755' owner=ecomon2 group=ecomon2
+- name: install pull api tls certificate
+  when: pull_api_cert | length > 0
+  copy: src={{ pull_api_cert }} dest=/etc/ecomon2/api-server.crt owner=ecomon2 group=ecomon2 mode='0644'
+- name: install pull api tls certificate key
+  when: pull_api_key | length > 0
+  copy: src={{ pull_api_key }} dest=/etc/ecomon2/api-server.key owner=ecomon2 group=ecomon2 mode='0600'
+- name: deploy ecomon2-controller configuration
+  template: src=data/etc/ecomon2/controller.yaml.j2 dest=/etc/ecomon2/controller.yaml
+  notify:
+    - ecomon2-controller restart
+- name: deploy device-proxy configuration
+  template: src=data/etc/ecomon2/device-proxy.yaml.j2 dest=/etc/ecomon2/device-proxy.yaml
+  notify:
+    - device-proxy restart
+- name: deploy ecomon2-blinker configuration
+  template: src=data/etc/ecomon2/blinker.yaml.j2 dest=/etc/ecomon2/blinker.yaml
+  notify:
+    - ecomon2-blinker restart
+- name: deploy default configuration file
+  file: dest=/etc/default/ecomon2-controller state=absent
+- name: deploy public key for validating package signatures
+  copy: src=../../../../../common/keys/pac_key.pem dest=/etc/ecomon2/update-key.pem
+- name: reload device-proxy systemd unit
+  systemd:
+    name: device-proxy
+    daemon_reload: true
+    scope: system
+    state: started
+    enabled: true
+- name: reload ecomon2-blinker restart
+  systemd:
+    name: ecomon2-blinker
+    daemon_reload: true
+    scope: system
+    state: started
+    enabled: true
+- name: reload ecomon2-controller systemd unit
+  systemd:
+    name: ecomon2-controller
+    daemon_reload: true
+    scope: system
+    state: started
+    enabled: true
+- name: configure dns resolver
+  file:
+    src: /run/systemd/resolve/stub-resolv.conf
+    dest: /mnt/data/etc/resolv.conf
+    state: link
+    force: true
+- name: remove configuration for disabled network interfaces
+  file:
+    path: '/etc/systemd/network/10-{{ item.name }}.network'
+    state: absent
+  when: not item.enabled
+  with_items:
+    - { name: 'eth0', enabled: '{{ enable_eth0 }}' }
+    - { name: 'eth1', enabled: '{{ enable_eth1 }}' }
+    - { name: 'wlan0', enabled: '{{ wifi_enable }}' }
+    - { name: 'usb0', enabled: '{{ lte_modem_enable }}'}
+- name: configure network interfaces
+  template:
+    src: data/etc/systemd/network/network.j2
+    dest: '/etc/systemd/network/10-{{ item.name }}.network'
+  when: item.enabled
+  with_items:
+    - { name: 'eth0', enabled: '{{ enable_eth0 }}' }
+    - { name: 'eth1', enabled: '{{ enable_eth1 }}' }
+    - { name: 'wlan0', enabled: '{{ wifi_enable }}' }
+    - { name: 'usb0', enabled: '{{ lte_modem_enable }}'}
+- name: configure wpa_supplicant
+  template:
+    src: data/etc/wpa_supplicant/wpa_supplicant.conf.j2
+    dest: /etc/wpa_supplicant/wpa_supplicant-wlan0.conf
+  when: wifi_enable
+- name: remove wpa_supplicant configuration
+  file:
+    path: /etc/wpa_supplicant/wpa_supplicant-wlan0.conf
+    state: absent
+  when: not wifi_enable
+- name: enable wpa_supplicant service
+  systemd:
+    name: wpa_supplicant@wlan0
+    daemon_reload: true
+    scope: system
+    state: started
+    enabled: true
+  when: wifi_enable
+- name: disable wpa_supplicant service
+  systemd:
+    name: wpa_supplicant@wlan0
+    daemon_reload: true
+    scope: system
+    state: started
+    enabled: true
+  when: not wifi_enable
+- name: install generate-diagnostics-snapshot script
+  copy:
+    src: data/usr/local/bin/generate-diagnostics-snapshot
+    dest: /usr/local/bin/generate-diagnostics-snapshot
+    owner: root
+    group: root
+    mode: 0755
+- name: install vpn client packages
+  apt: name={{ item }} state=latest
+  with_items:
+    - openvpn
+    - openconnect

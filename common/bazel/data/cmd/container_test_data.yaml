@@ -1,0 +1,7 @@
+---
+schemaVersion: 2.0.0
+fileExistenceTests:
+- name: 'validate testdata'
+  path: '/app/common/bazel/data/testdata/testfile'
+  shouldExist: true
+  permissions: '-rw-r--r--'

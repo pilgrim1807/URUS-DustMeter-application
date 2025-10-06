@@ -1,0 +1,6 @@
+adc_input: 'a1-volt'
+adc_channel: 1
+power_output: gpio_v_out
+power_button_output: gpio_a2_out
+mode_button_output: gpio_a3_out
+range_button_output: gpio_a4_out

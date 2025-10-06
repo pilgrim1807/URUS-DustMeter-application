@@ -1,0 +1,27 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "wrapper",
+    srcs = [
+        "config.go",
+        "wrapper.go",
+    ],
+    importpath = "urus.city/projects/hardware/vpn/openconnect/wrapper",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/common/yamlconfig",
+        "//projects/hardware/vpn/openconnect",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "wrapper_test",
+    srcs = ["config_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":wrapper"],
+    deps = [
+        "//projects/hardware/vpn/openconnect",
+        "@com_github_stretchr_testify//require",
+    ],
+)

@@ -1,0 +1,28 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "openconnect",
+    srcs = ["openconnect.go"],
+    importpath = "urus.city/projects/hardware/controller/updater/actions/openconnect",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//common/go/helpers/fileutils",
+        "//common/go/types/paramsmap",
+        "//projects/hardware/controller/updater/actions",
+        "//projects/hardware/vpn/openconnect/wrapper",
+        "@com_github_go_ozzo_ozzo_validation_v4//:ozzo-validation",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_test(
+    name = "openconnect_test",
+    srcs = ["openconnect_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":openconnect"],
+    deps = [
+        "//common/go/types/paramsmap",
+        "@com_github_stretchr_testify//require",
+    ],
+)

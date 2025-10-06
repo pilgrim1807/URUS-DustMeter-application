@@ -1,0 +1,37 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "bbolt",
+    srcs = [
+        "bbolt.go",
+        "common.go",
+        "housekeeping.go",
+        "sequence.go",
+        "stats.go",
+        "transaction.go",
+    ],
+    importpath = "urus.city/projects/hardware/kv/backends/bbolt",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//projects/hardware/kv",
+        "@com_github_pkg_errors//:errors",
+        "@io_etcd_go_bbolt//:bbolt",
+        "@org_golang_x_exp//slices",
+    ],
+)
+
+go_test(
+    name = "bbolt_test",
+    srcs = [
+        "bbolt_test.go",
+        "stats_test.go",
+    ],
+    embed = [":bbolt"],
+    deps = [
+        "//projects/hardware/kv",
+        "//projects/hardware/kv/testutils",
+        "@com_github_samber_lo//:lo",
+        "@com_github_stretchr_testify//require",
+        "@io_etcd_go_bbolt//:bbolt",
+    ],
+)

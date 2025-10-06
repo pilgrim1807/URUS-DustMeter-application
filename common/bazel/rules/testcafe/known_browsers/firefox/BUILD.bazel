@@ -1,0 +1,9 @@
+load("//common/bazel/rules/extract:defs.bzl", "extract")
+
+extract(
+    name = "firefox_osx_amd64",
+    src = "@browser_firefox_osx_amd64//file",
+    output_dirs = ["Firefox.app"],
+    target_compatible_with = ["@platforms//os:osx"],
+    visibility = ["//visibility:public"],
+)

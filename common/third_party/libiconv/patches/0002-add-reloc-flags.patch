@@ -1,0 +1,30 @@
+diff --git a/lib/Makefile.in b/lib/Makefile.in
+index 47a6aec..89ce64b 100644
+--- a/lib/Makefile.in
++++ b/lib/Makefile.in
+@@ -24,7 +24,7 @@ INCLUDES = -I. -I$(srcdir) -I../include -I$(srcdir)/../include -I.. -I$(srcdir)/
+ DEFS = -DLIBDIR=\"$(libdir)\" -DBUILDING_LIBICONV -DBUILDING_DLL \
+ -DENABLE_RELOCATABLE=1 -DIN_LIBRARY -DINSTALLDIR=\"$(libdir)\" -DNO_XMALLOC \
+ -Dset_relocation_prefix=libiconv_set_relocation_prefix \
+--Drelocate=libiconv_relocate -Drelocate2=libiconv_relocate2 @DEFS@
++-Drelocate=libiconv_relocate @DEFS@
+ LIBTOOL = @LIBTOOL@
+ LIBTOOL_COMPILE = $(LIBTOOL) --mode=compile
+ LIBTOOL_LINK = $(LIBTOOL) --mode=link
+diff --git a/libcharset/lib/Makefile.in b/libcharset/lib/Makefile.in
+index df77df4..f120aff 100644
+--- a/libcharset/lib/Makefile.in
++++ b/libcharset/lib/Makefile.in
+@@ -18,7 +18,11 @@ CPPFLAGS = @CPPFLAGS@
+ LDFLAGS = @LDFLAGS@
+ INCLUDES = -I. -I$(srcdir) -I.. -I$(srcdir)/.. -I../include
+ # -DBUILDING_LIBCHARSET: Change expansion of LIBCHARSET_DLL_EXPORTED macro.
+-DEFS = -DBUILDING_LIBCHARSET @DEFS@
++# -DBUILDING_DLL: Change expansion of RELOCATABLE_DLL_EXPORTED macro.
++DEFS = -DLIBDIR=\"$(libdir)\" -DBUILDING_LIBCHARSET -DBUILDING_DLL \
++-DENABLE_RELOCATABLE=1 -DIN_LIBRARY -DINSTALLDIR=\"$(libdir)\" -DNO_XMALLOC \
++-Dset_relocation_prefix=libcharset_set_relocation_prefix \
++-Drelocate=libcharset_relocate @DEFS@
+ LIBTOOL = @LIBTOOL@
+ LIBTOOL_COMPILE = $(LIBTOOL) --mode=compile
+ LIBTOOL_LINK = $(LIBTOOL) --mode=link

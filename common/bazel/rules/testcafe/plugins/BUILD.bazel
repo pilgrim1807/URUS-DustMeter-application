@@ -1,0 +1,61 @@
+load("//common/bazel/rules/typescript:defs.bzl", "ts_library")
+load("//common/bazel/rules/tsconfig:defs.bzl", "build_tsconfig")
+load("//common/bazel/rules/testcafe:defs.bzl", "testcafe_test")
+
+# build_tsconfig(
+#     name = "tsconfig",
+#     config = {
+#         "compilerOptions": {
+#             "sourceMap": False,
+#             "declaration": True,
+#             "composite": True,
+#             "types": [
+#                 "testcafe",
+#             ],
+#         },
+#     },
+#     extends = "//:tsconfig",
+# )
+
+# ts_library(
+#     name = "plugins",
+#     srcs = ["visual_regression.ts"],
+#     composite = True,
+#     declaration = True,
+#     tsconfig = ":tsconfig",
+#     visibility = ["//visibility:public"],
+#     deps = [
+#         "//:node_modules/@types/node",
+#         "//:node_modules/minimist",
+#         "//:node_modules/testcafe",
+#     ],
+# )
+
+# ts_library(
+#     name = "test_library",
+#     srcs = ["visual_regression_test.ts"],
+#     composite = True,
+#     declaration = True,
+#     tsconfig = ":tsconfig",
+#     validate = False,
+#     visibility = ["//visibility:public"],
+#     deps = [
+#         ":plugins",
+#         "//:node_modules/testcafe",
+#     ],
+# )
+
+# testcafe_test(
+#     name = "test",
+#     srcs = [
+#         ":visual_regression_test.js",
+#     ],
+#     browsers = ["chromium"],
+#     data = [
+#         ":plugins",
+#         "//common/bazel/rules/testcafe/plugins/testdata/bundle",
+#         "//common/bazel/rules/testcafe/plugins/testdata/screenshots",
+#     ],
+#     root = "common/bazel/rules/testcafe/plugins/testdata/bundle",
+#     screenshots = "common/bazel/rules/testcafe/plugins/testdata/screenshots",
+# )

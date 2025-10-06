@@ -1,0 +1,16 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "percent_encoding",
+    srcs = ["percent_encoding.go"],
+    importpath = "urus.city/common/go/helpers/percent_encoding",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "percent_encoding_test",
+    size = "small",
+    srcs = ["percent_encoding_test.go"],
+    embed = [":percent_encoding"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

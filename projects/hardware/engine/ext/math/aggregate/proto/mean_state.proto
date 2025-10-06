@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package projects.hardware.engine.ext.math.aggregate.proto;
+
+option go_package = "urus.city/projects/hardware/engine/ext/math/aggregate/proto";
+
+message MeanState {
+    map<string, CountAndSum> by_channel = 1;
+}
+
+message CountAndSum {
+    uint64 count = 1;
+    double sum = 2;
+}

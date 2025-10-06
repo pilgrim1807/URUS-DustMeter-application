@@ -1,0 +1,7 @@
+---
+schemaVersion: 2.0.0
+fileExistenceTests:
+- name: 'validate /usr/bin/perl file'
+  path: '/usr/bin/perl'
+  shouldExist: true
+  permissions: '-rwxr-xr-x'
